@@ -3,8 +3,8 @@
 
 > **Algoritmos contra la Corrupción · Algorithms Against Corruption**
 
-[![Live Platform](https://img.shields.io/badge/live-platform-brightgreen)](https://mapatransparencia-production.up.railway.app)
-[![API Docs](https://img.shields.io/badge/API-docs-blue)](https://mapatransparencia-production.up.railway.app/docs)
+[![Live Platform](https://img.shields.io/badge/live-platform-brightgreen)](https://mapa.ecosistematransparencia.com.ar)
+[![API Docs](https://img.shields.io/badge/API-docs-blue)](https://mapa.ecosistematransparencia.com.ar/docs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)](https://fastapi.tiangolo.com)
 [![Deploy: Railway](https://img.shields.io/badge/deploy-Railway-purple)](https://railway.app)
@@ -38,7 +38,7 @@ El componente de Riesgo de Contratación utiliza **XAI (Explainable AI)** para i
 
 ### Los sitios, organizados en capas
 
-El ecosistema tiene **12 sitios** ordenados en capas según qué tan cerca están del dato original. Detalle completo, conexiones entre sitios y ficha de cada uno en el **[Manual](https://mapa.ecosistematransparencia.com.ar/manual)** y el **[grafo de relaciones](https://mapa.ecosistematransparencia.com.ar/grafo)**.
+El ecosistema tiene **11 sitios** ordenados en capas según qué tan cerca están del dato original (más el proyecto Integridad, que audita fuentes y accesibilidad pero todavía no está enlazado a este hub). Detalle completo, conexiones entre sitios y ficha de cada uno en el **[Manual](https://mapa.ecosistematransparencia.com.ar/manual)** y el **[grafo de relaciones](https://mapa.ecosistematransparencia.com.ar/grafo)**.
 
 | Capa | Sitio | Qué hace | Fuente principal |
 |---|---|---|---|
@@ -53,7 +53,9 @@ El ecosistema tiene **12 sitios** ordenados en capas según qué tan cerca está
 | 3 · Patrimonio y Justicia | [Justicia](https://justicia.ecosistematransparencia.com.ar) | Monitor Judicial: CSJN, Magistratura, juzgados | datos.jus.gob.ar · CSJN · PJN |
 | 4 · Poder Legislativo | [Diputados](https://legislativo.ecosistematransparencia.com.ar) | Monitor Legislativo de la Cámara de Diputados | HCDN |
 | 4 · Poder Legislativo | [Senadores](https://senadores.ecosistematransparencia.com.ar) | Monitor del Senado | Senado · ArgentinaDatos |
-| Satélite | [Vectores](https://corrupcionestrategica-production.up.railway.app) | Influencia estatal extranjera (corrupción estratégica) | Casos con fuentes públicas |
+| Satélite* | [Vectores](https://corrupcionestrategica-production.up.railway.app) | Influencia estatal extranjera (corrupción estratégica) | Casos con fuentes públicas |
+
+\* Vectores corre sobre Railway (`railway.app`) en vez del dominio propio `ecosistematransparencia.com.ar` que usan los demás sitios; es el único caso.
 
 ### Monitor de Ajuste Presupuestario (MAP)
 
@@ -108,7 +110,7 @@ The Procurement Risk component uses **XAI (Explainable AI)** to identify irregul
 
 ### The sites, organised in layers
 
-The ecosystem has **12 sites** arranged in layers by how close they are to the original data. Full details, the connections between sites and a profile of each in the **[Manual](https://mapa.ecosistematransparencia.com.ar/en/manual)** and the **[relationship graph](https://mapa.ecosistematransparencia.com.ar/grafo?lang=en)**.
+The ecosystem has **11 sites** arranged in layers by how close they are to the original data (plus the separate Integridad project, which audits sources and accessibility but is not yet linked into this hub). Full details, the connections between sites and a profile of each in the **[Manual](https://mapa.ecosistematransparencia.com.ar/en/manual)** and the **[relationship graph](https://mapa.ecosistematransparencia.com.ar/grafo?lang=en)**.
 
 | Layer | Site | What it does | Primary source |
 |---|---|---|---|
@@ -123,7 +125,9 @@ The ecosystem has **12 sites** arranged in layers by how close they are to the o
 | 3 · Assets & Judiciary | [Justicia](https://justicia.ecosistematransparencia.com.ar) | Judicial monitor: Supreme Court, Judicial Council, courts | datos.jus.gob.ar · CSJN · PJN |
 | 4 · Legislative branch | [Deputies](https://legislativo.ecosistematransparencia.com.ar) | Chamber of Deputies legislative monitor | HCDN |
 | 4 · Legislative branch | [Senators](https://senadores.ecosistematransparencia.com.ar) | Senate monitor | Senate · ArgentinaDatos |
-| Satellite | [Vectores](https://corrupcionestrategica-production.up.railway.app) | Foreign state influence (strategic corruption) | Cases with public sources |
+| Satellite* | [Vectores](https://corrupcionestrategica-production.up.railway.app) | Foreign state influence (strategic corruption) | Cases with public sources |
+
+\* Vectores runs on Railway (`railway.app`) instead of the `ecosistematransparencia.com.ar` domain the other sites use; it's the only exception.
 
 ### Budget Adjustment Monitor (MAP)
 

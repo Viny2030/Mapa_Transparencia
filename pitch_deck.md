@@ -11,7 +11,7 @@
 
 🗺️ Real-time · Open source · Official data · XAI-powered
 
-mapatransparencia-production.up.railway.app
+mapa.ecosistematransparencia.com.ar
 
 ---
 

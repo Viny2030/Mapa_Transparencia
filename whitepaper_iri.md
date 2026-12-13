@@ -158,7 +158,7 @@ The platform does not store personal data. All processing is based on institutio
 
 If using the IRI methodology in academic work, please cite:
 
-> Monteverde, V.H. (2025). *Institutional Risk Index (IRI): A composite algorithmic indicator for real-time government transparency monitoring*. Mapa de Transparencia del Estado Argentino. https://mapatransparencia-production.up.railway.app
+> Monteverde, V.H. (2025). *Institutional Risk Index (IRI): A composite algorithmic indicator for real-time government transparency monitoring*. Mapa de Transparencia del Estado Argentino. https://mapa.ecosistematransparencia.com.ar
 
 ---
 
@@ -223,7 +223,7 @@ The Mapa de Transparencia platform consists of seven independent monitors deploy
 - One Judicial monitor (Supreme Court and Judiciary Council)
 - One cross-branch IRI dashboard
 
-The technical stack is intentionally minimal: Python 3, FastAPI, HTTPX for data fetching, deployed on Railway. All data is retrieved daily from official Argentine government APIs (JGM, COMPR.AR, BORA, CSJN). The platform is fully open source (MIT license) and publicly accessible at mapatransparencia-production.up.railway.app.
+The technical stack is intentionally minimal: Python 3, FastAPI, HTTPX for data fetching, deployed on Railway. All data is retrieved daily from official Argentine government APIs (JGM, COMPR.AR, BORA, CSJN). The platform is fully open source (MIT license) and publicly accessible at mapa.ecosistematransparencia.com.ar.
 
 ---
 
@@ -320,10 +320,12 @@ The most significant implication is replicability: the methodology is country-ag
 *Status: Draft v1.0 — pending data review and validation section completion*
 
 Entregable 6 — API pública (api_spec.md)
+
+> Nota: este spec quedó desactualizado; ver `api_spec.md` para la versión vigente.
 markdown# Mapa de Transparencia — Public API Specification
 ## OpenAPI 3.0 · v1.0
 
-**Base URL:** `https://mapatransparencia-production.up.railway.app`
+**Base URL:** `https://mapa.ecosistematransparencia.com.ar`
 **Docs:** `/docs` (Swagger UI) · `/openapi.json` (machine-readable spec)
 **Auth:** None required (public read-only API)
 **Rate limit:** 100 requests/minute per IP
@@ -445,12 +447,12 @@ All data is retrieved from official Argentine government sources. No proprietary
 import httpx
 
 # Get current IRI score
-r = httpx.get("https://mapatransparencia-production.up.railway.app/iri")
+r = httpx.get("https://mapa.ecosistematransparencia.com.ar/iri")
 iri = r.json()
 print(f"IRI total: {iri['iri_total']} ({iri['interpretation']})")
 
 # Get high-risk contracts
-r = httpx.get("https://mapatransparencia-production.up.railway.app/contracts/high-risk")
+r = httpx.get("https://mapa.ecosistematransparencia.com.ar/contracts/high-risk")
 contracts = r.json()
 for c in contracts:
     print(f"{c['contract_id']}: {c['risk_score']}/100")
@@ -458,10 +460,10 @@ for c in contracts:
 
 ```bash
 # Health check
-curl https://mapatransparencia-production.up.railway.app/health
+curl https://mapa.ecosistematransparencia.com.ar/health
 
 # IRI by branch
-curl https://mapatransparencia-production.up.railway.app/iri/executive
+curl https://mapa.ecosistematransparencia.com.ar/iri/executive
 ```
 
 ---

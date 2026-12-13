@@ -52,7 +52,7 @@ The Mapa de Transparencia platform consists of seven independent monitors deploy
 - One Judicial monitor (Supreme Court and Judiciary Council)
 - One cross-branch IRI dashboard
 
-The technical stack is intentionally minimal: Python 3, FastAPI, HTTPX for data fetching, deployed on Railway. All data is retrieved daily from official Argentine government APIs (JGM, COMPR.AR, BORA, CSJN). The platform is fully open source (MIT license) and publicly accessible at mapatransparencia-production.up.railway.app.
+The technical stack is intentionally minimal: Python 3, FastAPI, HTTPX for data fetching, deployed on Railway. All data is retrieved daily from official Argentine government APIs (JGM, COMPR.AR, BORA, CSJN). The platform is fully open source (MIT license) and publicly accessible at mapa.ecosistematransparencia.com.ar.
 
 ---
 
