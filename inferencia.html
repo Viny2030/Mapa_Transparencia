@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inferencia causal · Mapa de Transparencia</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--texto:#0f172a;--suave:#475569;--tenue:#64748b;--borde:#dde2ec;--cab:#f8fafc;--azul:#1d4ed8;--marca:#2a78d6;--eje:#94a3b8;
+  --con:#92400e;--con-bg:#fef3c7;--exa:#15803d;--exa-bg:#dcfce7}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--texto:#e2e8f0;--suave:#b4c0d3;--tenue:#8fa0b8;--borde:#27344a;--cab:#1a2539;--azul:#93c5fd;--marca:#5b9bea;--eje:#64748b;
+  --con:#fcd34d;--con-bg:#3b2c0a;--exa:#86efac;--exa-bg:#14361f}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--texto);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}
+header{background:linear-gradient(120deg,#0b3d91,#0d6efd);color:#fff;padding:1.4rem 16px;text-align:center}
+header h1{font-size:1.35rem;font-weight:700}
+header p{font-size:.9rem;opacity:.92;margin:.2rem auto 0;max-width:700px}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.7rem}
+nav a,nav button{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:.22rem .75rem;font-size:.8rem;text-decoration:none;cursor:pointer;font-family:inherit}
+main{max-width:960px;margin:0 auto;padding:1rem 16px 2rem}
+.bloque{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:1rem;margin-top:.9rem}
+.bloque h2{font-size:1.08rem;font-weight:600;margin:.35rem 0}
+.bloque h3{font-size:.86rem;font-weight:600;margin-top:1rem}
+.unidad{font-size:.78rem;color:var(--tenue)}
+.sitio{font-size:.8rem;color:var(--suave);margin-right:.5rem}
+.et{display:inline-block;padding:.08rem .55rem;border-radius:5px;font-weight:600;font-size:.76rem}
+.no_concluyente{color:var(--con);background:var(--con-bg)}
+.cuenta_exacta{color:var(--exa);background:var(--exa-bg)}
+.limites{font-size:.86rem;color:var(--suave);margin-top:.9rem}
+.leer li{margin:.3rem 0 0 1.1rem;font-size:.9rem}
+a{color:var(--azul)}
+.enlaces{display:flex;flex-wrap:wrap;gap:1rem;font-size:.86rem;margin-top:.7rem}
+.filas{margin-top:.4rem}
+.fila{display:grid;grid-template-columns:minmax(150px,250px) minmax(120px,1fr) 150px;gap:.8rem;align-items:center;padding:.3rem 0;border-top:1px solid var(--borde);font-size:.84rem}
+.fila .num{font-variant-numeric:tabular-nums;text-align:right}
+.fila .num small{display:block;white-space:nowrap;color:var(--tenue);font-size:.75rem}
+.fila .control{color:var(--suave)}
+.pista{position:relative;height:22px}
+.pista i{position:absolute;display:block}
+.cero{top:-5px;bottom:-5px;width:1px;background:var(--eje)}
+.ic{top:10px;height:2px;background:var(--marca)}
+.punto{top:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 2px var(--card)}
+.hueco{background:var(--card);border:2px solid var(--marca)}
+.barra{top:5px;height:12px;background:var(--marca)}
+details{margin-top:.9rem}
+summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--azul)}
+.grafo{overflow-x:auto;margin-top:.5rem}
+.grafo svg{display:block;margin:0 auto;font-family:inherit}
+.grafo rect{fill:var(--cab);stroke:var(--eje)}
+.grafo .oculto rect{stroke-dasharray:4 3;fill:var(--card)}
+.grafo .clave rect{stroke:var(--marca);stroke-width:2.5}
+.grafo text{fill:var(--texto);font-size:12px;text-anchor:middle;dominant-baseline:central}
+.grafo path{fill:none;stroke:var(--eje);stroke-width:1.2}
+.grafo path.oculto{stroke-dasharray:4 3}
+.grafo g.nodo{cursor:pointer;outline:none}
+.grafo svg.foco path[data-a]{opacity:.13}
+.grafo svg.foco path.vivo{opacity:1;stroke:var(--marca);stroke-width:2}
+.grafo g.nodo:focus-visible rect{stroke:var(--marca);stroke-width:2.5}
+.pie{font-size:.82rem;color:var(--tenue);margin-top:.4rem}
+.error{padding:1rem 0}
+@media(max-width:640px){.fila{grid-template-columns:1fr max-content}.fila .pista{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-titulo"></h1>
+  <p id="t-sub"></p>
+  <nav><a id="t-portada" href="/"></a><button type="button" id="b-lang"></button></nav>
+</header>
+<main>
+  <section class="bloque leer"><h2 id="t-leer"></h2><ul id="leer"></ul></section>
+  <div id="analisis"></div>
+  <section class="bloque leer" id="no"></section>
+  <p class="pie" id="pie"></p>
+</main>
+<script>
+const LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+const TX = {
+  es: {
+    titulo: 'Inferencia causal', sub: 'Cinco preguntas de causa y efecto sobre los datos de la red, con su respuesta, su margen de error y sus límites.',
+    portada: 'Portada', otro: 'English', leer: 'Cómo leer esta página',
+    guia: ['<strong>"No concluyente" no significa "no hay efecto".</strong> Significa que estos datos no permiten afirmarlo.',
+      'En los gráficos, el punto es la estimación y la línea su intervalo de confianza del 95%. Si la línea cruza el cero, el resultado no se distingue de cero.',
+      'Las preguntas y las reglas para responderlas se escribieron antes de calcular, salvo en la de inflación y decretos, que es una cuenta exacta.',
+      'Ningún resultado acusa a una persona, una empresa o un organismo.'],
+    no_concluyente: 'No concluyente', cuenta_exacta: 'Cuenta exacta', limites: 'Límites: ', ver: 'Ver el grafo causal',
+    grafo: 'Cada flecha es un supuesto sobre qué influye en qué. Borde punteado: no se puede observar con estos datos. Borde azul: la causa y el resultado de la pregunta. Tocá un recuadro para resaltar sus flechas.',
+    informe: 'Informe completo', preregistro: 'Reglas escritas antes', datos: 'Números', notitulo: 'Lo que no se pudo estimar',
+    pie: 'Resultados del ', error: 'No se pudieron cargar los análisis: ', ic: 'IC 95%: ', a: ' a ',
+  },
+  en: {
+    titulo: 'Causal inference', sub: 'Five cause-and-effect questions about the network\'s data, with their answer, margin of error and limits.',
+    portada: 'Home', otro: 'Español', leer: 'How to read this page',
+    guia: ['<strong>"Inconclusive" does not mean "there is no effect".</strong> It means these data do not allow us to claim one.',
+      'In the charts, the dot is the estimate and the line its 95% confidence interval. If the line crosses zero, the result cannot be told apart from zero.',
+      'The questions and the rules to answer them were written before computing anything, except for inflation and decrees, which is an exact calculation.',
+      'No result accuses any person, company or agency.'],
+    no_concluyente: 'Inconclusive', cuenta_exacta: 'Exact calculation', limites: 'Limits: ', ver: 'See the causal graph',
+    grafo: 'Each arrow is an assumption about what influences what. Dashed border: cannot be observed with these data. Blue border: the cause and the outcome in question. Tap a box to highlight its arrows.',
+    informe: 'Full report (Spanish)', preregistro: 'Rules written beforehand (Spanish)', datos: 'Figures', notitulo: 'What could not be estimated',
+    pie: 'Results from ', error: 'The analyses could not be loaded: ', ic: '95% CI: ', a: ' to ',
+  },
+};
+const t = k => TX[LANG][k], l = x => esc(x[LANG]), $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const num = (v, decimales) => (v > 0 ? '+' : '') + v.toLocaleString(LANG === 'en' ? 'en-GB' : 'es-AR',
+  {minimumFractionDigits: decimales, maximumFractionDigits: decimales});
+
+function grafico(g) {
+  // el cero siempre está en la escala, que comparten todas las filas del gráfico
+  const todos = g.filas.flatMap(f => [f.valor, ...(f.ic || [])]).concat(0);
+  const min = Math.min(...todos), max = Math.max(...todos), margen = (max - min) * .06, dec = max - min < 3 ? 2 : 1;
+  const x = v => 100 * (v - min + margen) / (max - min + 2 * margen);
+  const filas = g.filas.map(f => {
+    const marca = g.tipo === 'barras'
+      ? `<i class="barra" style="left:${Math.min(x(0), x(f.valor))}%;width:${Math.abs(x(f.valor) - x(0))}%;border-radius:${f.valor < 0 ? '4px 0 0 4px' : '0 4px 4px 0'}"></i>`
+      : `<i class="ic" style="left:${x(f.ic[0])}%;width:${x(f.ic[1]) - x(f.ic[0])}%"></i><i class="punto${f.control ? ' hueco' : ''}" style="left:${x(f.valor)}%"></i>`;
+    const ic = f.ic ? `<small>${t('ic')}${num(f.ic[0], dec)}${t('a')}${num(f.ic[1], dec)}</small>` : '';
+    return `<div class="fila"><span class="${f.control ? 'control' : ''}">${l(f.nombre)}</span><div class="pista" aria-hidden="true"><i class="cero" style="left:${x(0)}%"></i>${marca}</div><span class="num">${num(f.valor, dec)}${ic}</span></div>`;
+  }).join('');
+  return `<h3>${l(g.titulo)}</h3><p class="unidad">${l(g.unidad)}</p><div class="filas">${filas}</div>`;
+}
+
+const AN = 132, AL = 34, FILA = 78, HUECO = 14, PASO = 14;
+
+function enDosLineas(texto) {
+  if (texto.length <= 19) return [texto];
+  const p = texto.split(' ');
+  let mejor = 1;
+  const desnivel = i => Math.abs(p.slice(0, i).join(' ').length - p.slice(i).join(' ').length);
+  for (let i = 1; i < p.length; i++) if (desnivel(i) < desnivel(mejor)) mejor = i;
+  return [p.slice(0, mejor).join(' '), p.slice(mejor).join(' ')];
+}
+
+function grafo(g, id) {
+  // filas por camino más largo: la causa arriba y su efecto más abajo
+  const nivel = {}, entran = n => g.aristas.filter(a => a[1] === n).map(a => a[0]);
+  const prof = n => nivel[n] ?? (nivel[n] = Math.max(-1, ...entran(n).map(prof)) + 1);
+  g.nodos.forEach(n => prof(n.id));
+  const filas = [], vecinos = {}, x = {}, ancho = n => n.includes('>') ? 0 : AN;
+  const sumar = (n, fila) => { (filas[fila] ??= []).push(n); vecinos[n] = []; };
+  g.nodos.forEach(n => sumar(n.id, nivel[n.id]));
+  // una flecha que saltea filas lleva un punto de paso en cada una, para no
+  // cruzar por encima de otros recuadros
+  const rutas = g.aristas.map(([a, b]) => {
+    const ruta = [a];
+    for (let f = nivel[a] + 1; f < nivel[b]; f++) { const q = `${a}>${b}>${f}`; sumar(q, f); ruta.push(q); }
+    ruta.push(b);
+    for (let k = 1; k < ruta.length; k++) { vecinos[ruta[k]].push(ruta[k - 1]); vecinos[ruta[k - 1]].push(ruta[k]); }
+    return ruta;
+  });
+  const separacion = (p, q) => (ancho(p) + ancho(q)) / 2 + (ancho(p) && ancho(q) ? HUECO : PASO);
+  const centro = n => vecinos[n].length ? vecinos[n].reduce((t, v) => t + x[v], 0) / vecinos[n].length : x[n];
+  const ubicar = (fila, meta) => {
+    let previo = null;
+    fila.forEach(n => { x[n] = previo === null ? meta[n] : Math.max(meta[n], x[previo] + separacion(previo, n)); previo = n; });
+    const corrido = fila.reduce((t, n) => t + x[n] - meta[n], 0) / fila.length;
+    fila.forEach(n => { x[n] -= corrido; });
+  };
+  filas.forEach(f => ubicar(f, Object.fromEntries(f.map(n => [n, 0]))));
+  for (let k = 0; k < 24; k++) for (const f of k % 2 ? [...filas].reverse() : filas) {
+    const meta = Object.fromEntries(f.map(n => [n, centro(n)]));
+    if (k < 16) f.sort((p, q) => meta[p] - meta[q]);
+    ubicar(f, meta);
+  }
+  const izq = Math.min(...Object.keys(x).map(n => x[n] - ancho(n) / 2)) - 6, der = Math.max(...Object.keys(x).map(n => x[n] + ancho(n) / 2)) + 6;
+  const W = Math.round(der - izq), H = filas.length * FILA - (FILA - AL) + 12;
+  const X = n => +(x[n] - izq).toFixed(1), Y = f => 6 + AL / 2 + f * FILA;
+  const oculto = new Set(g.nodos.filter(n => !n.observado).map(n => n.id));
+  const flechas = rutas.map(ruta => {
+    const a = ruta[0], b = ruta[ruta.length - 1];
+    // en cada punto de paso baja derecha todo el alto de la fila: así no roza esquinas
+    let d = `M${X(a)},${Y(nivel[a]) + AL / 2}`, px = X(a), py = Y(nivel[a]) + AL / 2;
+    ruta.slice(1).forEach((n, k) => {
+      const fin = n === b, nx = X(n), ny = Y(nivel[a] + k + 1) - AL / 2 - (fin ? 5 : 0), m = (py + ny) / 2;
+      d += `C${px},${m} ${nx},${m} ${nx},${ny}` + (fin ? '' : `V${ny + AL}`);
+      px = nx; py = ny + AL;
+    });
+    return `<path data-a="${a}" data-b="${b}" class="${oculto.has(a) ? 'oculto' : ''}" marker-end="url(#p-${id})" d="${d}"/>`;
+  }).join('');
+  const cajas = g.nodos.map(n => {
+    const clave = g.tratamiento.includes(n.id) || g.resultado === n.id, lineas = enDosLineas(n.nombre[LANG]), cy = Y(nivel[n.id]);
+    const texto = lineas.map((s, i) => `<tspan x="${X(n.id)}" y="${cy + (lineas.length > 1 ? (i ? 7 : -7) : 0)}">${esc(s)}</tspan>`).join('');
+    return `<g class="nodo${oculto.has(n.id) ? ' oculto' : ''}${clave ? ' clave' : ''}" data-n="${n.id}" tabindex="0" role="button" aria-label="${l(n.nombre)}"><rect x="${X(n.id) - AN / 2}" y="${cy - AL / 2}" width="${AN}" height="${AL}" rx="6"/><text>${texto}</text></g>`;
+  }).join('');
+  return `<div class="grafo"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><marker id="p-${id}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0L8,4L0,8z" style="fill:var(--eje);stroke:none"/></marker></defs>${flechas}${cajas}</svg></div>`;
+}
+
+function tarjeta(a) {
+  const enlaces = ['informe', 'preregistro', 'datos'].filter(k => a.enlaces[k])
+    .map(k => `<a href="${esc(a.enlaces[k])}" target="_blank" rel="noopener">${t(k)}</a>`).join('');
+  return `<section class="bloque" id="${a.id}"><span class="sitio">${l(a.sitio)}</span><span class="et ${a.veredicto}">${t(a.veredicto)}</span>
+    <h2>${l(a.pregunta)}</h2><p>${l(a.respuesta)}</p>${a.graficos.map(grafico).join('')}
+    <p class="limites"><strong>${t('limites')}</strong>${l(a.limites)}</p>
+    <details><summary>${t('ver')}</summary><p class="pie">${t('grafo')}</p>${grafo(a.grafo, a.id)}</details>
+    <div class="enlaces">${enlaces}</div></section>`;
+}
+
+function resaltar(nodo) {
+  const svg = nodo.closest('svg'), n = nodo.dataset.n, mismo = svg.dataset.foco === n;
+  svg.dataset.foco = mismo ? '' : n;
+  svg.classList.toggle('foco', !mismo);
+  svg.querySelectorAll('path[data-a]').forEach(p => p.classList.toggle('vivo', !mismo && (p.dataset.a === n || p.dataset.b === n)));
+}
+
+async function cargar() {
+  document.documentElement.lang = LANG;
+  document.title = t('titulo') + (LANG === 'en' ? ' · Transparency Map' : ' · Mapa de Transparencia');
+  for (const k of ['titulo', 'sub', 'portada', 'leer']) $('t-' + k).textContent = t(k);
+  $('t-portada').href = LANG === 'en' ? '/en' : '/';
+  $('b-lang').textContent = t('otro');
+  $('b-lang').onclick = () => { location.search = LANG === 'en' ? '' : '?lang=en'; };
+  $('leer').innerHTML = t('guia').map(x => `<li>${x}</li>`).join('');
+  try {
+    const r = await fetch('/inferencia.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    $('analisis').innerHTML = d.analisis.map(tarjeta).join('');
+    $('no').innerHTML = `<h2>${t('notitulo')}</h2><ul>${d.no_estimables.map(x => `<li><strong>${l(x.sitio)}:</strong> ${l(x.motivo)}</li>`).join('')}</ul>`;
+    $('pie').textContent = t('pie') + new Date(d.actualizado + 'T12:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'es-AR') + '.';
+    document.querySelectorAll('g.nodo').forEach(n => {
+      n.onclick = () => resaltar(n);
+      n.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); resaltar(n); } };
+    });
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  } catch (e) {
+    $('analisis').innerHTML = `<p class="error">${esc(t('error') + e.message)}</p>`;
+  }
+}
+cargar();
+</script>
+</body>
+</html>

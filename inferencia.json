@@ -1,0 +1,1266 @@
+{
+ "actualizado": "2026-12-19",
+ "analisis": [
+  {
+   "id": "compras",
+   "sitio": {
+    "es": "Contratos e Integridad",
+    "en": "Contracts and Integrity"
+   },
+   "pregunta": {
+    "es": "¿Usar compulsa abreviada en vez de licitación privada favorece a los proveedores conocidos?",
+    "en": "Does using an abbreviated tender instead of a private tender favour known suppliers?"
+   },
+   "veredicto": "no_concluyente",
+   "respuesta": {
+    "es": "No se encontró ese efecto. Al comparar procesos parecidos, del mismo organismo, año, rubro y monto, la diferencia no se distingue de cero.",
+    "en": "No such effect was found. Comparing similar processes (same agency, year, category and amount), the difference cannot be told apart from zero."
+   },
+   "graficos": [
+    {
+     "titulo": {
+      "es": "Cambio en la probabilidad de que gane un proveedor de los últimos 24 meses",
+      "en": "Change in the probability that a supplier from the last 24 months wins"
+     },
+     "unidad": {
+      "es": "puntos porcentuales",
+      "en": "percentage points"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Entre procesos parecidos",
+        "en": "Among similar processes"
+       },
+       "valor": 0.9682,
+       "ic": [
+        -2.312,
+        4.249
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Regresión de contraste",
+        "en": "Cross-check regression"
+       },
+       "valor": -0.4953,
+       "ic": [
+        -2.693,
+        1.702
+       ],
+       "control": false
+      }
+     ]
+    },
+    {
+     "titulo": {
+      "es": "Cambio en la cantidad de proveedores que ganan",
+      "en": "Change in the number of winning suppliers"
+     },
+     "unidad": {
+      "es": "proveedores por proceso",
+      "en": "suppliers per process"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Entre procesos parecidos",
+        "en": "Among similar processes"
+       },
+       "valor": -0.1331,
+       "ic": [
+        -0.24,
+        -0.02628
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Regresión de contraste (no lo confirma)",
+        "en": "Cross-check regression (does not confirm it)"
+       },
+       "valor": -0.01817,
+       "ic": [
+        -0.1037,
+        0.0674
+       ],
+       "control": false
+      }
+     ]
+    }
+   ],
+   "limites": {
+    "es": "COMPR.AR no publica cuántas ofertas recibe cada proceso. Tampoco se observan el tamaño del mercado, la urgencia ni la captura.",
+    "en": "COMPR.AR does not publish how many bids each process receives. Market size, urgency and capture are not observed either."
+   },
+   "grafo": {
+    "nodos": [
+     {
+      "id": "organismo",
+      "nombre": {
+       "es": "Organismo",
+       "en": "Agency"
+      },
+      "observado": true
+     },
+     {
+      "id": "periodo",
+      "nombre": {
+       "es": "Período",
+       "en": "Period"
+      },
+      "observado": true
+     },
+     {
+      "id": "rubro",
+      "nombre": {
+       "es": "Rubro",
+       "en": "Category"
+      },
+      "observado": true
+     },
+     {
+      "id": "modalidad",
+      "nombre": {
+       "es": "Modalidad",
+       "en": "Contract form"
+      },
+      "observado": true
+     },
+     {
+      "id": "monto",
+      "nombre": {
+       "es": "Monto estimado",
+       "en": "Estimated amount"
+      },
+      "observado": true
+     },
+     {
+      "id": "historial",
+      "nombre": {
+       "es": "Historial",
+       "en": "Track record"
+      },
+      "observado": true
+     },
+     {
+      "id": "mercado",
+      "nombre": {
+       "es": "Tamaño del mercado",
+       "en": "Market size"
+      },
+      "observado": false
+     },
+     {
+      "id": "urgencia",
+      "nombre": {
+       "es": "Urgencia",
+       "en": "Urgency"
+      },
+      "observado": false
+     },
+     {
+      "id": "captura",
+      "nombre": {
+       "es": "Captura",
+       "en": "Capture"
+      },
+      "observado": false
+     },
+     {
+      "id": "procedimiento",
+      "nombre": {
+       "es": "Procedimiento",
+       "en": "Procedure"
+      },
+      "observado": true
+     },
+     {
+      "id": "difusion",
+      "nombre": {
+       "es": "Difusión",
+       "en": "Publicity"
+      },
+      "observado": true
+     },
+     {
+      "id": "oferentes",
+      "nombre": {
+       "es": "Oferentes",
+       "en": "Bidders"
+      },
+      "observado": false
+     },
+     {
+      "id": "adjudicado",
+      "nombre": {
+       "es": "Adjudicado",
+       "en": "Awarded"
+      },
+      "observado": true
+     },
+     {
+      "id": "recurrencia",
+      "nombre": {
+       "es": "Gana un conocido",
+       "en": "Known firm wins"
+      },
+      "observado": true
+     },
+     {
+      "id": "concentracion",
+      "nombre": {
+       "es": "Concentración",
+       "en": "Concentration"
+      },
+      "observado": true
+     }
+    ],
+    "aristas": [
+     [
+      "organismo",
+      "monto"
+     ],
+     [
+      "organismo",
+      "rubro"
+     ],
+     [
+      "organismo",
+      "modalidad"
+     ],
+     [
+      "organismo",
+      "procedimiento"
+     ],
+     [
+      "organismo",
+      "recurrencia"
+     ],
+     [
+      "organismo",
+      "historial"
+     ],
+     [
+      "organismo",
+      "captura"
+     ],
+     [
+      "periodo",
+      "monto"
+     ],
+     [
+      "periodo",
+      "procedimiento"
+     ],
+     [
+      "periodo",
+      "recurrencia"
+     ],
+     [
+      "rubro",
+      "monto"
+     ],
+     [
+      "rubro",
+      "modalidad"
+     ],
+     [
+      "rubro",
+      "procedimiento"
+     ],
+     [
+      "rubro",
+      "mercado"
+     ],
+     [
+      "rubro",
+      "recurrencia"
+     ],
+     [
+      "modalidad",
+      "procedimiento"
+     ],
+     [
+      "modalidad",
+      "recurrencia"
+     ],
+     [
+      "monto",
+      "procedimiento"
+     ],
+     [
+      "monto",
+      "oferentes"
+     ],
+     [
+      "mercado",
+      "procedimiento"
+     ],
+     [
+      "mercado",
+      "oferentes"
+     ],
+     [
+      "mercado",
+      "historial"
+     ],
+     [
+      "urgencia",
+      "procedimiento"
+     ],
+     [
+      "urgencia",
+      "difusion"
+     ],
+     [
+      "captura",
+      "monto"
+     ],
+     [
+      "captura",
+      "procedimiento"
+     ],
+     [
+      "captura",
+      "recurrencia"
+     ],
+     [
+      "captura",
+      "historial"
+     ],
+     [
+      "historial",
+      "recurrencia"
+     ],
+     [
+      "procedimiento",
+      "difusion"
+     ],
+     [
+      "procedimiento",
+      "oferentes"
+     ],
+     [
+      "difusion",
+      "oferentes"
+     ],
+     [
+      "oferentes",
+      "recurrencia"
+     ],
+     [
+      "oferentes",
+      "adjudicado"
+     ],
+     [
+      "recurrencia",
+      "concentracion"
+     ]
+    ],
+    "tratamiento": [
+     "procedimiento"
+    ],
+    "resultado": "recurrencia"
+   },
+   "enlaces": {
+    "informe": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_COMPRAS.md",
+    "datos": "https://github.com/Viny2030/Integridad/blob/main/data/causal/compras.json",
+    "preregistro": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_COMPRAS_PREREGISTRO.md"
+   }
+  },
+  {
+   "id": "puerta",
+   "sitio": {
+    "es": "Declaraciones juradas (Decla)",
+    "en": "Asset declarations (Decla)"
+   },
+   "pregunta": {
+    "es": "Cuando alguien pasa de un sector privado a un organismo, o al revés, ¿el organismo le compra más a ese sector?",
+    "en": "When someone moves from a private sector to an agency, or the other way round, does the agency buy more from that sector?"
+   },
+   "veredicto": "no_concluyente",
+   "respuesta": {
+    "es": "No se encontró ese efecto. En las entradas, las compras al sector ya venían subiendo antes del paso: comparar solo antes y después engañaría.",
+    "en": "No such effect was found. For entries, purchases from the sector were already rising before the move: a plain before-and-after comparison would mislead."
+   },
+   "graficos": [
+    {
+     "titulo": {
+      "es": "Cambio después del paso",
+      "en": "Change after the move"
+     },
+     "unidad": {
+      "es": "puntos porcentuales",
+      "en": "percentage points"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Entrada: participación del sector",
+        "en": "Entry: sector share"
+       },
+       "valor": 0.4487,
+       "ic": [
+        -1.092,
+        1.989
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Entrada: compras por vías no abiertas",
+        "en": "Entry: purchases through non-open routes"
+       },
+       "valor": -0.6759,
+       "ic": [
+        -10.56,
+        9.204
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Salida: participación del sector",
+        "en": "Exit: sector share"
+       },
+       "valor": -3.604,
+       "ic": [
+        -7.391,
+        0.1839
+       ],
+       "control": false
+      }
+     ]
+    }
+   ],
+   "limites": {
+    "es": "Se mide el sector completo, así que un favor a una sola empresa se diluye y no queda descartado. Un paso declarado no es una infracción.",
+    "en": "The whole sector is measured, so a favour to a single firm is diluted and is not ruled out. A declared move is not a violation."
+   },
+   "grafo": {
+    "nodos": [
+     {
+      "id": "organismo",
+      "nombre": {
+       "es": "Organismo",
+       "en": "Agency"
+      },
+      "observado": true
+     },
+     {
+      "id": "periodo",
+      "nombre": {
+       "es": "Período",
+       "en": "Period"
+      },
+      "observado": true
+     },
+     {
+      "id": "sector",
+      "nombre": {
+       "es": "Sector",
+       "en": "Sector"
+      },
+      "observado": true
+     },
+     {
+      "id": "agenda",
+      "nombre": {
+       "es": "Agenda del organismo",
+       "en": "Agency agenda"
+      },
+      "observado": false
+     },
+     {
+      "id": "red_previa",
+      "nombre": {
+       "es": "Vínculos previos",
+       "en": "Prior ties"
+      },
+      "observado": false
+     },
+     {
+      "id": "paso",
+      "nombre": {
+       "es": "Paso público-privado",
+       "en": "Public-private move"
+      },
+      "observado": true
+     },
+     {
+      "id": "influencia",
+      "nombre": {
+       "es": "Influencia",
+       "en": "Influence"
+      },
+      "observado": false
+     },
+     {
+      "id": "via",
+      "nombre": {
+       "es": "Tipo de compra",
+       "en": "Purchase route"
+      },
+      "observado": true
+     },
+     {
+      "id": "favor",
+      "nombre": {
+       "es": "Compras al sector",
+       "en": "Sector purchases"
+      },
+      "observado": true
+     }
+    ],
+    "aristas": [
+     [
+      "organismo",
+      "paso"
+     ],
+     [
+      "organismo",
+      "favor"
+     ],
+     [
+      "organismo",
+      "agenda"
+     ],
+     [
+      "organismo",
+      "red_previa"
+     ],
+     [
+      "periodo",
+      "paso"
+     ],
+     [
+      "periodo",
+      "favor"
+     ],
+     [
+      "periodo",
+      "agenda"
+     ],
+     [
+      "sector",
+      "paso"
+     ],
+     [
+      "sector",
+      "favor"
+     ],
+     [
+      "sector",
+      "red_previa"
+     ],
+     [
+      "agenda",
+      "paso"
+     ],
+     [
+      "agenda",
+      "favor"
+     ],
+     [
+      "red_previa",
+      "paso"
+     ],
+     [
+      "red_previa",
+      "favor"
+     ],
+     [
+      "paso",
+      "influencia"
+     ],
+     [
+      "influencia",
+      "via"
+     ],
+     [
+      "influencia",
+      "favor"
+     ],
+     [
+      "via",
+      "favor"
+     ]
+    ],
+    "tratamiento": [
+     "paso"
+    ],
+    "resultado": "favor"
+   },
+   "enlaces": {
+    "informe": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_DECLA.md",
+    "datos": "https://github.com/Viny2030/Integridad/blob/main/data/causal/puerta_giratoria.json",
+    "preregistro": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_DECLA_PREREGISTRO.md"
+   }
+  },
+  {
+   "id": "ajuste",
+   "sitio": {
+    "es": "Ajuste presupuestario",
+    "en": "Budget adjustment"
+   },
+   "pregunta": {
+    "es": "¿La caída real del presupuesto la hicieron los decretos o la inflación?",
+    "en": "Was the real fall of the budget caused by decrees or by inflation?"
+   },
+   "veredicto": "cuenta_exacta",
+   "respuesta": {
+    "es": "La inflación. Los decretos y decisiones administrativas, en el total, aumentaron el crédito en pesos, pero menos de lo que subieron los precios.",
+    "en": "Inflation. Overall, decrees and administrative decisions raised credit in pesos, but by less than prices rose."
+   },
+   "graficos": [
+    {
+     "titulo": {
+      "es": "De 2023 a 2024",
+      "en": "From 2023 to 2024"
+     },
+     "tipo": "barras",
+     "unidad": {
+      "es": "% del crédito del año anterior",
+      "en": "% of the previous year's credit"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Inflación, con el crédito congelado",
+        "en": "Inflation, with frozen credit"
+       },
+       "valor": -68.719416,
+       "ic": null,
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Punto de partida (prórroga)",
+        "en": "Starting point (rollover)"
+       },
+       "valor": -0.124935,
+       "ic": null,
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Decretos y decisiones administrativas",
+        "en": "Decrees and administrative decisions"
+       },
+       "valor": 43.220027,
+       "ic": null,
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Resultado: variación real",
+        "en": "Result: real change"
+       },
+       "valor": -25.624325,
+       "ic": null,
+       "control": false
+      }
+     ]
+    },
+    {
+     "titulo": {
+      "es": "De 2024 a 2025",
+      "en": "From 2024 to 2025"
+     },
+     "tipo": "barras",
+     "unidad": {
+      "es": "% del crédito del año anterior",
+      "en": "% of the previous year's credit"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Inflación, con el crédito congelado",
+        "en": "Inflation, with frozen credit"
+       },
+       "valor": -29.523269,
+       "ic": null,
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Punto de partida (prórroga)",
+        "en": "Starting point (rollover)"
+       },
+       "valor": -1.109625,
+       "ic": null,
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Decretos y decisiones administrativas",
+        "en": "Decrees and administrative decisions"
+       },
+       "valor": 24.905444,
+       "ic": null,
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Resultado: variación real",
+        "en": "Result: real change"
+       },
+       "valor": -5.72745,
+       "ic": null,
+       "control": false
+      }
+     ]
+    }
+   ],
+   "limites": {
+    "es": "Es crédito, no gasto ejecutado. No dice que haya sido involuntario: decidir cuánto actualizar el presupuesto también es una decisión.",
+    "en": "This is credit, not actual spending. It does not mean it was unintended: deciding how much to update the budget is also a decision."
+   },
+   "grafo": {
+    "nodos": [
+     {
+      "id": "base",
+      "nombre": {
+       "es": "Crédito anterior",
+       "en": "Prior credit"
+      },
+      "observado": true
+     },
+     {
+      "id": "ley",
+      "nombre": {
+       "es": "Ley o prórroga",
+       "en": "Law or rollover"
+      },
+      "observado": true
+     },
+     {
+      "id": "ipc",
+      "nombre": {
+       "es": "Inflación",
+       "en": "Inflation"
+      },
+      "observado": true
+     },
+     {
+      "id": "recaudacion",
+      "nombre": {
+       "es": "Recaudación y meta fiscal",
+       "en": "Revenue and fiscal target"
+      },
+      "observado": false
+     },
+     {
+      "id": "original",
+      "nombre": {
+       "es": "Crédito original",
+       "en": "Original credit"
+      },
+      "observado": true
+     },
+     {
+      "id": "normas",
+      "nombre": {
+       "es": "Decretos y DA",
+       "en": "Decrees"
+      },
+      "observado": true
+     },
+     {
+      "id": "vigente",
+      "nombre": {
+       "es": "Crédito vigente",
+       "en": "Current credit"
+      },
+      "observado": true
+     },
+     {
+      "id": "real",
+      "nombre": {
+       "es": "Crédito real",
+       "en": "Real credit"
+      },
+      "observado": true
+     }
+    ],
+    "aristas": [
+     [
+      "base",
+      "original"
+     ],
+     [
+      "ley",
+      "original"
+     ],
+     [
+      "original",
+      "vigente"
+     ],
+     [
+      "normas",
+      "vigente"
+     ],
+     [
+      "vigente",
+      "real"
+     ],
+     [
+      "ipc",
+      "real"
+     ],
+     [
+      "ipc",
+      "normas"
+     ],
+     [
+      "ipc",
+      "recaudacion"
+     ],
+     [
+      "recaudacion",
+      "normas"
+     ],
+     [
+      "recaudacion",
+      "ley"
+     ]
+    ],
+    "tratamiento": [
+     "ipc",
+     "normas"
+    ],
+    "resultado": "real"
+   },
+   "enlaces": {
+    "informe": "https://github.com/Viny2030/Ajuste/blob/main/docs/CAUSAL_AJUSTE.md",
+    "datos": "https://github.com/Viny2030/Ajuste/blob/main/data/causal/ajuste.json"
+   }
+  },
+  {
+   "id": "gasto",
+   "sitio": {
+    "es": "Ajuste presupuestario",
+    "en": "Budget adjustment"
+   },
+   "pregunta": {
+    "es": "Cuando a un programa le bajan el crédito, ¿gasta menos?",
+    "en": "When a programme's credit is cut, does it spend less?"
+   },
+   "veredicto": "no_concluyente",
+   "respuesta": {
+    "es": "Gasta menos después, pero más de la mitad de esa diferencia ya existía antes del recorte. No se puede atribuir toda al recorte.",
+    "en": "It spends less afterwards, but more than half of that gap already existed before the cut. It cannot all be attributed to the cut."
+   },
+   "graficos": [
+    {
+     "titulo": {
+      "es": "Gasto que se pierde",
+      "en": "Spending lost"
+     },
+     "unidad": {
+      "es": "puntos de gasto por cada punto de crédito recortado",
+      "en": "points of spending per point of credit cut"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Resto del año",
+        "en": "Rest of the year"
+       },
+       "valor": 0.742,
+       "ic": [
+        0.5294,
+        0.9546
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Tres meses siguientes",
+        "en": "Next three months"
+       },
+       "valor": 0.248,
+       "ic": [
+        0.1773,
+        0.3187
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Control: tres meses anteriores (debía dar cero)",
+        "en": "Check: previous three months (should be zero)"
+       },
+       "valor": 0.2369,
+       "ic": [
+        0.1841,
+        0.2897
+       ],
+       "control": true
+      }
+     ]
+    }
+   ],
+   "limites": {
+    "es": "Junta todas las normas, sin distinguir cuál hizo cada recorte. No se observan la prioridad política ni los planes ya cancelados.",
+    "en": "It pools all legal instruments, without telling which one made each cut. Political priority and already cancelled plans are not observed."
+   },
+   "grafo": {
+    "nodos": [
+     {
+      "id": "ritmo",
+      "nombre": {
+       "es": "Ritmo de ejecución",
+       "en": "Spending pace"
+      },
+      "observado": true
+     },
+     {
+      "id": "programa",
+      "nombre": {
+       "es": "Tipo de programa",
+       "en": "Programme type"
+      },
+      "observado": true
+     },
+     {
+      "id": "prioridad",
+      "nombre": {
+       "es": "Prioridad política",
+       "en": "Political priority"
+      },
+      "observado": false
+     },
+     {
+      "id": "plan_cancelado",
+      "nombre": {
+       "es": "Plan cancelado",
+       "en": "Cancelled plan"
+      },
+      "observado": false
+     },
+     {
+      "id": "caja",
+      "nombre": {
+       "es": "Cuotas de pago",
+       "en": "Payment quotas"
+      },
+      "observado": false
+     },
+     {
+      "id": "recorte",
+      "nombre": {
+       "es": "Baja del crédito",
+       "en": "Credit cut"
+      },
+      "observado": true
+     },
+     {
+      "id": "gasto",
+      "nombre": {
+       "es": "Gasto",
+       "en": "Spending"
+      },
+      "observado": true
+     }
+    ],
+    "aristas": [
+     [
+      "ritmo",
+      "recorte"
+     ],
+     [
+      "ritmo",
+      "gasto"
+     ],
+     [
+      "programa",
+      "recorte"
+     ],
+     [
+      "programa",
+      "gasto"
+     ],
+     [
+      "programa",
+      "ritmo"
+     ],
+     [
+      "prioridad",
+      "recorte"
+     ],
+     [
+      "prioridad",
+      "gasto"
+     ],
+     [
+      "plan_cancelado",
+      "recorte"
+     ],
+     [
+      "plan_cancelado",
+      "gasto"
+     ],
+     [
+      "caja",
+      "ritmo"
+     ],
+     [
+      "caja",
+      "gasto"
+     ],
+     [
+      "recorte",
+      "gasto"
+     ]
+    ],
+    "tratamiento": [
+     "recorte"
+    ],
+    "resultado": "gasto"
+   },
+   "enlaces": {
+    "informe": "https://github.com/Viny2030/Ajuste/blob/main/docs/CAUSAL_GASTO.md",
+    "datos": "https://github.com/Viny2030/Ajuste/blob/main/data/causal/gasto.json",
+    "preregistro": "https://github.com/Viny2030/Ajuste/blob/main/docs/CAUSAL_GASTO_PREREGISTRO.md"
+   }
+  },
+  {
+   "id": "mandato",
+   "sitio": {
+    "es": "Senado",
+    "en": "Senate"
+   },
+   "pregunta": {
+    "es": "¿El último año de mandato aumenta las ausencias de los senadores?",
+    "en": "Does the final year of the term increase senators' absences?"
+   },
+   "veredicto": "no_concluyente",
+   "respuesta": {
+    "es": "No se encontró ese aumento. La diferencia va en sentido contrario, pero no se confirma al comparar senadores del mismo partido el mismo día.",
+    "en": "No such increase was found. The difference goes the other way, but it is not confirmed when comparing senators of the same party on the same day."
+   },
+   "graficos": [
+    {
+     "titulo": {
+      "es": "Cambio en las ausencias durante el último año",
+      "en": "Change in absences during the final year"
+     },
+     "unidad": {
+      "es": "puntos porcentuales",
+      "en": "percentage points"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Frente a los demás senadores",
+        "en": "Against all other senators"
+       },
+       "valor": -6.233,
+       "ic": [
+        -12.02,
+        -0.4503
+       ],
+       "control": false
+      },
+      {
+       "nombre": {
+        "es": "Mismo partido y mismo día",
+        "en": "Same party and same day"
+       },
+       "valor": -1.984,
+       "ic": [
+        -10.98,
+        7.012
+       ],
+       "control": false
+      }
+     ]
+    }
+   ],
+   "limites": {
+    "es": "Son 34 días de sesión: la fuente no tiene todas las votaciones. \"Ausente\" incluye licencias y misiones oficiales. Ningún senador se nombra ni se puntúa.",
+    "en": "It covers 34 session days: the source does not have every vote. \"Absent\" includes leave and official missions. No senator is named or scored."
+   },
+   "grafo": {
+    "nodos": [
+     {
+      "id": "calendario",
+      "nombre": {
+       "es": "Calendario electoral",
+       "en": "Electoral calendar"
+      },
+      "observado": true
+     },
+     {
+      "id": "senador",
+      "nombre": {
+       "es": "Rasgos del senador",
+       "en": "Senator traits"
+      },
+      "observado": true
+     },
+     {
+      "id": "dia",
+      "nombre": {
+       "es": "Sesión del día",
+       "en": "Day's session"
+      },
+      "observado": true
+     },
+     {
+      "id": "bloque",
+      "nombre": {
+       "es": "Decisión del bloque",
+       "en": "Bloc decision"
+      },
+      "observado": true
+     },
+     {
+      "id": "ultimo_anio",
+      "nombre": {
+       "es": "Último año",
+       "en": "Final year"
+      },
+      "observado": true
+     },
+     {
+      "id": "reeleccion",
+      "nombre": {
+       "es": "Reelección",
+       "en": "Re-election"
+      },
+      "observado": false
+     },
+     {
+      "id": "campania",
+      "nombre": {
+       "es": "Campaña",
+       "en": "Campaign"
+      },
+      "observado": false
+     },
+     {
+      "id": "salud",
+      "nombre": {
+       "es": "Salud",
+       "en": "Health"
+      },
+      "observado": false
+     },
+     {
+      "id": "ausencia",
+      "nombre": {
+       "es": "Ausencia",
+       "en": "Absence"
+      },
+      "observado": true
+     }
+    ],
+    "aristas": [
+     [
+      "calendario",
+      "ultimo_anio"
+     ],
+     [
+      "ultimo_anio",
+      "reeleccion"
+     ],
+     [
+      "ultimo_anio",
+      "campania"
+     ],
+     [
+      "reeleccion",
+      "campania"
+     ],
+     [
+      "reeleccion",
+      "ausencia"
+     ],
+     [
+      "campania",
+      "ausencia"
+     ],
+     [
+      "senador",
+      "ausencia"
+     ],
+     [
+      "senador",
+      "salud"
+     ],
+     [
+      "salud",
+      "ausencia"
+     ],
+     [
+      "dia",
+      "ausencia"
+     ],
+     [
+      "dia",
+      "bloque"
+     ],
+     [
+      "bloque",
+      "ausencia"
+     ]
+    ],
+    "tratamiento": [
+     "ultimo_anio"
+    ],
+    "resultado": "ausencia"
+   },
+   "enlaces": {
+    "informe": "https://github.com/Viny2030/monitor_legistativo_senadores/blob/main/docs/CAUSAL_MANDATO.md",
+    "datos": "https://github.com/Viny2030/monitor_legistativo_senadores/blob/main/data/causal/mandato.json",
+    "preregistro": "https://github.com/Viny2030/monitor_legistativo_senadores/blob/main/docs/CAUSAL_MANDATO_PREREGISTRO.md"
+   }
+  }
+ ],
+ "no_estimables": [
+  {
+   "sitio": {
+    "es": "Justicia",
+    "en": "Justice"
+   },
+   "motivo": {
+    "es": "Las causas son de juzgados provinciales y las vacantes, de la justicia federal y nacional: no se pueden cruzar.",
+    "en": "Cases come from provincial courts and vacancies from federal and national ones: they cannot be matched."
+   }
+  },
+  {
+   "sitio": {
+    "es": "MEACI",
+    "en": "MEACI"
+   },
+   "motivo": {
+    "es": "Son 31 casos y solo se conoce el año de la sanción.",
+    "en": "There are 31 cases and only the year of the sanction is known."
+   }
+  },
+  {
+   "sitio": {
+    "es": "Diputados",
+    "en": "Chamber of Deputies"
+   },
+   "motivo": {
+    "es": "Falta el detalle de asistencia por votación.",
+    "en": "Attendance by vote is not available."
+   }
+  },
+  {
+   "sitio": {
+    "es": "Vectores",
+    "en": "Influence vectors"
+   },
+   "motivo": {
+    "es": "Son puntajes de expertos, sin un resultado medible.",
+    "en": "These are expert scores, without a measurable outcome."
+   }
+  }
+ ]
+}
