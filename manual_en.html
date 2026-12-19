@@ -57,10 +57,11 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 <body>
 <header>
   <h1>📖 Transparency Ecosystem Manual</h1>
-  <p>The layers, the 12 sites and how they connect · Version 1.0 · November 2026</p>
+  <p>The layers, the 12 sites and how they connect · Version 1.1 · December 2026</p>
   <nav>
     <a href="/en">🗺️ Home</a>
     <a href="/grafo?lang=en">🕸️ Interactive graph</a>
+    <a href="/inferencia?lang=en">🔬 Causal inference</a>
     <a href="/manual">🇦🇷 Español</a>
   </nav>
 </header>
@@ -77,6 +78,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><a href="#fichas">Site profiles</a></li>
     <li><a href="#verificacion">How figures are verified</a></li>
     <li><a href="#recorridos">Investigation walkthroughs</a></li>
+    <li><a href="#inferencia">Causal inference</a></li>
     <li><a href="#limitaciones">Known limitations</a></li>
     <li><a href="#glosario">Glossary</a></li>
     <li><a href="#legal">Legal framework and disclaimer</a></li>
@@ -347,8 +349,42 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   </div>
 </section>
 
+<section id="inferencia">
+  <h2>8. Causal inference</h2>
+  <p>The monitors show <strong>what is happening</strong>. The <a href="/inferencia?lang=en">Causal inference</a> page asks <strong>why it happens</strong>: whether one thing produces another or they merely occur together. It uses the sites' data to answer five questions, each with its margin of error and its limits.</p>
+  <div class="nota"><strong>“Inconclusive” does not mean “there is no effect”.</strong> It means these data do not allow us to claim one. No result accuses any person, company or agency.</div>
+  <h3>The five questions</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Question</th><th>Sites</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/inferencia?lang=en#compras">Does the abbreviated tender favour known suppliers?</a></td><td>Contratos and Integridad (COMPR.AR data)</td><td>Inconclusive: among similar processes, the difference cannot be told apart from zero.</td></tr>
+      <tr><td><a href="/inferencia?lang=en#puerta">When someone moves from a private sector to an agency, or the other way round, does the agency buy more from that sector?</a></td><td>Decla and COMPR.AR</td><td>Inconclusive. For entries, those purchases were already rising before the move.</td></tr>
+      <tr><td><a href="/inferencia?lang=en#ajuste">Was the real fall of the budget caused by decrees or by inflation?</a></td><td>Ajuste</td><td>Exact calculation: inflation. Overall, decrees raised credit in pesos, but by less than prices rose.</td></tr>
+      <tr><td><a href="/inferencia?lang=en#gasto">When a programme's credit is cut, does it spend less?</a></td><td>Ajuste (Ministry of Economy data)</td><td>Inconclusive: it spends less, but more than half of the gap already existed before.</td></tr>
+      <tr><td><a href="/inferencia?lang=en#mandato">Does the final year of the term increase senators' absences?</a></td><td>Senators</td><td>Inconclusive: no such increase was found.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>How to read a result</h3>
+  <ol>
+    <li><strong>The label:</strong> <em>Inconclusive</em> or <em>Exact calculation</em>. An exact calculation has no margin of error, because it estimates nothing.</li>
+    <li><strong>The chart:</strong> the dot is the estimate and the line is its 95% confidence interval. If the line crosses zero, the result cannot be told apart from zero.</li>
+    <li><strong>The limits:</strong> what the data lack and what cannot be concluded.</li>
+    <li><strong>The causal graph</strong> (<em>See the causal graph</em>): each arrow is an assumption about what influences what. A blue border marks the cause and the outcome in question; a dashed one, what cannot be observed. Tapping a box highlights its arrows.</li>
+    <li><strong>The links:</strong> the full report, the rules written before computing anything and the figures, on GitHub (reports are in Spanish).</li>
+  </ol>
+  <h3>How they were made</h3>
+  <ul>
+    <li>The question, the method and the decision rule were written <strong>before</strong> computing anything, except for the exact calculation. That way the conclusion is not chosen after seeing the result.</li>
+    <li>Similar cases are compared with each other, and every result goes through checks that try to refute it.</li>
+    <li>Results are aggregate: no person is named or scored.</li>
+  </ul>
+  <h3>What could not be estimated</h3>
+  <p><strong>Justicia:</strong> cases come from provincial courts and vacancies from federal and national ones. <strong>MEACI:</strong> there are 31 cases and only the year of the sanction is known. <strong>Deputies:</strong> attendance by vote is not available. <strong>Vectores:</strong> these are expert scores, without a measurable outcome.</p>
+  <p>This page is <strong>not updated daily</strong>: the date of the results is shown at the bottom.</p>
+</section>
+
 <section id="limitaciones">
-  <h2>8. Known limitations</h2>
+  <h2>9. Known limitations</h2>
   <p>Found by the cross-validation and the site checks of 4–5 November 2026:</p>
   <ul>
     <li><strong>MEACI alerts:</strong> alerts tagged <code>contratos_v2</code> mean the sanctioned company has a <em>presence in Argentina</em>; none of the 13 sanctioned CUITs currently appears as a supplier in Contratos.</li>
@@ -361,7 +397,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="glosario">
-  <h2>9. Glossary</h2>
+  <h2>10. Glossary</h2>
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Official Gazette of the Argentine Republic. Its 3rd section publishes procurement notices and awards.</td></tr>
     <tr><th>COMPR.AR</th><td>The national public administration's electronic procurement system.</td></tr>
@@ -374,12 +410,17 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <tr><th>OA</th><td>Anti-Corruption Office: publishes asset declarations.</td></tr>
     <tr><th>HCDN</th><td>National Chamber of Deputies.</td></tr>
     <tr><th>XAI</th><td>Explainable AI: the system shows why it flags a risk.</td></tr>
+    <tr><th>Causal inference</th><td>Methods for studying whether one thing produces another, not just whether they occur together.</td></tr>
+    <tr><th>Causal graph</th><td>A drawing of the assumptions about what influences what. Also called a DAG.</td></tr>
+    <tr><th>95% CI</th><td>95% confidence interval: the margin of error of an estimate.</td></tr>
+    <tr><th>Pre-registration</th><td>A document with the question, the method and the decision rule, written before computing anything.</td></tr>
+    <tr><th>Inconclusive</th><td>The data do not allow an effect to be claimed. It does not prove there is none.</td></tr>
     <tr><th>NEST</th><td>Analytical framework for detecting and assessing strategic corruption by foreign states.</td></tr>
   </tbody></table></div>
 </section>
 
 <section id="legal">
-  <h2>10. Legal framework and disclaimer</h2>
+  <h2>11. Legal framework and disclaimer</h2>
   <p>All data comes from official public sources. Its reuse is covered by <strong>Law 27,275</strong> on Access to Public Information and <strong>Decree 1172/2003</strong>. Information on public officials in the exercise of their duties is processed in accordance with Law 25,326 and AAIP doctrine.</p>
   <div class="nota">⚠️ Indicators, indices and alerts are <strong>algorithmic risk results</strong> for academic and transparency purposes. They imply no value judgement, accusation or determination of responsibility regarding any person, company or agency.</div>
 </section>

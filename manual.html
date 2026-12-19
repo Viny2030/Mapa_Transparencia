@@ -57,10 +57,11 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 <body>
 <header>
   <h1>📖 Manual del Ecosistema de Transparencia</h1>
-  <p>Las capas, los 12 sitios y cómo se conectan entre sí · Versión 1.0 · noviembre 2026</p>
+  <p>Las capas, los 12 sitios y cómo se conectan entre sí · Versión 1.1 · diciembre 2026</p>
   <nav>
     <a href="/">🗺️ Portada</a>
     <a href="/grafo">🕸️ Grafo interactivo</a>
+    <a href="/inferencia">🔬 Inferencia causal</a>
     <a href="/en/manual">🇺🇸 English</a>
   </nav>
 </header>
@@ -77,6 +78,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><a href="#fichas">Ficha de cada sitio</a></li>
     <li><a href="#verificacion">Cómo se verifican las cifras</a></li>
     <li><a href="#recorridos">Recorridos de investigación</a></li>
+    <li><a href="#inferencia">Inferencia causal</a></li>
     <li><a href="#limitaciones">Limitaciones conocidas</a></li>
     <li><a href="#glosario">Glosario</a></li>
     <li><a href="#legal">Marco legal y aviso</a></li>
@@ -347,8 +349,42 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   </div>
 </section>
 
+<section id="inferencia">
+  <h2>8. Inferencia causal</h2>
+  <p>Los monitores muestran <strong>qué pasa</strong>. La página <a href="/inferencia">Inferencia causal</a> pregunta <strong>por qué pasa</strong>: si un hecho produce otro o si solo ocurren juntos. Usa los datos de los sitios para responder cinco preguntas, cada una con su margen de error y sus límites.</p>
+  <div class="nota"><strong>“No concluyente” no significa “no hay efecto”.</strong> Significa que estos datos no permiten afirmarlo. Ningún resultado acusa a una persona, una empresa o un organismo.</div>
+  <h3>Las cinco preguntas</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Pregunta</th><th>Sitios</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/inferencia#compras">¿La compulsa abreviada favorece a los proveedores conocidos?</a></td><td>Contratos e Integridad (datos de COMPR.AR)</td><td>No concluyente: entre procesos parecidos, la diferencia no se distingue de cero.</td></tr>
+      <tr><td><a href="/inferencia#puerta">Cuando alguien pasa de un sector privado a un organismo, o al revés, ¿el organismo le compra más a ese sector?</a></td><td>Decla y COMPR.AR</td><td>No concluyente. En las entradas, esas compras ya venían subiendo antes del paso.</td></tr>
+      <tr><td><a href="/inferencia#ajuste">¿La caída real del presupuesto la hicieron los decretos o la inflación?</a></td><td>Ajuste</td><td>Cuenta exacta: la inflación. Los decretos, en el total, aumentaron el crédito en pesos, pero menos que los precios.</td></tr>
+      <tr><td><a href="/inferencia#gasto">Cuando a un programa le bajan el crédito, ¿gasta menos?</a></td><td>Ajuste (datos de MECON)</td><td>No concluyente: gasta menos, pero más de la mitad de la diferencia ya existía antes.</td></tr>
+      <tr><td><a href="/inferencia#mandato">¿El último año de mandato aumenta las ausencias de los senadores?</a></td><td>Senadores</td><td>No concluyente: no se encontró ese aumento.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Cómo leer un resultado</h3>
+  <ol>
+    <li><strong>La etiqueta:</strong> <em>No concluyente</em> o <em>Cuenta exacta</em>. Una cuenta exacta no tiene margen de error, porque no estima nada.</li>
+    <li><strong>El gráfico:</strong> el punto es la estimación y la línea, su intervalo de confianza del 95 %. Si la línea cruza el cero, el resultado no se distingue de cero.</li>
+    <li><strong>Los límites:</strong> qué falta en los datos y qué no se puede concluir.</li>
+    <li><strong>El grafo causal</strong> (<em>Ver el grafo causal</em>): cada flecha es un supuesto sobre qué influye en qué. El borde azul marca la causa y el resultado de la pregunta; el punteado, lo que no se puede observar. Al tocar un recuadro se resaltan sus flechas.</li>
+    <li><strong>Los enlaces:</strong> el informe completo, las reglas escritas antes de calcular y los números, en GitHub.</li>
+  </ol>
+  <h3>Cómo se hicieron</h3>
+  <ul>
+    <li>La pregunta, el método y la regla para decidir se escribieron <strong>antes</strong> de calcular, salvo en la cuenta exacta. Así no se elige la conclusión después de ver el resultado.</li>
+    <li>Se comparan casos parecidos entre sí, y cada resultado pasa por pruebas que intentan refutarlo.</li>
+    <li>Los resultados son agregados: no se nombra ni se puntúa a ninguna persona.</li>
+  </ul>
+  <h3>Lo que no se pudo estimar</h3>
+  <p><strong>Justicia:</strong> las causas son de juzgados provinciales y las vacantes, de la justicia federal y nacional. <strong>MEACI:</strong> son 31 casos y solo se conoce el año de la sanción. <strong>Diputados:</strong> falta la asistencia por votación. <strong>Vectores:</strong> son puntajes de expertos, sin un resultado medible.</p>
+  <p>Esta página <strong>no se actualiza todos los días</strong>: al pie figura la fecha de los resultados.</p>
+</section>
+
 <section id="limitaciones">
-  <h2>8. Limitaciones conocidas</h2>
+  <h2>9. Limitaciones conocidas</h2>
   <p>Detectadas por la validación cruzada y la verificación de sitios del 04–05/11/2026:</p>
   <ul>
     <li><strong>Alertas de MEACI:</strong> las alertas etiquetadas <code>contratos_v2</code> indican que la empresa sancionada tiene <em>presencia en Argentina</em>; ninguna de las 13 CUIT sancionadas figura hoy como proveedora en Contratos.</li>
@@ -361,7 +397,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="glosario">
-  <h2>9. Glosario</h2>
+  <h2>10. Glosario</h2>
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Boletín Oficial de la República Argentina. La 3.ª sección publica avisos de contrataciones y adjudicaciones.</td></tr>
     <tr><th>COMPR.AR</th><td>Sistema electrónico de compras y contrataciones de la Administración Pública Nacional.</td></tr>
@@ -374,12 +410,17 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <tr><th>OA</th><td>Oficina Anticorrupción: publica las declaraciones juradas patrimoniales.</td></tr>
     <tr><th>HCDN</th><td>Honorable Cámara de Diputados de la Nación.</td></tr>
     <tr><th>XAI</th><td>Inteligencia artificial explicable: el sistema muestra por qué marca un riesgo.</td></tr>
+    <tr><th>Inferencia causal</th><td>Métodos para estudiar si un hecho produce otro, y no solo si ocurren juntos.</td></tr>
+    <tr><th>Grafo causal</th><td>Dibujo de los supuestos sobre qué influye en qué. También se lo llama DAG.</td></tr>
+    <tr><th>IC 95 %</th><td>Intervalo de confianza del 95 %: el margen de error de una estimación.</td></tr>
+    <tr><th>Preregistro</th><td>Documento con la pregunta, el método y la regla para decidir, escrito antes de calcular.</td></tr>
+    <tr><th>No concluyente</th><td>Los datos no permiten afirmar un efecto. No prueba que no exista.</td></tr>
     <tr><th>NEST</th><td>Framework analítico para detectar y evaluar corrupción estratégica por parte de estados extranjeros.</td></tr>
   </tbody></table></div>
 </section>
 
 <section id="legal">
-  <h2>10. Marco legal y aviso</h2>
+  <h2>11. Marco legal y aviso</h2>
   <p>Todos los datos provienen de fuentes oficiales públicas. Su reutilización está amparada por la <strong>Ley 27.275</strong> de Acceso a la Información Pública y el <strong>Decreto 1172/2003</strong>. Se procesa información de funcionarios públicos en ejercicio de sus funciones, conforme a la Ley 25.326 y la doctrina de la AAIP.</p>
   <div class="nota">⚠️ Los indicadores, índices y alertas son <strong>resultados algorítmicos de riesgo</strong> con fines académicos y de transparencia. No implican juicio de valor, acusación ni determinación de responsabilidad sobre ninguna persona, empresa u organismo.</div>
 </section>
