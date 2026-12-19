@@ -142,8 +142,10 @@ HTML_CONTENT = """<!DOCTYPE html>
   <a href="/grafo">🕸️ Grafo</a>
   <a href="/funcionamiento">⚙️ Cómo funciona cada sitio</a>
   <a href="/informe">📅 Informe de actualización</a>
+  <a href="/inferencia">🔬 Inferencia causal</a>
   <a href="/funcionamiento?lang=en" lang="en">⚙️ How each site works</a>
   <a href="/informe?lang=en" lang="en">📅 Update report</a>
+  <a href="/inferencia?lang=en" lang="en">🔬 Causal inference</a>
   <a href="/docs">🔧 API</a>
   <a href="/en">🇺🇸 English</a>
 </nav>
@@ -559,6 +561,18 @@ async def api_informe():
 async def informe():
     """Informe de actualización de los 11 sitios (?lang=en para inglés)."""
     return _pagina("informe.html")
+
+
+@app.get("/inferencia", response_class=HTMLResponse)
+async def inferencia():
+    """Análisis de causa y efecto sobre los datos de la red (?lang=en para inglés)."""
+    return _pagina("inferencia.html")
+
+
+@app.get("/inferencia.json")
+async def inferencia_json():
+    """Resultados y grafos de /inferencia (los arma scripts/armar_inferencia.py)."""
+    return JSONResponse(json.loads((_BASE_DIR / "inferencia.json").read_text(encoding="utf-8")))
 
 
 @app.get("/manual", response_class=HTMLResponse)
