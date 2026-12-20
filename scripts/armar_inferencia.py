@@ -307,12 +307,21 @@ def compras(d, amp):
             "y los vínculos previos quedarían repartidos por igual.",
             "Take purchases that the rules allow through either route and draw lots to decide which one is used. The draw "
             "would spread urgency and prior ties evenly."),
-        "dato": b("Cuántas ofertas recibió cada proceso. COMPR.AR no lo publica.",
-                  "How many bids each process received. COMPR.AR does not publish it."),
-        "limites": b("COMPR.AR no publica cuántas ofertas recibe cada proceso. Tampoco se observan el tamaño del mercado, "
-                     "la urgencia ni la captura.",
-                     "COMPR.AR does not publish how many bids each process receives. Market size, urgency and capture are "
-                     "not observed either."),
+        "dato": b(
+            "Cuántas ofertas recibió cada uno de los procesos comparados. Los datos abiertos no lo traen, pero la "
+            "página de cada proceso en COMPR.AR sí lo muestra: hay que leerlas de a una. Un trabajo reciente "
+            "muestra que el texto de los requisitos ayuda a anticipar la oferta única antes de que se presenten "
+            "las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares).",
+            "How many bids each of the compared processes received. The open dataset does not include it, but "
+            "each process page on COMPR.AR does show it: the pages have to be read one by one. Recent work shows "
+            "that the text of eligibility requirements helps anticipate single bidding before bids are submitted "
+            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)."),
+        "limites": b(
+            "Este análisis no usa cuántas ofertas recibió cada proceso: no está en los datos abiertos de "
+            "COMPR.AR, solo en la página de cada uno. Tampoco se observan el tamaño del mercado, la urgencia ni "
+            "la captura.",
+            "This analysis does not use how many bids each process received: it is not in COMPR.AR's open "
+            "dataset, only on each process page. Market size, urgency and capture are not observed either."),
         "grafo": grafo("compras", d["dag"], "procedimiento", "recurrencia", d["dag"]["ajuste"]),
         "enlaces": {**enlaces("Integridad", "CAUSAL_COMPRAS", "compras"),
                     "ampliacion": WEB.format(repo="Integridad", ruta="docs/CAUSAL_AMPLIACION.md")}}

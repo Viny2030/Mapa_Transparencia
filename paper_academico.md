@@ -43,6 +43,8 @@ Attribution methods explain a trained model after the fact. This platform takes 
 
 Training a supervised classifier would require a set of contracts with confirmed outcomes, which the platform does not have. It remains future work.
 
+Recent work shows that the text of eligibility requirements helps anticipate single bidding before bids are submitted (Longobucco et al., 2026). Single bidding signals low competition rather than corruption, but it is an observable outcome against which rule-based alerts can be tested. The number of bids is not in COMPR.AR's open dataset, yet each procedure's page shows it. In a pre-registered random sample of 200 procedures opened between September 2024 and June 2026, excluding direct awards justified by exclusivity and similar grounds, 22% received a single bid (14% in open tenders, 23% in abbreviated direct contracting and 26% in restricted tenders). None of the three contract-level alerts tested (direct contracting, a supplier that had already won from the same buyer, and an estimated amount just below a procedure threshold) was associated with single bidding; the sample could only detect large differences. The platform draws on that line of work but does not apply its method.
+
 ---
 
 ## 3. Platform architecture
@@ -115,6 +117,8 @@ The IRI has not been validated yet. Formal validation is planned through three m
 
 **Cross-country replication** will apply the IRI methodology to Uruguay and Chile — countries with similar institutional structures but different corruption profiles — to evaluate discriminant validity and international generalizability.
 
+A first test against an observed outcome is reported in Section 2.2: in a sample of 200 procedures, none of the contract-level alerts was associated with single bidding. A larger sample is planned before single bidding is considered as a procurement component.
+
 *Validation results will be reported in a separate paper.*
 
 ---
@@ -163,6 +167,7 @@ The most significant implication is replicability: the methodology is country-ag
 
 - Fazekas, M., & Kocsis, G. (2020). Uncovering high-level corruption: Cross-national objective corruption risk indicators using public procurement data. *British Journal of Political Science*, 50(1), 155–164.
 - Ferwerda, J., Deleanu, I., & Unger, B. (2017). Corruption in public procurement: Finding the right indicators. *European Journal on Criminal Policy and Research*, 23(2), 245–267.
+- Longobucco, A., Ravenda, F., Alshut, F., Fazekas, M., Garcia-Bernardo, J., Montagnani, D., Raballo, A., Mira, A., & Ferwerda, J. (2026). Open for all, fit for one: LLM-embeddings of procurement eligibility requirements as ex-ante corruption risk signal. arXiv:2612.19432 (preprint, under review). https://doi.org/10.48550/arXiv.2612.19432
 - Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, 30.
 - Monteverde, V.H. (2021). Great corruption – theory of corrupt phenomena. *Journal of Financial Crime*, 28(2), 580–592. https://doi.org/10.1108/JFC-07-2019-0104
 - Monteverde, V.H. (2022). The cost of corruption and undue private benefit: Two hidden faces of the same mirror. *Journal of Financial Crime*, 29(2), 653–664. https://doi.org/10.1108/JFC-03-2021-0064
