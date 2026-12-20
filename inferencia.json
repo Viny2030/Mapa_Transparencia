@@ -184,8 +184,8 @@
    ],
    "pruebas": [
     {
-     "es": "El grafo era incompleto. Se probaron 5 independencias que predice y los datos contradicen 4: le faltan flechas, por ejemplo entre el período y el historial. Al agregarlas hay que controlar lo mismo, así que la respuesta no cambia.",
-     "en": "The graph was incomplete. 5 independences it predicts were tested and the data contradict 4: arrows are missing, for instance between period and track record. Adding them leaves the same things to control for, so the answer stands."
+     "es": "El grafo original era incompleto. Se probaron 5 independencias que predecía y los datos contradijeron 4. Las flechas que faltaban ya están en el dibujo. Hay que controlar lo mismo que antes, así que la respuesta no cambia.",
+     "en": "The original graph was incomplete. 5 independences it predicted were tested and the data contradicted 4. The missing arrows are now in the drawing. The same things have to be controlled for, so the answer stands."
     },
     {
      "es": "El promedio esconde diferencias. En uno de los 6 organismos con datos suficientes, la compulsa abreviada va con 5,7 puntos menos de proveedores conocidos, no más. En ningún organismo, rubro o período se confirmó un aumento.",
@@ -262,7 +262,7 @@
        "en": "Track record"
       },
       "observado": true,
-      "papel": "solo_resultado"
+      "papel": "bloqueado"
      },
      {
       "id": "mercado",
@@ -486,6 +486,22 @@
      [
       "recurrencia",
       "concentracion"
+     ],
+     [
+      "periodo",
+      "modalidad"
+     ],
+     [
+      "periodo",
+      "historial"
+     ],
+     [
+      "historial",
+      "modalidad"
+     ],
+     [
+      "modalidad",
+      "monto"
      ]
     ],
     "tratamiento": [

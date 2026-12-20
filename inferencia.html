@@ -47,6 +47,7 @@ details{margin-top:.9rem}
 summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--azul)}
 .grafo{overflow-x:auto;margin-top:.5rem}
 .grafo svg{display:block;margin:0 auto;font-family:inherit}
+@media(min-width:900px){.grafo svg{max-width:100%;height:auto}}
 .grafo rect{fill:var(--cab);stroke:var(--eje)}
 .grafo .oculto rect{stroke-dasharray:4 3;fill:var(--card)}
 .grafo .clave rect{stroke:var(--marca);stroke-width:2.5}
@@ -107,6 +108,7 @@ const TX = {
     experimento: 'Experimento', dato: 'Dato que falta', impres: 'Resultado', imptam: 'Importante es', sube: 'Que suba', baja: 'Que baje',
     impnota: 'Supone que no quedan causas sin observar, así que la duda real es mayor. Cada celda muestra el rango entre dos puntos de partida: sin opinión previa y escéptico.',
     papel: {controlado: ['Confusor controlado', 'influye en la causa y en el resultado; se comparan casos iguales en esto'],
+      bloqueado: ['Confusor ya cubierto', 'influye en los dos, pero hacia la causa pasa por algo que ya se controla'],
       no_observado: ['Confusor no observado', 'influye en los dos y no hay datos: es lo que puede engañar'],
       paso: ['Paso intermedio', 'por acá pasaría el efecto; controlarlo lo taparía'],
       solo_resultado: ['Influye solo en el resultado', 'no confunde'], solo_causa: ['Influye solo en la causa', 'no confunde'],
@@ -132,6 +134,7 @@ const TX = {
     experimento: 'Experiment', dato: 'Missing data', impres: 'Outcome', imptam: 'Important means', sube: 'Goes up', baja: 'Goes down',
     impnota: 'It assumes there are no unobserved causes left, so the real doubt is larger. Each cell shows the range between two starting points: no prior opinion and a sceptical one.',
     papel: {controlado: ['Controlled confounder', 'influences both the cause and the outcome; cases alike on this are compared'],
+      bloqueado: ['Confounder already covered', 'influences both, but reaches the cause through something already controlled'],
       no_observado: ['Unobserved confounder', 'influences both and there are no data: this is what can mislead'],
       paso: ['Intermediate step', 'the effect would pass through here; controlling for it would hide it'],
       solo_resultado: ['Influences only the outcome', 'does not confound'], solo_causa: ['Influences only the cause', 'does not confound'],

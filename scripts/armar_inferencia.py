@@ -129,17 +129,23 @@ def papel(n, observado, aristas, causa, resultado, controles):
     influye_resultado = resultado in _alcanza(sin_causa, n)
     if influye_causa and influye_resultado:
         if observado:
-            if n not in controles:
+            if n in controles:
+                return "controlado"
+            if not separados(sin_causa, n, causa, controles):
                 raise ValueError(f"{n}: confusor observado sin controlar")
-            return "controlado"
+            return "bloqueado"
         return "no_observado"
     return "solo_resultado" if influye_resultado else "solo_causa"
 
 
 def grafo(clave, dag, tratamiento, resultado, controles):
     nombres, aristas = NODOS[clave], [[a["origen"], a["destino"]] for a in dag["aristas"]]
+    # el papel de lo observado se mira sin lo no observado, que se informa aparte
+    ocultos = {n["id"] for n in dag["nodos"] if not n["observado"]} - _alcanza(aristas, tratamiento)
+    visibles = [a for a in aristas if not ocultos & set(a)]
     return {"nodos": [{"id": n["id"], "nombre": nombres[n["id"]], "observado": n["observado"],
-                       "papel": papel(n["id"], n["observado"], aristas, tratamiento, resultado, controles)}
+                       "papel": papel(n["id"], n["observado"], visibles if n["observado"] else aristas, tratamiento,
+                                      resultado, controles)}
                       for n in dag["nodos"]],
             "aristas": aristas, "tratamiento": [tratamiento], "resultado": resultado}
 
@@ -236,10 +242,10 @@ def pruebas_compras(amp):
     n, malas, baja = len(g["pruebas"]), g["contradichas"], abs(100 * org["destacados"][0]["efecto"])
     fuera = round(100 * dml["fuera_de_soporte"] / dml["n_total"])
     return [
-        b(f"El grafo era incompleto. Se probaron {n} independencias que predice y los datos contradicen {malas}: le faltan flechas, por "
-          "ejemplo entre el período y el historial. Al agregarlas hay que controlar lo mismo, así que la respuesta no cambia.",
-          f"The graph was incomplete. {n} independences it predicts were tested and the data contradict {malas}: arrows are missing, for "
-          "instance between period and track record. Adding them leaves the same things to control for, so the answer stands."),
+        b(f"El grafo original era incompleto. Se probaron {n} independencias que predecía y los datos contradijeron {malas}. "
+          "Las flechas que faltaban ya están en el dibujo. Hay que controlar lo mismo que antes, así que la respuesta no cambia.",
+          f"The original graph was incomplete. {n} independences it predicted were tested and the data contradicted {malas}. "
+          "The missing arrows are now in the drawing. The same things have to be controlled for, so the answer stands."),
         b(f"El promedio esconde diferencias. En uno de los {org['organismos']} organismos con datos suficientes, la compulsa "
           f"abreviada va con {str(round(baja, 1)).replace('.', ',')} puntos menos de proveedores conocidos, no más. En ningún "
           "organismo, rubro o período se confirmó un aumento.",

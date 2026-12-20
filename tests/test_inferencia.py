@@ -114,8 +114,17 @@ def test_papeles():
     rol = lambda n, visto=True, z=("z",): ai.papel(n, visto, flechas, "x", "y", z)  # noqa: E731
     assert [rol(n) for n in "xyzmwqc"] == ["causa", "resultado", "controlado", "paso", "solo_resultado", "solo_causa", "posterior"]
     assert rol("z", visto=False) == "no_observado"
+    # h llega a la causa solo a través de z, que se controla
+    assert ai.papel("h", True, flechas + [["h", "z"], ["h", "y"]], "x", "y", ("z",)) == "bloqueado"
     with pytest.raises(ValueError):
         rol("z", z=())
+
+
+def test_el_grafo_de_compras_es_el_corregido():
+    g = next(a for a in _datos()["analisis"] if a["id"] == "compras")["grafo"]
+    faltaban = [["periodo", "modalidad"], ["periodo", "historial"], ["historial", "modalidad"], ["modalidad", "monto"]]
+    assert all(x in g["aristas"] for x in faltaban)
+    assert {n["id"]: n["papel"] for n in g["nodos"]}["historial"] == "bloqueado"
 
 
 def test_predicciones_del_grafo():
