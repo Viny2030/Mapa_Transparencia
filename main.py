@@ -338,7 +338,7 @@ HTML_CONTENT = """<!DOCTYPE html>
       <h3>Ph.D. Vicente Humberto Monteverde</h3>
       <p>Investigador en economía política y fenómenos de corrupción. Doctor en Ciencias Económicas.
          Autor de la teoría de <em>Transferencia Regresiva de Ingresos</em> y desarrollador del
-         algoritmo XAI aplicado al análisis de contrataciones públicas.</p>
+         algoritmo aplicado al análisis de contrataciones públicas.</p>
       <p>Publicaciones en <em>Journal of Financial Crime</em> (Emerald Publishing).
          Asesor en transparencia y auditoría algorítmica del gasto público.</p>
       <div class="autor-mails">
