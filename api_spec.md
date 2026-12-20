@@ -29,7 +29,7 @@
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/iri/resumen` | Global IRI summary + breakdown by area |
-| GET | `/iri/datos` | IRI score for every organism (146 total) |
+| GET | `/iri/datos` | IRI score for every organism (143 total) |
 | GET | `/iri/top-riesgo` | Top N highest-risk organisms (`?n=`) |
 
 **Example — GET /iri/resumen:**
