@@ -35,6 +35,9 @@ td small{display:block;color:var(--tenue);font-size:.74rem}
 .et{display:inline-block;padding:.08rem .5rem;border-radius:5px;font-weight:600;font-size:.74rem;white-space:nowrap}
 .ok{color:var(--ok);background:var(--ok-bg)}.con{color:var(--con);background:var(--con-bg)}
 .tec{color:var(--tec);background:var(--tec-bg)}.neu{color:var(--neu);background:var(--neu-bg)}
+.acc{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.acc a{color:var(--azul);border:1px solid var(--azul);border-radius:6px;padding:.2rem .6rem;font-size:.76rem;font-weight:600;text-decoration:none}
+.acc a:hover{text-decoration:underline}
 .error{color:var(--tec);padding:1rem 0}
 </style>
 </head>
@@ -67,6 +70,7 @@ const TX = {
     eok: 'Al día', etec: 'Falló la actualización', econ: 'La fuente no publicó datos nuevos', sinficha: 'Sin ficha', caido: 'No responde', todoal: 'Todo al día', atraso: 'con atraso',
     sinfichatxt: 'Este sitio todavía no publica su ficha: solo se controla que responda.',
     nota: 'Una falla técnica se arregla con código. Un dato para revisar depende de la fuente oficial o de una revisión manual. Que un sitio se haya actualizado hoy no significa que el dato sea de hoy.',
+    bajar: 'Bajar nómina', subir: 'Subir CSV', subirayuda: 'Abre la carpeta nomina/ en GitHub. Solo puede subir quien administra el repositorio.',
     error: 'No se pudo armar el informe: ',
   },
   en: {
@@ -78,6 +82,7 @@ const TX = {
     eok: 'Up to date', etec: 'Update failed', econ: 'The source published nothing new', sinficha: 'No data sheet', caido: 'Not responding', todoal: 'All up to date', atraso: 'delayed',
     sinfichatxt: 'This site does not publish its data sheet yet: only its availability is checked.',
     nota: 'A technical failure is fixed with code. Data to review depends on the official source or on a manual review. A site updated today does not mean its data is from today. Data names and sources are shown in Spanish, as each site publishes them.',
+    bajar: 'Download payroll', subir: 'Upload CSV', subirayuda: 'Opens the nomina/ folder on GitHub. Only the repository owner can upload.',
     error: 'The report could not be built: ',
   },
 };
@@ -104,6 +109,21 @@ function textos() {
   document.getElementById('generado').textContent = t('cargando');
 }
 
+// Datos de carga manual: la fuente exige un navegador, así que el paso lo hace
+// una persona. Clave: id del sitio / id del dato en su /api/frescura.
+const ACCIONES = {
+  'jefatura/nomina': {
+    bajar: 'https://mapadelestado.dyte.gob.ar/back/api/datos.php?db=m&id=9&fi=csv',
+    subir: 'https://github.com/Viny2030/jefatura_gabinete/upload/main/nomina',
+  },
+};
+
+function acciones(s, d) {
+  const a = ACCIONES[`${s.id}/${d.id}`];
+  if (!a) return '';
+  return `<div class="acc"><a href="${esc(a.bajar)}" target="_blank" rel="noopener">${t('bajar')}</a><a href="${esc(a.subir)}" target="_blank" rel="noopener" title="${t('subirayuda')}">${t('subir')}</a></div>`;
+}
+
 function etiqueta(d) {
   if (d.estado === 'atrasado_tecnico') return `<span class="et tec">${t('etec')}</span>`;
   if (d.estado === 'atrasado_contenido') return `<span class="et con">${esc(LANG === 'es' && d.texto_estado ? d.texto_estado : t('econ'))}</span>`;
@@ -121,7 +141,7 @@ function sitio(s) {
   let cuerpo = '';
   if (s.con_ficha) {
     const filas = (s.datos || []).map(d => `<tr>
-      <td><strong>${esc(d.dato || d.id)}</strong>${d.nota ? `<small>${esc(d.nota)}</small>` : ''}</td>
+      <td><strong>${esc(d.dato || d.id)}</strong>${d.nota ? `<small>${esc(d.nota)}</small>` : ''}${acciones(s, d)}</td>
       <td>${esc(d.fuente || '—')}</td><td>${esc(d.periodo || '—')}</td>
       <td>${esc(fecha(d.ultima_carga) || t('manual'))}<small>${esc(d.frecuencia || '')}</small></td><td>${etiqueta(d)}</td></tr>`).join('');
     cuerpo = `<div class="tabla"><table><thead><tr><th>${t('dato')}</th><th>${t('fuente')}</th><th>${t('periodo')}</th><th>${t('carga')}</th><th>${t('estado')}</th></tr></thead><tbody>${filas}</tbody></table></div>`;
