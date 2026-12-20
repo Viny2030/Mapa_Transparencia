@@ -29,12 +29,12 @@ El IRI es el núcleo metodológico de la plataforma. Es un score compuesto que a
 
 | Dimensión | Peso | Descripción |
 |---|---|---|
-| Riesgo Financiero | 35% | Anomalías en ejecución presupuestaria y pagos |
-| Riesgo de Contratación | 30% | Irregularidades en licitaciones y contratos públicos (XAI) |
-| Riesgo Operativo | 20% | Ausentismo, productividad y desempeño institucional |
-| Riesgo de Datos | 15% | Calidad, completitud y actualización de la información pública |
+| Riesgo Financiero | 35% | Crédito sin ejecutar (Diputados); tasa de vacantes (Justicia) |
+| Riesgo de Contratación | 30% | Porcentaje de contrataciones directas en COMPR.AR (Ejecutivo) |
+| Riesgo Operativo | 20% | Inasistencia (Congreso); tasa de vacantes (Justicia) |
+| Riesgo de Datos | 15% | Tasa de vacantes (solo Justicia, provisorio) |
 
-El componente de Riesgo de Contratación utiliza **XAI (Explainable AI)** para identificar patrones irregulares en los datos de COMPR.AR y BORA, haciendo que cada alerta sea interpretable y auditable.
+Todos los componentes son **reglas explícitas**, no modelos entrenados. Si a un organismo le falta un componente, se reponderan los demás: hoy la mayoría tiene uno solo, así que los puntajes no se pueden comparar entre poderes. Detalle en `whitepaper_iri.md`.
 
 ### Los sitios, organizados en capas
 
@@ -44,7 +44,7 @@ El ecosistema tiene **11 sitios** ordenados en capas según qué tan cerca está
 |---|---|---|---|
 | Portal | [Mapa](https://mapa.ecosistematransparencia.com.ar) | Integra todos los sitios, estado en vivo, validación cruzada diaria | Los propios sitios |
 | 1 · Contratos y Ejecutivo | [Comprar](https://comprar.ecosistematransparencia.com.ar) | Contratos v1: adjudicaciones BORA cruzadas con COMPR.AR y TGN | BORA · COMPR.AR · TGN |
-| 1 · Contratos y Ejecutivo | [Contratos](https://contratos.ecosistematransparencia.com.ar) | Contratos v2: riesgo XAI por organismo y proveedor | BORA · COMPR.AR · TGN |
+| 1 · Contratos y Ejecutivo | [Contratos](https://contratos.ecosistematransparencia.com.ar) | Contratos v2: alertas de riesgo por reglas, por organismo y proveedor | BORA · COMPR.AR · TGN |
 | 1 · Contratos y Ejecutivo | [Jefatura](https://jefatura.ecosistematransparencia.com.ar) | Monitor Ejecutivo: JGM · SGP · Presidencia, nómina y alertas | Mapa del Estado · COMPR.AR · BORA |
 | 2 · Análisis transversal | [Monitor IRI](https://monitor.ecosistematransparencia.com.ar) | Índice de Riesgo Institucional por organismo | Justicia · Diputados · Senadores · COMPR.AR |
 | 2 · Análisis transversal | [MEACI](https://meaci.ecosistematransparencia.com.ar) | Empresas sancionadas en casos internacionales de corrupción | OCDE · DOJ · SFO · PNF |
@@ -101,12 +101,12 @@ The IRI is the platform's methodological core. It is a composite score aggregati
 
 | Dimension | Weight | Description |
 |---|---|---|
-| Financial Risk | 35% | Anomalies in budget execution and payment flows |
-| Procurement Risk | 30% | Irregularities in public tenders and contracts (XAI) |
-| Operational Risk | 20% | Absenteeism, productivity, and institutional performance |
-| Data Risk | 15% | Quality, completeness, and timeliness of public information |
+| Financial Risk | 35% | Unexecuted credit (Deputies); vacancy rate (judiciary) |
+| Procurement Risk | 30% | Share of direct awards in COMPR.AR (Executive) |
+| Operational Risk | 20% | Absence rate (Congress); vacancy rate (judiciary) |
+| Data Risk | 15% | Vacancy rate (judiciary only, provisional) |
 
-The Procurement Risk component uses **XAI (Explainable AI)** to identify irregular patterns in COMPR.AR and BORA data, making every alert interpretable and auditable.
+All components are **explicit rules**, not trained models. When a unit lacks a component, the others are reweighted: today most units have only one, so scores are not comparable across branches. Details in `whitepaper_iri.md`.
 
 ### The sites, organised in layers
 
@@ -116,7 +116,7 @@ The ecosystem has **11 sites** arranged in layers by how close they are to the o
 |---|---|---|---|
 | Portal | [Mapa](https://mapa.ecosistematransparencia.com.ar/en) | Integrates every site, live status, daily cross-validation | The sites themselves |
 | 1 · Procurement & Executive | [Comprar](https://comprar.ecosistematransparencia.com.ar) | Contracts v1: BORA awards cross-checked with COMPR.AR and TGN | BORA · COMPR.AR · TGN |
-| 1 · Procurement & Executive | [Contratos](https://contratos.ecosistematransparencia.com.ar) | Contracts v2: XAI risk by agency and supplier | BORA · COMPR.AR · TGN |
+| 1 · Procurement & Executive | [Contratos](https://contratos.ecosistematransparencia.com.ar) | Contracts v2: rule-based risk alerts by agency and supplier | BORA · COMPR.AR · TGN |
 | 1 · Procurement & Executive | [Jefatura](https://jefatura.ecosistematransparencia.com.ar) | Executive monitor: JGM · SGP · Presidency, roster and alerts | Mapa del Estado · COMPR.AR · BORA |
 | 2 · Cross-cutting analysis | [IRI Monitor](https://monitor.ecosistematransparencia.com.ar) | Institutional Risk Index per agency | Judiciary · Deputies · Senators · COMPR.AR |
 | 2 · Cross-cutting analysis | [MEACI](https://meaci.ecosistematransparencia.com.ar) | Companies sanctioned in international corruption cases | OECD · DOJ · SFO · PNF |

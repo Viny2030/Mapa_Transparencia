@@ -9,7 +9,7 @@
 **Mapa de Transparencia**
 *Algorithmic monitoring of all three branches of the Argentine government*
 
-🗺️ Real-time · Open source · Official data · XAI-powered
+🗺️ Real-time · Open source · Official data · Explicit rules
 
 mapa.ecosistematransparencia.com.ar
 
@@ -35,7 +35,7 @@ mapa.ecosistematransparencia.com.ar
 Mapa de Transparencia is the first open-source platform to:
 - Monitor all three branches of the Argentine State simultaneously
 - Calculate a composite Institutional Risk Index (IRI) in real time
-- Use Explainable AI (XAI) to make every alert interpretable
+- Use explicit, published rules so every alert can be checked
 - Operate entirely on official public data — no scraping, no inference
 
 ---
@@ -46,12 +46,12 @@ Mapa de Transparencia is the first open-source platform to:
 
 | Dimension | Weight | What it measures |
 |---|---|---|
-| Financial Risk (R_F) | 35% | Budget anomalies, payment flows |
-| Procurement Risk (R_C) | 30% | Contract irregularities (XAI) |
-| Operational Risk (R_O) | 20% | Performance, absenteeism |
-| Data Risk (R_D) | 15% | Publication quality & timeliness |
+| Financial Risk (R_F) | 35% | Unexecuted credit; vacancy-rate proxy |
+| Procurement Risk (R_C) | 30% | Share of direct awards in COMPR.AR |
+| Operational Risk (R_O) | 20% | Absence rate; vacancy-rate proxy |
+| Data Risk (R_D) | 15% | Vacancy-rate proxy (judiciary only) |
 
-**Key differentiator:** XAI makes every risk score explainable to non-technical users, judges, and journalists — not a black box.
+**Key differentiator:** explicit rules make every risk score explainable to non-technical users, judges, and journalists — not a black box.
 
 ---
 
