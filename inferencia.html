@@ -40,6 +40,8 @@ a{color:var(--azul)}
 .ic{top:10px;height:2px;background:var(--marca)}
 .punto{top:6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--marca);box-shadow:0 0 0 2px var(--card)}
 .hueco{background:var(--card);border:2px solid var(--marca)}
+.crudo{background:var(--card);border:2px solid var(--eje);border-radius:2px;transform:rotate(45deg);width:9px;height:9px}
+.ic.gris{background:var(--eje)}
 .barra{top:5px;height:12px;background:var(--marca)}
 details{margin-top:.9rem}
 summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--azul)}
@@ -56,8 +58,23 @@ summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--azul)}
 .grafo svg.foco path.vivo{opacity:1;stroke:var(--marca);stroke-width:2}
 .grafo g.nodo:focus-visible rect{stroke:var(--marca);stroke-width:2.5}
 .pie{font-size:.82rem;color:var(--tenue);margin-top:.4rem}
+.papeles{margin:.6rem 0 0;font-size:.84rem;display:grid;grid-template-columns:max-content 1fr;gap:.25rem .9rem}
+.papeles dt{font-weight:600}
+.papeles dd{color:var(--suave)}
+details ul{margin:.4rem 0 0 1.1rem;font-size:.88rem}
+details li{margin-top:.3rem}
+details p{font-size:.88rem;margin-top:.4rem}
+table{border-collapse:collapse;font-size:.85rem;margin-top:.5rem;width:100%}
+th,td{text-align:left;padding:.35rem .6rem .35rem 0;border-top:1px solid var(--borde);vertical-align:top}
+th{border-top:0;color:var(--suave);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc{display:grid;gap:.6rem;margin-top:.7rem;max-width:560px}
+.calc label{font-size:.88rem;display:grid;grid-template-columns:1fr 3.2rem;gap:0 .8rem;align-items:center}
+.calc input{grid-column:1/-1;width:100%;accent-color:var(--marca)}
+.calc output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.resultado{font-size:.95rem;margin-top:.7rem}
 .error{padding:1rem 0}
-@media(max-width:640px){.fila{grid-template-columns:1fr max-content}.fila .pista{grid-column:1/-1;grid-row:2}}
+@media(max-width:640px){.fila{grid-template-columns:1fr max-content}.fila .pista{grid-column:1/-1;grid-row:2}.papeles{grid-template-columns:1fr}.papeles dd{margin-bottom:.35rem}}
 </style>
 </head>
 <body>
@@ -70,6 +87,7 @@ summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--azul)}
   <section class="bloque leer"><h2 id="t-leer"></h2><ul id="leer"></ul></section>
   <div id="analisis"></div>
   <section class="bloque leer" id="no"></section>
+  <section class="bloque" id="falsas"></section>
   <p class="pie" id="pie"></p>
 </main>
 <script>
@@ -80,11 +98,24 @@ const TX = {
     portada: 'Portada', otro: 'English', leer: 'Cómo leer esta página',
     guia: ['<strong>"No concluyente" no significa "no hay efecto".</strong> Significa que estos datos no permiten afirmarlo.',
       'En los gráficos, el punto es la estimación y la línea su intervalo de confianza del 95%. Si la línea cruza el cero, el resultado no se distingue de cero.',
+      '<strong>El rombo gris es la diferencia a simple vista,</strong> sin separar otras causas. Cuando queda lejos del punto azul, o del otro lado del cero, mirar solo el dato crudo engaña.',
       'Las preguntas y las reglas para responderlas se escribieron antes de calcular, salvo en la de inflación y decretos, que es una cuenta exacta.',
       'Ningún resultado acusa a una persona, una empresa o un organismo.'],
     no_concluyente: 'No concluyente', cuenta_exacta: 'Cuenta exacta', limites: 'Límites: ', ver: 'Ver el grafo causal',
     grafo: 'Cada flecha es un supuesto sobre qué influye en qué. Borde punteado: no se puede observar con estos datos. Borde azul: la causa y el resultado de la pregunta. Tocá un recuadro para resaltar sus flechas.',
-    informe: 'Informe completo', preregistro: 'Reglas escritas antes', datos: 'Números', notitulo: 'Lo que no se pudo estimar',
+    comparables: 'Con quién se comparó: ', verimp: 'Qué tan probable es un efecto importante', verpru: 'Cómo se puso a prueba', verexp: 'Qué haría falta para responderla',
+    experimento: 'Experimento', dato: 'Dato que falta', impres: 'Resultado', imptam: 'Importante es', sube: 'Que suba', baja: 'Que baje',
+    impnota: 'Supone que no quedan causas sin observar, así que la duda real es mayor. Cada celda muestra el rango entre dos puntos de partida: sin opinión previa y escéptico.',
+    papel: {controlado: ['Confusor controlado', 'influye en la causa y en el resultado; se comparan casos iguales en esto'],
+      no_observado: ['Confusor no observado', 'influye en los dos y no hay datos: es lo que puede engañar'],
+      paso: ['Paso intermedio', 'por acá pasaría el efecto; controlarlo lo taparía'],
+      solo_resultado: ['Influye solo en el resultado', 'no confunde'], solo_causa: ['Influye solo en la causa', 'no confunde'],
+      posterior: ['Viene después', 'es consecuencia; controlarlo inventaría una relación']},
+    falsas: 'Cuántas alertas son falsas', falsastxt: 'No se puede estimar: nadie registra cuántas alertas pasadas se confirmaron. Pero se puede ver de qué depende. Una alerta que acierta casi siempre puede dar muchas falsas si los problemas reales son pocos.',
+    f1: 'De cada 1.000 casos, cuántos tienen un problema real', f2: 'De cada 100 con problema, cuántos marca la alerta', f3: 'De cada 100 sin problema, cuántos marca por error',
+    fres: (a, f, p) => `Saldrían <strong>${a} alertas</strong> cada 1.000 casos, y <strong>${f} serían falsas (${p}%)</strong>.`, fcero: 'Con esos números no saldría ninguna alerta.',
+    fnota: 'Los números de partida son inventados, para practicar. No describen a ningún monitor. Para calcularlo de verdad hay que elegir alertas al azar, investigarlas y anotar cuántas se confirman.',
+    informe: 'Informe completo', ampliacion: 'Pruebas adicionales', preregistro: 'Reglas escritas antes', datos: 'Números', notitulo: 'Lo que no se pudo estimar',
     pie: 'Resultados del ', error: 'No se pudieron cargar los análisis: ', ic: 'IC 95%: ', a: ' a ',
   },
   en: {
@@ -92,11 +123,24 @@ const TX = {
     portada: 'Home', otro: 'Español', leer: 'How to read this page',
     guia: ['<strong>"Inconclusive" does not mean "there is no effect".</strong> It means these data do not allow us to claim one.',
       'In the charts, the dot is the estimate and the line its 95% confidence interval. If the line crosses zero, the result cannot be told apart from zero.',
+      '<strong>The grey diamond is the difference at first sight,</strong> without separating other causes. When it sits far from the blue dot, or on the other side of zero, looking only at the raw figure misleads.',
       'The questions and the rules to answer them were written before computing anything, except for inflation and decrees, which is an exact calculation.',
       'No result accuses any person, company or agency.'],
     no_concluyente: 'Inconclusive', cuenta_exacta: 'Exact calculation', limites: 'Limits: ', ver: 'See the causal graph',
     grafo: 'Each arrow is an assumption about what influences what. Dashed border: cannot be observed with these data. Blue border: the cause and the outcome in question. Tap a box to highlight its arrows.',
-    informe: 'Full report (Spanish)', preregistro: 'Rules written beforehand (Spanish)', datos: 'Figures', notitulo: 'What could not be estimated',
+    comparables: 'What it was compared with: ', verimp: 'How likely an important effect is', verpru: 'How it was tested', verexp: 'What it would take to answer it',
+    experimento: 'Experiment', dato: 'Missing data', impres: 'Outcome', imptam: 'Important means', sube: 'Goes up', baja: 'Goes down',
+    impnota: 'It assumes there are no unobserved causes left, so the real doubt is larger. Each cell shows the range between two starting points: no prior opinion and a sceptical one.',
+    papel: {controlado: ['Controlled confounder', 'influences both the cause and the outcome; cases alike on this are compared'],
+      no_observado: ['Unobserved confounder', 'influences both and there are no data: this is what can mislead'],
+      paso: ['Intermediate step', 'the effect would pass through here; controlling for it would hide it'],
+      solo_resultado: ['Influences only the outcome', 'does not confound'], solo_causa: ['Influences only the cause', 'does not confound'],
+      posterior: ['Comes afterwards', 'it is a consequence; controlling for it would create a false relation']},
+    falsas: 'How many alerts are false', falsastxt: 'It cannot be estimated: nobody records how many past alerts were confirmed. But you can see what it depends on. An alert that is almost always right can still produce many false ones if real problems are rare.',
+    f1: 'Out of every 1,000 cases, how many have a real problem', f2: 'Out of every 100 with a problem, how many the alert flags', f3: 'Out of every 100 without a problem, how many it flags by mistake',
+    fres: (a, f, p) => `There would be <strong>${a} alerts</strong> per 1,000 cases, and <strong>${f} would be false (${p}%)</strong>.`, fcero: 'With those numbers there would be no alerts.',
+    fnota: 'The starting numbers are made up, for practice. They do not describe any monitor. To compute it for real, alerts must be picked at random, investigated, and the confirmed ones counted.',
+    informe: 'Full report (Spanish)', ampliacion: 'Additional tests (Spanish)', preregistro: 'Rules written beforehand (Spanish)', datos: 'Figures', notitulo: 'What could not be estimated',
     pie: 'Results from ', error: 'The analyses could not be loaded: ', ic: '95% CI: ', a: ' to ',
   },
 };
@@ -113,9 +157,10 @@ function grafico(g) {
   const filas = g.filas.map(f => {
     const marca = g.tipo === 'barras'
       ? `<i class="barra" style="left:${Math.min(x(0), x(f.valor))}%;width:${Math.abs(x(f.valor) - x(0))}%;border-radius:${f.valor < 0 ? '4px 0 0 4px' : '0 4px 4px 0'}"></i>`
-      : `<i class="ic" style="left:${x(f.ic[0])}%;width:${x(f.ic[1]) - x(f.ic[0])}%"></i><i class="punto${f.control ? ' hueco' : ''}" style="left:${x(f.valor)}%"></i>`;
+      : (f.ic ? `<i class="ic${f.crudo ? ' gris' : ''}" style="left:${x(f.ic[0])}%;width:${x(f.ic[1]) - x(f.ic[0])}%"></i>` : '')
+        + `<i class="punto${f.crudo ? ' crudo' : f.control ? ' hueco' : ''}" style="left:${x(f.valor)}%"></i>`;
     const ic = f.ic ? `<small>${t('ic')}${num(f.ic[0], dec)}${t('a')}${num(f.ic[1], dec)}</small>` : '';
-    return `<div class="fila"><span class="${f.control ? 'control' : ''}">${l(f.nombre)}</span><div class="pista" aria-hidden="true"><i class="cero" style="left:${x(0)}%"></i>${marca}</div><span class="num">${num(f.valor, dec)}${ic}</span></div>`;
+    return `<div class="fila"><span class="${f.control || f.crudo ? 'control' : ''}">${l(f.nombre)}</span><div class="pista" aria-hidden="true"><i class="cero" style="left:${x(0)}%"></i>${marca}</div><span class="num">${num(f.valor, dec)}${ic}</span></div>`;
   }).join('');
   return `<h3>${l(g.titulo)}</h3><p class="unidad">${l(g.unidad)}</p><div class="filas">${filas}</div>`;
 }
@@ -180,18 +225,53 @@ function grafo(g, id) {
   const cajas = g.nodos.map(n => {
     const clave = g.tratamiento.includes(n.id) || g.resultado === n.id, lineas = enDosLineas(n.nombre[LANG]), cy = Y(nivel[n.id]);
     const texto = lineas.map((s, i) => `<tspan x="${X(n.id)}" y="${cy + (lineas.length > 1 ? (i ? 7 : -7) : 0)}">${esc(s)}</tspan>`).join('');
-    return `<g class="nodo${oculto.has(n.id) ? ' oculto' : ''}${clave ? ' clave' : ''}" data-n="${n.id}" tabindex="0" role="button" aria-label="${l(n.nombre)}"><rect x="${X(n.id) - AN / 2}" y="${cy - AL / 2}" width="${AN}" height="${AL}" rx="6"/><text>${texto}</text></g>`;
+    return `<g class="nodo${oculto.has(n.id) ? ' oculto' : ''}${clave ? ' clave' : ''}" data-n="${n.id}" tabindex="0" role="button" aria-label="${l(n.nombre)}${t('papel')[n.papel] ? ': ' + t('papel')[n.papel][0] : ''}"><title>${l(n.nombre)}${t('papel')[n.papel] ? ': ' + t('papel')[n.papel][0] : ''}</title><rect x="${X(n.id) - AN / 2}" y="${cy - AL / 2}" width="${AN}" height="${AL}" rx="6"/><text>${texto}</text></g>`;
   }).join('');
   return `<div class="grafo"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><marker id="p-${id}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0L8,4L0,8z" style="fill:var(--eje);stroke:none"/></marker></defs>${flechas}${cajas}</svg></div>`;
 }
 
+function papeles(g) {
+  const grupos = Object.entries(t('papel')).map(([k, [nombre, que]]) => [nombre, que, g.nodos.filter(n => n.papel === k)]).filter(x => x[2].length);
+  return grupos.length ? `<dl class="papeles">${grupos.map(([nombre, que, nodos]) =>
+    `<dt>${nombre}</dt><dd>${nodos.map(n => l(n.nombre)).join(', ')} (${que})</dd>`).join('')}</dl>` : '';
+}
+
+function rango([min, max]) {
+  const n = v => v.toLocaleString(LANG === 'en' ? 'en-GB' : 'es-AR', {maximumFractionDigits: v < 10 ? 1 : 0});
+  const s = v => v < 1 ? '<1' : v > 99 ? '>99' : n(v);
+  return s(min) === s(max) ? `${s(min)}%` : `${s(min)}–${s(max)}%`;
+}
+
+function probables(a) {
+  if (!a.importante) return '';
+  const filas = a.importante.map(i => `<tr><td>${l(i.nombre)}</td><td>${l(i.tamanio)}</td><td class="n">${rango(i.sube)}</td><td class="n">${rango(i.baja)}</td></tr>`).join('');
+  const tabla = filas && `<table><thead><tr><th>${t('impres')}</th><th>${t('imptam')}</th><th class="n">${t('sube')}</th><th class="n">${t('baja')}</th></tr></thead><tbody>${filas}</tbody></table><p class="pie">${t('impnota')}</p>`;
+  return `<details><summary>${t('verimp')}</summary>${tabla}${a.sin_importante ? `<p>${l(a.sin_importante)}</p>` : ''}</details>`;
+}
+
+function falsas() {
+  const campo = (id, max, valor) => `<label for="${id}">${t(id)}<output id="${id}-v" for="${id}">${valor}</output><input type="range" id="${id}" min="0" max="${max}" value="${valor}"/></label>`;
+  $('falsas').innerHTML = `<h2>${t('falsas')}</h2><p>${t('falsastxt')}</p><div class="calc">${campo('f1', 500, 20)}${campo('f2', 100, 90)}${campo('f3', 50, 5)}</div><p class="resultado" id="f-res" aria-live="polite"></p><p class="pie">${t('fnota')}</p>`;
+  const calcular = () => {
+    const [malos, aciertos, errores] = ['f1', 'f2', 'f3'].map(k => { const v = +$(k).value; $(k + '-v').textContent = v; return v; });
+    const ciertas = Math.round(malos * aciertos / 100), mal = Math.round((1000 - malos) * errores / 100), total = ciertas + mal;
+    $('f-res').innerHTML = total ? t('fres')(total, mal, Math.round(100 * mal / total)) : t('fcero');
+  };
+  ['f1', 'f2', 'f3'].forEach(k => { $(k).oninput = calcular; });
+  calcular();
+}
+
 function tarjeta(a) {
-  const enlaces = ['informe', 'preregistro', 'datos'].filter(k => a.enlaces[k])
+  const enlaces = ['informe', 'preregistro', 'ampliacion', 'datos'].filter(k => a.enlaces[k])
     .map(k => `<a href="${esc(a.enlaces[k])}" target="_blank" rel="noopener">${t(k)}</a>`).join('');
   return `<section class="bloque" id="${a.id}"><span class="sitio">${l(a.sitio)}</span><span class="et ${a.veredicto}">${t(a.veredicto)}</span>
     <h2>${l(a.pregunta)}</h2><p>${l(a.respuesta)}</p>${a.graficos.map(grafico).join('')}
+    ${a.comparables ? `<p class="limites"><strong>${t('comparables')}</strong>${l(a.comparables)}</p>` : ''}
     <p class="limites"><strong>${t('limites')}</strong>${l(a.limites)}</p>
-    <details><summary>${t('ver')}</summary><p class="pie">${t('grafo')}</p>${grafo(a.grafo, a.id)}</details>
+    ${probables(a)}
+    ${a.pruebas ? `<details><summary>${t('verpru')}</summary><ul>${a.pruebas.map(x => `<li>${l(x)}</li>`).join('')}</ul></details>` : ''}
+    <details><summary>${t('verexp')}</summary><p><strong>${t('experimento')}:</strong> ${l(a.experimento)}</p><p><strong>${t('dato')}:</strong> ${l(a.dato)}</p></details>
+    <details><summary>${t('ver')}</summary><p class="pie">${t('grafo')}</p>${grafo(a.grafo, a.id)}${papeles(a.grafo)}</details>
     <div class="enlaces">${enlaces}</div></section>`;
 }
 
@@ -209,6 +289,7 @@ async function cargar() {
   $('t-portada').href = LANG === 'en' ? '/en' : '/';
   $('b-lang').textContent = t('otro');
   $('b-lang').onclick = () => { location.search = LANG === 'en' ? '' : '?lang=en'; };
+  falsas();
   $('leer').innerHTML = t('guia').map(x => `<li>${x}</li>`).join('');
   try {
     const r = await fetch('/inferencia.json');

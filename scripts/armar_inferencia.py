@@ -1,13 +1,17 @@
-"""Arma inferencia.json, los datos de la página /inferencia del Mapa.
+r"""Arma inferencia.json, los datos de la página /inferencia del Mapa.
 
 Los números y los grafos salen de los resultados publicados en cada repo
 (data/causal/*.json en main); acá solo están los textos, en español e inglés.
 Se corre a mano cuando cambia un análisis:
 
   python scripts/armar_inferencia.py
+  python scripts/armar_inferencia.py --local ..\   # lee los repos de una carpeta, sin publicar
 """
+import argparse
 import json
 from datetime import date
+from itertools import combinations
+from math import erf, sqrt
 from pathlib import Path
 
 import httpx
@@ -77,21 +81,116 @@ NO_ESTIMABLES = [
 ]
 
 PUNTOS = b("puntos porcentuales", "percentage points")
+SIN_COMPARAR = ("Sin comparar parecidos", "Without matching similar cases")
 
 
-def grafo(clave, dag, tratamiento, resultado):
-    nombres = NODOS[clave]
-    return {"nodos": [{"id": n["id"], "nombre": nombres[n["id"]], "observado": n["observado"]} for n in dag["nodos"]],
-            "aristas": [[a["origen"], a["destino"]] for a in dag["aristas"]],
-            "tratamiento": [tratamiento], "resultado": resultado}
+# ── Papel de cada recuadro ──────────────────────────────────────────────────
+def _alcanza(aristas, desde, al_reves=False):
+    """Todo lo que está después de `desde` (o antes, si al_reves)."""
+    visto, pendientes = set(), [desde]
+    while pendientes:
+        n = pendientes.pop()
+        for a, d in aristas:
+            origen, destino = (d, a) if al_reves else (a, d)
+            if origen == n and destino not in visto:
+                visto.add(destino)
+                pendientes.append(destino)
+    return visto
 
 
-def fila(es, en, valor, ic=None, control=False):
+def separados(aristas, x, y, z):
+    """x e y independientes dado z según el grafo (grafo ancestral moralizado)."""
+    vivos = {x, y, *z}.union(*(_alcanza(aristas, n, True) for n in {x, y, *z}))
+    vecinos = {n: set() for n in vivos}
+    for hijo in vivos:
+        padres = [a for a, d in aristas if d == hijo]
+        for a, d in [(p, hijo) for p in padres] + list(combinations(padres, 2)):
+            vecinos[a].add(d)
+            vecinos[d].add(a)
+    visto, pendientes = set(z), [x]
+    while pendientes:
+        n = pendientes.pop()
+        if n == y:
+            return False
+        if n not in visto:
+            visto.add(n)
+            pendientes.extend(vecinos[n] - visto)
+    return True
+
+
+def papel(n, observado, aristas, causa, resultado, controles):
+    """Qué lugar ocupa un recuadro en la pregunta. Sale del grafo, no se escribe a mano."""
+    if n in (causa, resultado):
+        return "causa" if n == causa else "resultado"
+    if n in _alcanza(aristas, causa):
+        return "paso" if resultado in _alcanza(aristas, n) else "posterior"
+    sin_causa = [a for a in aristas if a[0] != causa]
+    influye_causa = causa in _alcanza(aristas, n)
+    influye_resultado = resultado in _alcanza(sin_causa, n)
+    if influye_causa and influye_resultado:
+        if observado:
+            if n not in controles:
+                raise ValueError(f"{n}: confusor observado sin controlar")
+            return "controlado"
+        return "no_observado"
+    return "solo_resultado" if influye_resultado else "solo_causa"
+
+
+def grafo(clave, dag, tratamiento, resultado, controles):
+    nombres, aristas = NODOS[clave], [[a["origen"], a["destino"]] for a in dag["aristas"]]
+    return {"nodos": [{"id": n["id"], "nombre": nombres[n["id"]], "observado": n["observado"],
+                       "papel": papel(n["id"], n["observado"], aristas, tratamiento, resultado, controles)}
+                      for n in dag["nodos"]],
+            "aristas": aristas, "tratamiento": [tratamiento], "resultado": resultado}
+
+
+def predicciones(dag):
+    """Pares de variables observadas que el grafo da por independientes (solos o
+    controlando otras observadas): es lo único que los datos pueden desmentir."""
+    aristas = [(a["origen"], a["destino"]) for a in dag["aristas"]]
+    vistos = [n["id"] for n in dag["nodos"] if n["observado"]]
+    return [(x, y) for x, y in combinations(vistos, 2)
+            if (x, y) not in aristas and (y, x) not in aristas
+            and any(separados(aristas, x, y, z) for k in range(len(vistos) - 1)
+                    for z in combinations([v for v in vistos if v not in (x, y)], k))]
+
+
+# ── Probabilidad de un efecto importante ────────────────────────────────────
+def _normal(z):
+    return 0.5 * (1 + erf(z / sqrt(2)))
+
+
+def probabilidad(efecto, error, importante):
+    """P(aumento importante) y P(baja importante), con punto de partida plano y
+    escéptico (normal en cero, desvío = importante). Reglas: Integridad,
+    docs/CAUSAL_AMPLIACION_PREREGISTRO.md. Devuelve [mínimo, máximo] de los dos."""
+    salida = {"sube": [], "baja": []}
+    for peso in (1.0, importante ** 2 / (importante ** 2 + error ** 2)):
+        media, desvio = peso * efecto, sqrt(peso) * error
+        salida["sube"].append(1 - _normal((importante - media) / desvio))
+        salida["baja"].append(_normal((-importante - media) / desvio))
+    return {k: [round(100 * x, 1) for x in sorted(v)] for k, v in salida.items()}
+
+
+def importante(es, en, tam_es, tam_en, efecto, error, tam):
+    return {"nombre": b(es, en), "tamanio": b(tam_es, tam_en), **probabilidad(efecto, error, tam)}
+
+
+def fila(es, en, valor, ic=None, control=False, crudo=False):
     return {"nombre": b(es, en), "valor": round(valor, 6), "ic": [round(x, 6) for x in ic] if ic else None,
-            "control": control}
+            "control": control, "crudo": crudo}
+
+
+def miles(n, idioma):
+    return f"{n:,}".replace(",", "." if idioma == "es" else ",")
+
+
+LOCAL = None
 
 
 def leer(repo, ruta):
+    if LOCAL:
+        return json.loads((Path(LOCAL) / repo / ruta).read_text(encoding="utf-8"))
     r = httpx.get(CRUDO.format(repo=repo, ruta=ruta), timeout=60, follow_redirects=True)
     r.raise_for_status()
     return r.json()
@@ -113,8 +212,50 @@ def no_concluyente(*resultados):
     return "no_concluyente"
 
 
-def compras(d):
+def pendiente(dag):
+    """Qué tanto se puede desmentir un grafo que todavía no se probó."""
+    n = len(predicciones(dag))
+    if not n:
+        return [b("Este grafo no predice nada que los datos puedan desmentir: todo lo observado está conectado entre sí. "
+                  "Sus supuestos no se pueden probar con estos datos.",
+                  "This graph predicts nothing that the data could contradict: everything observed is connected. Its "
+                  "assumptions cannot be tested with these data.")]
+    return [b(f"El grafo predice que {n} pares de variables son independientes. Todavía no se pusieron a prueba.",
+              f"The graph predicts that {n} pairs of variables are independent. They have not been tested yet.")]
+
+
+def pruebas_compras(amp):
+    g, h1, h2 = amp["grafo"], amp["H1_recurrente_24m"], amp["H2_adjudicatarios"]
+    org, dml = h1["por_grupo"]["nro_saf"], h1["dml"]
+    # los textos afirman esto: si una corrida nueva da otra cosa, hay que reescribirlos
+    suben = [f for k, v in h1["por_grupo"].items() if k != "nro_saf" for f in v["grupos"]
+             if f["efecto"] > 0 and f["p_corregida"] < 0.05]
+    if not (g["corregido"]["mismos_confusores_abiertos"] and h1["dml"]["coincide"] and h2["dml"]["coincide"]
+            and len(org["destacados"]) == 1 and org["destacados"][0]["efecto"] < 0 and not suben):
+        raise ValueError("cambió la ampliación de compras, hay que revisar los textos")
+    n, malas, baja = len(g["pruebas"]), g["contradichas"], abs(100 * org["destacados"][0]["efecto"])
+    fuera = round(100 * dml["fuera_de_soporte"] / dml["n_total"])
+    return [
+        b(f"El grafo era incompleto. Se probaron {n} independencias que predice y los datos contradicen {malas}: le faltan flechas, por "
+          "ejemplo entre el período y el historial. Al agregarlas hay que controlar lo mismo, así que la respuesta no cambia.",
+          f"The graph was incomplete. {n} independences it predicts were tested and the data contradict {malas}: arrows are missing, for "
+          "instance between period and track record. Adding them leaves the same things to control for, so the answer stands."),
+        b(f"El promedio esconde diferencias. En uno de los {org['organismos']} organismos con datos suficientes, la compulsa "
+          f"abreviada va con {str(round(baja, 1)).replace('.', ',')} puntos menos de proveedores conocidos, no más. En ningún "
+          "organismo, rubro o período se confirmó un aumento.",
+          f"The average hides differences. In one of the {org['organismos']} agencies with enough data, the abbreviated tender "
+          f"goes with {round(baja, 1)} points fewer known suppliers, not more. No agency, category or period showed a confirmed "
+          "increase."),
+        b(f"Un modelo de aprendizaje automático llega a lo mismo. También muestra el límite de fondo: en el {fuera}% de los "
+          "procesos la vía era casi segura de antemano, y ahí no hay con quién comparar.",
+          f"A machine learning model reaches the same answer. It also shows the underlying limit: in {fuera}% of processes the "
+          "route was almost certain beforehand, and there is nothing to compare them with."),
+    ]
+
+
+def compras(d, amp):
     h1, h2 = d["H1_recurrente_24m"], d["H2_adjudicatarios"]
+    n, total = h1["principal"]["n"], d["muestra"]["adjudicados"]
     pct = lambda e: (100 * e["efecto"], [100 * x for x in e["ic95"]])  # noqa: E731
     return {
         "id": "compras", "sitio": b("Contratos e Integridad", "Contracts and Integrity"),
@@ -128,24 +269,55 @@ def compras(d):
         "graficos": [
             {"titulo": b("Cambio en la probabilidad de que gane un proveedor de los últimos 24 meses",
                          "Change in the probability that a supplier from the last 24 months wins"), "unidad": PUNTOS,
-             "filas": [fila("Entre procesos parecidos", "Among similar processes", *pct(h1["principal"])),
-                       fila("Regresión de contraste", "Cross-check regression", *pct(h1["regresion"]))]},
+             "filas": [fila(*SIN_COMPARAR, 100 * h1["sin_ajustar"], crudo=True),
+                       fila("Entre procesos parecidos", "Among similar processes", *pct(h1["principal"])),
+                       fila("Regresión de contraste", "Cross-check regression", *pct(h1["regresion"])),
+                       fila("Aprendizaje automático (contraste)", "Machine learning (cross-check)",
+                            *pct(amp["H1_recurrente_24m"]["dml"]))]},
             {"titulo": b("Cambio en la cantidad de proveedores que ganan", "Change in the number of winning suppliers"),
              "unidad": b("proveedores por proceso", "suppliers per process"),
-             "filas": [fila("Entre procesos parecidos", "Among similar processes",
+             "filas": [fila(*SIN_COMPARAR, h2["sin_ajustar"], crudo=True),
+                       fila("Entre procesos parecidos", "Among similar processes",
                             h2["principal"]["efecto"], h2["principal"]["ic95"]),
                        fila("Regresión de contraste (no lo confirma)", "Cross-check regression (does not confirm it)",
-                            h2["regresion"]["efecto"], h2["regresion"]["ic95"])]}],
+                            h2["regresion"]["efecto"], h2["regresion"]["ic95"]),
+                       fila("Aprendizaje automático (contraste)", "Machine learning (cross-check)",
+                            amp["H2_adjudicatarios"]["dml"]["efecto"], amp["H2_adjudicatarios"]["dml"]["ic95"])]}],
+        "comparables": b(
+            f"{miles(n, 'es')} de {miles(total, 'es')} procesos adjudicados tenían con quién compararse: otro del mismo "
+            "organismo, año, rubro, modalidad y monto parecido, hecho por la otra vía. La comparación principal habla de "
+            "esos, no de todos.",
+            f"{miles(n, 'en')} of {miles(total, 'en')} awarded processes had a match: another one from the same agency, "
+            "year, category, contract form and similar amount, run through the other route. The main comparison is about "
+            "those, not about all of them."),
+        "importante": [
+            importante("Que gane un proveedor conocido", "A known supplier winning", "5 puntos", "5 points",
+                       100 * h1["principal"]["efecto"], 100 * h1["principal"]["error_estandar"], 5),
+            importante("Cantidad de proveedores que ganan", "Number of winning suppliers", "0,2 proveedores", "0.2 suppliers",
+                       h2["principal"]["efecto"], h2["principal"]["error_estandar"], 0.2)],
+        "pruebas": pruebas_compras(amp),
+        "experimento": b(
+            "Tomar compras que la norma permite hacer por las dos vías y sortear cuál se usa. Con el sorteo, la urgencia "
+            "y los vínculos previos quedarían repartidos por igual.",
+            "Take purchases that the rules allow through either route and draw lots to decide which one is used. The draw "
+            "would spread urgency and prior ties evenly."),
+        "dato": b("Cuántas ofertas recibió cada proceso. COMPR.AR no lo publica.",
+                  "How many bids each process received. COMPR.AR does not publish it."),
         "limites": b("COMPR.AR no publica cuántas ofertas recibe cada proceso. Tampoco se observan el tamaño del mercado, "
                      "la urgencia ni la captura.",
                      "COMPR.AR does not publish how many bids each process receives. Market size, urgency and capture are "
                      "not observed either."),
-        "grafo": grafo("compras", d["dag"], "procedimiento", "recurrencia"),
-        "enlaces": enlaces("Integridad", "CAUSAL_COMPRAS", "compras")}
+        "grafo": grafo("compras", d["dag"], "procedimiento", "recurrencia", d["dag"]["ajuste"]),
+        "enlaces": {**enlaces("Integridad", "CAUSAL_COMPRAS", "compras"),
+                    "ampliacion": WEB.format(repo="Integridad", ruta="docs/CAUSAL_AMPLIACION.md")}}
 
 
 def puerta(d):
     f = lambda es, en, k: fila(es, en, d[k]["efecto"]["efecto"], d[k]["efecto"]["ic95"])  # noqa: E731
+    crudo = lambda es, en, k: fila(es, en, d[k]["media_despues"] - d[k]["media_antes"], crudo=True)  # noqa: E731
+    imp = lambda es, en, k, tam: importante(es, en, f"{tam} puntos", f"{tam} points",  # noqa: E731
+                                            d[k]["efecto"]["efecto"], d[k]["efecto"]["error_estandar"], tam)
+    pares = {k: d[k]["pares_tratados"] for k in ("E_participacion", "E_no_abierto", "S_participacion")}
     return {
         "id": "puerta", "sitio": b("Declaraciones juradas (Decla)", "Asset declarations (Decla)"),
         "pregunta": b("Cuando alguien pasa de un sector privado a un organismo, o al revés, ¿el organismo le compra más a ese sector?",
@@ -156,15 +328,39 @@ def puerta(d):
                        "comparar solo antes y después engañaría.",
                        "No such effect was found. For entries, purchases from the sector were already rising before the move: "
                        "a plain before-and-after comparison would mislead."),
-        "graficos": [{"titulo": b("Cambio después del paso", "Change after the move"), "unidad": PUNTOS, "filas": [
-            f("Entrada: participación del sector", "Entry: sector share", "E_participacion"),
-            f("Entrada: compras por vías no abiertas", "Entry: purchases through non-open routes", "E_no_abierto"),
-            f("Salida: participación del sector", "Exit: sector share", "S_participacion")]}],
+        "graficos": [{"titulo": b(*titulo), "unidad": PUNTOS, "filas": [
+            crudo("Solo antes y después", "Plain before and after", k),
+            f("Frente a los demás sectores y organismos", "Against other sectors and agencies", k)]} for k, titulo in (
+                ("E_participacion", ("Entrada: cambio en la participación del sector", "Entry: change in the sector's share")),
+                ("E_no_abierto", ("Entrada: cambio en las compras por vías no abiertas",
+                                  "Entry: change in purchases through non-open routes")),
+                ("S_participacion", ("Salida: cambio en la participación del sector", "Exit: change in the sector's share")))],
+        "comparables": b(
+            f"{d['pasos']['utilizables']} de {d['pasos']['pasos']} pasos declarados se pudieron ubicar en un organismo y un "
+            f"sector con datos de compras. Con eso se estudian {pares['E_participacion']} pares de organismo y sector en las "
+            f"entradas ({pares['E_no_abierto']} para las vías no abiertas) y {pares['S_participacion']} en las salidas.",
+            f"{d['pasos']['utilizables']} of {d['pasos']['pasos']} declared moves could be matched to an agency and a sector "
+            f"with purchase data. That leaves {pares['E_participacion']} agency-sector pairs for entries "
+            f"({pares['E_no_abierto']} for non-open routes) and {pares['S_participacion']} for exits."),
+        "importante": [imp("Entrada: compras por vías no abiertas", "Entry: purchases through non-open routes", "E_no_abierto", 10),
+                       imp("Salida: participación del sector", "Exit: sector share", "S_participacion", 5)],
+        "sin_importante": b("No se calcula para la participación en las entradas: las compras ya venían subiendo antes del paso "
+                            "y la cuenta saldría corrida.",
+                            "It is not computed for the sector share in entries: purchases were already rising before the move, "
+                            "so the figure would be biased."),
+        "pruebas": pendiente(d["dag"]),
+        "experimento": b(
+            "No se puede sortear quién cambia de trabajo. Sí se puede sortear en qué organismos una unidad externa revisa las "
+            "compras al sector de origen: si ahí bajan más que en el resto, había un favor.",
+            "Who changes jobs cannot be drawn by lot. What can be drawn is which agencies get an external review of purchases "
+            "from the sector of origin: if they fall more there than elsewhere, there was a favour."),
+        "dato": b("El CUIT de la empresa de la que viene o a la que va cada persona, para mirar la empresa y no todo el sector.",
+                  "The tax ID of the firm each person comes from or goes to, to look at the firm and not at the whole sector."),
         "limites": b("Se mide el sector completo, así que un favor a una sola empresa se diluye y no queda descartado. "
                      "Un paso declarado no es una infracción.",
                      "The whole sector is measured, so a favour to a single firm is diluted and is not ruled out. "
                      "A declared move is not a violation."),
-        "grafo": grafo("puerta", d["dag"], "paso", "favor"),
+        "grafo": grafo("puerta", d["dag"], "paso", "favor", d["dag"]["ajuste"]),
         "enlaces": enlaces("Integridad", "CAUSAL_DECLA", "puerta_giratoria")}
 
 
@@ -190,6 +386,9 @@ def ajuste(d):
                      "presupuesto también es una decisión.",
                      "This is credit, not actual spending. It does not mean it was unintended: deciding how much to update "
                      "the budget is also a decision."),
+        "experimento": b("No hace falta: es una cuenta, no una estimación.", "None is needed: it is a calculation, not an estimate."),
+        "dato": b("Ninguno para esta cuenta. Para saber por qué no se actualizó el presupuesto, las metas fiscales de cada norma.",
+                  "None for this calculation. To know why the budget was not updated, the fiscal targets behind each instrument."),
         "grafo": GRAFO_AJUSTE, "enlaces": enlaces("Ajuste", "CAUSAL_AJUSTE", "ajuste", preregistro=False)}
 
 
@@ -208,7 +407,12 @@ def gasto(d):
         "graficos": [{"titulo": b("Gasto que se pierde", "Spending lost"),
                       "unidad": b("puntos de gasto por cada punto de crédito recortado",
                                   "points of spending per point of credit cut"), "filas": [
+                          fila("Resto del año, sin comparar parecidos", "Rest of the year, without matching similar cases",
+                               g1["sin_ajustar"]["perdida"], g1["sin_ajustar"]["ic95"], crudo=True),
                           f("Resto del año", "Rest of the year", g1["efecto"]),
+                          fila("Tres meses siguientes, sin comparar parecidos",
+                               "Next three months, without matching similar cases",
+                               g2["sin_ajustar"]["perdida"], g2["sin_ajustar"]["ic95"], crudo=True),
                           f("Tres meses siguientes", "Next three months", g2["efecto"]),
                           f("Control: tres meses anteriores (debía dar cero)", "Check: previous three months (should be zero)",
                             g2["control_falso"], control=True)]}],
@@ -216,10 +420,31 @@ def gasto(d):
                      "los planes ya cancelados.",
                      "It pools all legal instruments, without telling which one made each cut. Political priority and already "
                      "cancelled plans are not observed."),
-        "grafo": grafo("gasto", d["dag"], "recorte", "gasto"), "enlaces": enlaces("Ajuste", "CAUSAL_GASTO", "gasto")}
+        "comparables": b(
+            f"{g1['efecto']['recortados']} de {d['muestra']['recortes']} recortes tenían con quién compararse: programas con un "
+            f"ritmo de gasto parecido en el mismo mes ({miles(g1['efecto']['casos'] - g1['efecto']['recortados'], 'es')} casos).",
+            f"{g1['efecto']['recortados']} of {d['muestra']['recortes']} cuts had a match: programmes with a similar spending "
+            f"pace in the same month ({miles(g1['efecto']['casos'] - g1['efecto']['recortados'], 'en')} cases)."),
+        "importante": [],
+        "sin_importante": b("No se calcula: la prueba de control ya mostró que la diferencia existía antes del recorte, y la cuenta "
+                            "saldría corrida.",
+                            "It is not computed: the check already showed that the gap existed before the cut, so the figure would "
+                            "be biased."),
+        "pruebas": pendiente(d["dag"]),
+        "experimento": b(
+            "Cuando haya que recortar, sortear entre programas con el mismo ritmo de gasto cuáles se recortan primero y cuáles "
+            "unos meses después.",
+            "When cuts are needed, draw lots among programmes with the same spending pace to decide which are cut first and "
+            "which a few months later."),
+        "dato": b("El motivo de cada recorte y las cuotas de pago que Hacienda asigna a cada programa.",
+                  "The reason for each cut and the payment quotas that the Treasury assigns to each programme."),
+        "grafo": grafo("gasto", d["dag"], "recorte", "gasto", ("ritmo", "programa")), "enlaces": enlaces("Ajuste", "CAUSAL_GASTO", "gasto")}
 
 
 def mandato(d):
+    v, medias = d["muestra"]["vencimientos"], d["medias"]
+    vencen, siguen = sum(x["senadores_que_vencen"] for x in v), sum(x["senadores_comparacion"] for x in v)
+    dias = sum(x["dias_antes"] + x["dias_ultimo_anio"] for x in v)
     return {
         "id": "mandato", "sitio": b("Senado", "Senate"),
         "pregunta": b("¿El último año de mandato aumenta las ausencias de los senadores?",
@@ -231,6 +456,9 @@ def mandato(d):
                        "senators of the same party on the same day."),
         "graficos": [{"titulo": b("Cambio en las ausencias durante el último año", "Change in absences during the final year"),
                       "unidad": PUNTOS, "filas": [
+                          fila("Solo los que terminan: último año menos el anterior",
+                               "Only those finishing: final year minus the previous one",
+                               medias["vencen_ultimo"] - medias["vencen_antes"], crudo=True),
                           fila("Frente a los demás senadores", "Against all other senators",
                                d["efecto"]["efecto"], d["efecto"]["ic95"]),
                           fila("Mismo partido y mismo día", "Same party and same day",
@@ -239,13 +467,28 @@ def mandato(d):
                      "oficiales. Ningún senador se nombra ni se puntúa.",
                      "It covers 34 session days: the source does not have every vote. \"Absent\" includes leave and official "
                      "missions. No senator is named or scored."),
-        "grafo": grafo("mandato", d["dag"], "ultimo_anio", "ausencia"),
+        "comparables": b(
+            f"{vencen} mandatos que vencían contra {siguen} que seguían, en {dias} días de sesión y tres vencimientos: "
+            "2017, 2019 y 2025.",
+            f"{vencen} terms that were ending against {siguen} that continued, over {dias} session days and three renewals: "
+            "2017, 2019 and 2025."),
+        "importante": [importante("Ausencias en el último año", "Absences in the final year", "10 puntos", "10 points",
+                                  d["efecto"]["efecto"], d["efecto"]["error_estandar"], 10)],
+        "pruebas": pendiente(d["dag"]),
+        "experimento": b(
+            "Ya ocurrió algo parecido: en 2001 se renovó todo el Senado y un sorteo decidió qué mandatos duraban 2, 4 o 6 años. "
+            "Dal Bó y Rossi (2011) lo usaron para medir el esfuerzo de los legisladores.",
+            "Something similar already happened: in 2001 the whole Senate was renewed and a draw decided which terms lasted 2, 4 "
+            "or 6 years. Dal Bó and Rossi (2011) used it to measure legislators' effort."),
+        "dato": b("La asistencia de cada votación de 2001 a 2007 y el motivo de cada ausencia.",
+                  "Attendance at every vote from 2001 to 2007 and the reason for each absence."),
+        "grafo": grafo("mandato", d["dag"], "ultimo_anio", "ausencia", ("senador", "dia")),
         "enlaces": enlaces("monitor_legistativo_senadores", "CAUSAL_MANDATO", "mandato")}
 
 
 def armar() -> dict:
     return {"actualizado": date.today().isoformat(), "analisis": [
-        compras(leer("Integridad", "data/causal/compras.json")),
+        compras(leer("Integridad", "data/causal/compras.json"), leer("Integridad", "data/causal/compras_ampliacion.json")),
         puerta(leer("Integridad", "data/causal/puerta_giratoria.json")),
         ajuste(leer("Ajuste", "data/causal/ajuste.json")),
         gasto(leer("Ajuste", "data/causal/gasto.json")),
@@ -254,5 +497,8 @@ def armar() -> dict:
 
 
 if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--local", help="carpeta con los repos, para ver un análisis antes de publicarlo")
+    LOCAL = p.parse_args().local
     SALIDA.write_text(json.dumps(armar(), ensure_ascii=False, indent=1), encoding="utf-8")
     print("->", SALIDA)

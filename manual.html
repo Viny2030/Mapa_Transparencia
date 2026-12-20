@@ -367,9 +367,11 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <h3>Cómo leer un resultado</h3>
   <ol>
     <li><strong>La etiqueta:</strong> <em>No concluyente</em> o <em>Cuenta exacta</em>. Una cuenta exacta no tiene margen de error, porque no estima nada.</li>
-    <li><strong>El gráfico:</strong> el punto es la estimación y la línea, su intervalo de confianza del 95 %. Si la línea cruza el cero, el resultado no se distingue de cero.</li>
+    <li><strong>El gráfico:</strong> el punto es la estimación y la línea, su intervalo de confianza del 95 %. Si la línea cruza el cero, el resultado no se distingue de cero. El rombo gris es la diferencia a simple vista, sin separar otras causas: compararla con el punto muestra cuánto engaña el dato crudo.</li>
+    <li><strong>Con quién se comparó:</strong> cuántos casos tenían otro parecido. El resultado habla de esos, no de todos.</li>
     <li><strong>Los límites:</strong> qué falta en los datos y qué no se puede concluir.</li>
-    <li><strong>El grafo causal</strong> (<em>Ver el grafo causal</em>): cada flecha es un supuesto sobre qué influye en qué. El borde azul marca la causa y el resultado de la pregunta; el punteado, lo que no se puede observar. Al tocar un recuadro se resaltan sus flechas.</li>
+    <li><strong>El grafo causal</strong> (<em>Ver el grafo causal</em>): cada flecha es un supuesto sobre qué influye en qué. El borde azul marca la causa y el resultado de la pregunta; el punteado, lo que no se puede observar. Al tocar un recuadro se resaltan sus flechas. Debajo, la lista dice qué papel tiene cada uno: confusor controlado, confusor no observado, paso intermedio u otro.</li>
+    <li><strong>Los desplegables:</strong> qué tan probable es un efecto importante, cómo se puso a prueba el resultado y qué experimento o dato haría falta para responder la pregunta.</li>
     <li><strong>Los enlaces:</strong> el informe completo, las reglas escritas antes de calcular y los números, en GitHub.</li>
   </ol>
   <h3>Cómo se hicieron</h3>
@@ -378,6 +380,8 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li>Se comparan casos parecidos entre sí, y cada resultado pasa por pruebas que intentan refutarlo.</li>
     <li>Los resultados son agregados: no se nombra ni se puntúa a ninguna persona.</li>
   </ul>
+  <h3>Alertas falsas</h3>
+  <p>Al final de la página, una calculadora muestra de qué depende que una alerta sea falsa. Los números iniciales son <strong>inventados</strong>: la red no registra cuántas alertas se confirmaron, así que la cifra real no se puede estimar.</p>
   <h3>Lo que no se pudo estimar</h3>
   <p><strong>Justicia:</strong> las causas son de juzgados provinciales y las vacantes, de la justicia federal y nacional. <strong>MEACI:</strong> son 31 casos y solo se conoce el año de la sanción. <strong>Diputados:</strong> falta la asistencia por votación. <strong>Vectores:</strong> son puntajes de expertos, sin un resultado medible.</p>
   <p>Esta página <strong>no se actualiza todos los días</strong>: al pie figura la fecha de los resultados.</p>

@@ -10,7 +10,7 @@
 
 ## Abstract / Resumen ejecutivo
 
-The Institutional Risk Index (IRI) is a composite algorithmic indicator designed to measure the probability of irregular behavior across government institutions. It aggregates four weighted risk dimensions — Financial, Procurement, Operational, and Data — into a single interpretable score between 0 and 100. The Procurement Risk component applies Explainable AI (XAI) techniques to detect irregular patterns in Argentine public contract data (COMPR.AR, BORA). This document describes the methodology, data sources, weighting rationale, validation approach, and known limitations of the IRI.
+The Institutional Risk Index (IRI) is a composite algorithmic indicator designed to flag unusual patterns across government institutions. It is a score with fixed weights, not a probability: a value of 60 does not mean a 60% chance of irregular behavior. It aggregates four weighted risk dimensions — Financial, Procurement, Operational, and Data — into a single interpretable score between 0 and 100. The Procurement Risk component applies Explainable AI (XAI) techniques to detect irregular patterns in Argentine public contract data (COMPR.AR, BORA). This document describes the methodology, data sources, weighting rationale, validation approach, and known limitations of the IRI.
 
 ---
 
@@ -245,7 +245,7 @@ IRI = (R_F × 0.35) + (R_C × 0.30) + (R_O × 0.20) + (R_D × 0.15)
 
 ### 4.3 Normalization and aggregation
 
-All components are independently normalized to [0,100] before weighted aggregation. The final IRI score is interpretable as a percentile of institutional risk, where higher scores indicate greater deviation from baseline behavior.
+All components are independently normalized to [0,100] before weighted aggregation. The final IRI score is a fixed-weight score from 0 to 100, not a percentile or a probability; higher scores indicate greater deviation from baseline behavior.
 
 ---
 

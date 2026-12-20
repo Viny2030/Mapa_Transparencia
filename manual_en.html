@@ -367,9 +367,11 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <h3>How to read a result</h3>
   <ol>
     <li><strong>The label:</strong> <em>Inconclusive</em> or <em>Exact calculation</em>. An exact calculation has no margin of error, because it estimates nothing.</li>
-    <li><strong>The chart:</strong> the dot is the estimate and the line is its 95% confidence interval. If the line crosses zero, the result cannot be told apart from zero.</li>
+    <li><strong>The chart:</strong> the dot is the estimate and the line is its 95% confidence interval. If the line crosses zero, the result cannot be told apart from zero. The grey diamond is the difference at first sight, without separating other causes: comparing it with the dot shows how much the raw figure misleads.</li>
+    <li><strong>What it was compared with:</strong> how many cases had a similar match. The result is about those, not about all of them.</li>
     <li><strong>The limits:</strong> what the data lack and what cannot be concluded.</li>
-    <li><strong>The causal graph</strong> (<em>See the causal graph</em>): each arrow is an assumption about what influences what. A blue border marks the cause and the outcome in question; a dashed one, what cannot be observed. Tapping a box highlights its arrows.</li>
+    <li><strong>The causal graph</strong> (<em>See the causal graph</em>): each arrow is an assumption about what influences what. A blue border marks the cause and the outcome in question; a dashed one, what cannot be observed. Tapping a box highlights its arrows. Below it, a list gives the role of each box: controlled confounder, unobserved confounder, intermediate step or other.</li>
+    <li><strong>The expandable sections:</strong> how likely an important effect is, how the result was tested, and which experiment or data would be needed to answer the question.</li>
     <li><strong>The links:</strong> the full report, the rules written before computing anything and the figures, on GitHub (reports are in Spanish).</li>
   </ol>
   <h3>How they were made</h3>
@@ -378,6 +380,8 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li>Similar cases are compared with each other, and every result goes through checks that try to refute it.</li>
     <li>Results are aggregate: no person is named or scored.</li>
   </ul>
+  <h3>False alerts</h3>
+  <p>At the end of the page, a calculator shows what makes an alert false. The starting numbers are <strong>made up</strong>: the network does not record how many alerts were confirmed, so the real figure cannot be estimated.</p>
   <h3>What could not be estimated</h3>
   <p><strong>Justicia:</strong> cases come from provincial courts and vacancies from federal and national ones. <strong>MEACI:</strong> there are 31 cases and only the year of the sanction is known. <strong>Deputies:</strong> attendance by vote is not available. <strong>Vectores:</strong> these are expert scores, without a measurable outcome.</p>
   <p>This page is <strong>not updated daily</strong>: the date of the results is shown at the bottom.</p>
