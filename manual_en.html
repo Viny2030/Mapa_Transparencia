@@ -57,11 +57,12 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 <body>
 <header>
   <h1>📖 Transparency Ecosystem Manual</h1>
-  <p>The layers, the 12 sites and how they connect · Version 1.1 · December 2026</p>
+  <p>The layers, the 12 sites and how they connect · Version 1.2 · December 2026</p>
   <nav>
     <a href="/en">🗺️ Home</a>
     <a href="/grafo?lang=en">🕸️ Interactive graph</a>
     <a href="/inferencia?lang=en">🔬 Causal inference</a>
+    <a href="/informe?lang=en">📋 Update report</a>
     <a href="/manual">🇦🇷 Español</a>
   </nav>
 </header>
@@ -312,6 +313,13 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><strong>Freshness:</strong> the data date of each site.</li>
   </ol>
   <p>Each check ends as OK, warning or failure. Any failure automatically opens a GitHub issue; every run's report is in the repository's <em>Actions</em> tab.</p>
+  <h3>Update report</h3>
+  <p>The <a href="/informe?lang=en">update report</a> page gathers the data sheet of the 11 sites that feed the Mapa: where each figure comes from, which period it covers, when it was loaded and whether it is up to date. It is read live and kept for 10 minutes. A daily alarm checks the same thing and opens a GitHub issue if it finds a delay.</p>
+  <ul>
+    <li><strong>Update failed:</strong> a technical problem, fixed with code.</li>
+    <li><strong>The source published nothing new:</strong> it depends on the agency or on a manual upload.</li>
+  </ul>
+  <p><strong>Payroll of officials (Jefatura).</strong> It is the only item in the report with buttons, because the source requires a browser and no program can download it. <em>Download payroll</em> opens the Mapa del Estado download; <em>Upload CSV</em> opens the folder on GitHub, where only the repository owner can upload. It is then published on its own within a few minutes.</p>
   <h3>Ajuste figure audit</h3>
   <p>Ajuste independently recomputes the deflator and average exchange rate from the Central Bank API, checks that the latest CPI is no older than 75 days, that the budget total does not drop more than 10% overnight (a sign of an incomplete file, not a cut) and that no regulation disappears. It runs at 10:30 ART.</p>
   <div class="ok"><strong>First run (2026-11-05):</strong> 12 checks OK, 4 warnings, 0 failures. Comprar and Contratos matched to the peso from 2 to 4 November; the three sanctioned lists are identical; Ajuste's audit passed on recent days.</div>
@@ -370,7 +378,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><strong>The chart:</strong> the dot is the estimate and the line is its 95% confidence interval. If the line crosses zero, the result cannot be told apart from zero. The grey diamond is the difference at first sight, without separating other causes: comparing it with the dot shows how much the raw figure misleads.</li>
     <li><strong>What it was compared with:</strong> how many cases had a similar match. The result is about those, not about all of them.</li>
     <li><strong>The limits:</strong> what the data lack and what cannot be concluded.</li>
-    <li><strong>The causal graph</strong> (<em>See the causal graph</em>): each arrow is an assumption about what influences what. A blue border marks the cause and the outcome in question; a dashed one, what cannot be observed. Tapping a box highlights its arrows. Below it, a list gives the role of each box: controlled confounder, unobserved confounder, intermediate step or other.</li>
+    <li><strong>The causal graph</strong> (<em>See the causal graph</em>): each arrow is an assumption about what influences what. A blue border marks the cause and the outcome in question; a dashed one, what cannot be observed. Tapping a box highlights its arrows. Below it, a list gives the role of each box: controlled confounder, confounder already covered (its influence passes through something already controlled), unobserved confounder, intermediate step or other.</li>
     <li><strong>The expandable sections:</strong> how likely an important effect is, how the result was tested, and which experiment or data would be needed to answer the question.</li>
     <li><strong>The links:</strong> the full report, the rules written before computing anything and the figures, on GitHub (reports are in Spanish).</li>
   </ol>
@@ -380,6 +388,14 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li>Similar cases are compared with each other, and every result goes through checks that try to refute it.</li>
     <li>Results are aggregate: no person is named or scored.</li>
   </ul>
+  <h3>Additional tests on purchases</h3>
+  <p>The abbreviated tender question has three more tests, carried out in December 2026. <strong>The answer is still “inconclusive”.</strong></p>
+  <ul>
+    <li><strong>The graph was tested and corrected.</strong> The data contradicted 4 of the 5 predictions tested. Four arrows were added, and what has to be controlled for is the same. The direction of each arrow is still an assumption.</li>
+    <li><strong>The effect by group.</strong> In one of the six agencies with enough data, the abbreviated tender goes with 5.7 points fewer known suppliers. No group showed a confirmed increase.</li>
+    <li><strong>Machine learning cross-check.</strong> It gives the same answer, and shows that in 67% of processes the route was almost certain beforehand: there is nothing to compare them with.</li>
+  </ul>
+  <p>The Decla and Senate graphs have not been tested yet. The spending one cannot be tested with these data.</p>
   <h3>False alerts</h3>
   <p>At the end of the page, a calculator shows what makes an alert false. The starting numbers are <strong>made up</strong>: the network does not record how many alerts were confirmed, so the real figure cannot be estimated.</p>
   <h3>What could not be estimated</h3>

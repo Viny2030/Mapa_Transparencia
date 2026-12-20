@@ -57,11 +57,12 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 <body>
 <header>
   <h1>📖 Manual del Ecosistema de Transparencia</h1>
-  <p>Las capas, los 12 sitios y cómo se conectan entre sí · Versión 1.1 · diciembre 2026</p>
+  <p>Las capas, los 12 sitios y cómo se conectan entre sí · Versión 1.2 · diciembre 2026</p>
   <nav>
     <a href="/">🗺️ Portada</a>
     <a href="/grafo">🕸️ Grafo interactivo</a>
     <a href="/inferencia">🔬 Inferencia causal</a>
+    <a href="/informe">📋 Informe de actualización</a>
     <a href="/en/manual">🇺🇸 English</a>
   </nav>
 </header>
@@ -312,6 +313,13 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><strong>Frescura:</strong> la fecha de los datos de cada sitio.</li>
   </ol>
   <p>Cada control termina en OK, advertencia o falla. Si hay alguna falla se abre un <em>issue</em> automáticamente en GitHub; el reporte de cada corrida queda en la pestaña <em>Actions</em> del repositorio.</p>
+  <h3>Informe de actualización</h3>
+  <p>La página <a href="/informe">Informe de actualización</a> reúne la ficha de datos de los 11 sitios que alimentan el Mapa: de dónde sale cada dato, qué período cubre, cuándo se cargó y si está al día. Se lee en vivo y se guarda 10 minutos. Una alarma diaria revisa lo mismo y abre un <em>issue</em> en GitHub si encuentra un atraso.</p>
+  <ul>
+    <li><strong>Falló la actualización:</strong> es un problema técnico y se arregla con código.</li>
+    <li><strong>La fuente no publicó datos nuevos:</strong> depende del organismo o de una carga manual.</li>
+  </ul>
+  <p><strong>Nómina de autoridades (Jefatura).</strong> Es el único dato del informe con botones, porque la fuente exige un navegador y ningún programa puede bajarla. <em>Bajar nómina</em> abre la descarga de Mapa del Estado; <em>Subir CSV</em> abre la carpeta en GitHub, donde solo puede subir quien administra el repositorio. Después se publica sola en unos minutos.</p>
   <h3>Auditoría de cifras de Ajuste</h3>
   <p>Ajuste recalcula por su cuenta el deflactor y el tipo de cambio promedio desde la API del BCRA, controla que el último IPC no tenga más de 75 días, que el total del presupuesto no caiga más de un 10 % de un día para otro (señal de un archivo incompleto, no de un recorte) y que ninguna norma desaparezca. Corre a las 10:30 ART.</p>
   <div class="ok"><strong>Primera corrida (05/11/2026):</strong> 12 controles OK, 4 advertencias, 0 fallas. Comprar y Contratos coincidieron al peso del 2 al 4 de noviembre; las tres listas de sancionadas son idénticas; la auditoría de Ajuste pasó los últimos días.</div>
@@ -370,7 +378,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><strong>El gráfico:</strong> el punto es la estimación y la línea, su intervalo de confianza del 95 %. Si la línea cruza el cero, el resultado no se distingue de cero. El rombo gris es la diferencia a simple vista, sin separar otras causas: compararla con el punto muestra cuánto engaña el dato crudo.</li>
     <li><strong>Con quién se comparó:</strong> cuántos casos tenían otro parecido. El resultado habla de esos, no de todos.</li>
     <li><strong>Los límites:</strong> qué falta en los datos y qué no se puede concluir.</li>
-    <li><strong>El grafo causal</strong> (<em>Ver el grafo causal</em>): cada flecha es un supuesto sobre qué influye en qué. El borde azul marca la causa y el resultado de la pregunta; el punteado, lo que no se puede observar. Al tocar un recuadro se resaltan sus flechas. Debajo, la lista dice qué papel tiene cada uno: confusor controlado, confusor no observado, paso intermedio u otro.</li>
+    <li><strong>El grafo causal</strong> (<em>Ver el grafo causal</em>): cada flecha es un supuesto sobre qué influye en qué. El borde azul marca la causa y el resultado de la pregunta; el punteado, lo que no se puede observar. Al tocar un recuadro se resaltan sus flechas. Debajo, la lista dice qué papel tiene cada uno: confusor controlado, confusor ya cubierto (su influencia pasa por algo que ya se controla), confusor no observado, paso intermedio u otro.</li>
     <li><strong>Los desplegables:</strong> qué tan probable es un efecto importante, cómo se puso a prueba el resultado y qué experimento o dato haría falta para responder la pregunta.</li>
     <li><strong>Los enlaces:</strong> el informe completo, las reglas escritas antes de calcular y los números, en GitHub.</li>
   </ol>
@@ -380,6 +388,14 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li>Se comparan casos parecidos entre sí, y cada resultado pasa por pruebas que intentan refutarlo.</li>
     <li>Los resultados son agregados: no se nombra ni se puntúa a ninguna persona.</li>
   </ul>
+  <h3>Pruebas adicionales en compras</h3>
+  <p>La pregunta de la compulsa abreviada tiene tres pruebas más, hechas en diciembre de 2026. <strong>La respuesta sigue siendo “no concluyente”.</strong></p>
+  <ul>
+    <li><strong>El grafo se puso a prueba y se corrigió.</strong> Los datos contradijeron 4 de las 5 predicciones probadas. Se agregaron cuatro flechas y lo que hay que controlar es lo mismo. El sentido de cada flecha sigue siendo un supuesto.</li>
+    <li><strong>El efecto por grupos.</strong> En uno de los seis organismos con datos suficientes, la compulsa va con 5,7 puntos menos de proveedores conocidos. En ningún grupo se confirmó un aumento.</li>
+    <li><strong>Contraste con aprendizaje automático.</strong> Da lo mismo, y muestra que en el 67 % de los procesos la vía era casi segura de antemano: ahí no hay con quién comparar.</li>
+  </ul>
+  <p>Los grafos de Decla y Senadores todavía no se pusieron a prueba. El de gasto no se puede probar con estos datos.</p>
   <h3>Alertas falsas</h3>
   <p>Al final de la página, una calculadora muestra de qué depende que una alerta sea falsa. Los números iniciales son <strong>inventados</strong>: la red no registra cuántas alertas se confirmaron, así que la cifra real no se puede estimar.</p>
   <h3>Lo que no se pudo estimar</h3>
