@@ -74,7 +74,7 @@ IRI = (R_F × 0.35) + (R_C × 0.30) + (R_O × 0.20) + (R_D × 0.15)
 
 ### 4.3 Normalization and aggregation
 
-All components are independently normalized to [0,100] before weighted aggregation. The final IRI score is interpretable as a percentile of institutional risk, where higher scores indicate greater deviation from baseline behavior.
+All components are independently normalized to [0,100] before weighted aggregation. The final IRI score is a fixed-weight score from 0 to 100, not a percentile or a probability; higher scores indicate greater deviation from baseline behavior.
 
 ---
 
