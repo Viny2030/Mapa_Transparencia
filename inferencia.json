@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-20",
  "analisis": [
   {
    "id": "compras",
@@ -29,6 +29,16 @@
      "filas": [
       {
        "nombre": {
+        "es": "Sin comparar parecidos",
+        "en": "Without matching similar cases"
+       },
+       "valor": -7.405,
+       "ic": null,
+       "control": false,
+       "crudo": true
+      },
+      {
+       "nombre": {
         "es": "Entre procesos parecidos",
         "en": "Among similar processes"
        },
@@ -37,7 +47,8 @@
         -2.312,
         4.249
        ],
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -49,7 +60,21 @@
         -2.693,
         1.702
        ],
-       "control": false
+       "control": false,
+       "crudo": false
+      },
+      {
+       "nombre": {
+        "es": "Aprendizaje automático (contraste)",
+        "en": "Machine learning (cross-check)"
+       },
+       "valor": 0.06895,
+       "ic": [
+        -2.61,
+        2.748
+       ],
+       "control": false,
+       "crudo": false
       }
      ]
     },
@@ -65,6 +90,16 @@
      "filas": [
       {
        "nombre": {
+        "es": "Sin comparar parecidos",
+        "en": "Without matching similar cases"
+       },
+       "valor": -0.3944,
+       "ic": null,
+       "control": false,
+       "crudo": true
+      },
+      {
+       "nombre": {
         "es": "Entre procesos parecidos",
         "en": "Among similar processes"
        },
@@ -73,7 +108,8 @@
         -0.24,
         -0.02628
        ],
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -85,11 +121,89 @@
         -0.1037,
         0.0674
        ],
-       "control": false
+       "control": false,
+       "crudo": false
+      },
+      {
+       "nombre": {
+        "es": "Aprendizaje automático (contraste)",
+        "en": "Machine learning (cross-check)"
+       },
+       "valor": -0.06965,
+       "ic": [
+        -0.1328,
+        -0.006526
+       ],
+       "control": false,
+       "crudo": false
       }
      ]
     }
    ],
+   "comparables": {
+    "es": "13.727 de 56.275 procesos adjudicados tenían con quién compararse: otro del mismo organismo, año, rubro, modalidad y monto parecido, hecho por la otra vía. La comparación principal habla de esos, no de todos.",
+    "en": "13,727 of 56,275 awarded processes had a match: another one from the same agency, year, category, contract form and similar amount, run through the other route. The main comparison is about those, not about all of them."
+   },
+   "importante": [
+    {
+     "nombre": {
+      "es": "Que gane un proveedor conocido",
+      "en": "A known supplier winning"
+     },
+     "tamanio": {
+      "es": "5 puntos",
+      "en": "5 points"
+     },
+     "sube": [
+      0.5,
+      0.8
+     ],
+     "baja": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "nombre": {
+      "es": "Cantidad de proveedores que ganan",
+      "en": "Number of winning suppliers"
+     },
+     "tamanio": {
+      "es": "0,2 proveedores",
+      "en": "0.2 suppliers"
+     },
+     "sube": [
+      0.0,
+      0.0
+     ],
+     "baja": [
+      7.4,
+      11.0
+     ]
+    }
+   ],
+   "pruebas": [
+    {
+     "es": "El grafo era incompleto. Se probaron 5 independencias que predice y los datos contradicen 4: le faltan flechas, por ejemplo entre el período y el historial. Al agregarlas hay que controlar lo mismo, así que la respuesta no cambia.",
+     "en": "The graph was incomplete. 5 independences it predicts were tested and the data contradict 4: arrows are missing, for instance between period and track record. Adding them leaves the same things to control for, so the answer stands."
+    },
+    {
+     "es": "El promedio esconde diferencias. En uno de los 6 organismos con datos suficientes, la compulsa abreviada va con 5,7 puntos menos de proveedores conocidos, no más. En ningún organismo, rubro o período se confirmó un aumento.",
+     "en": "The average hides differences. In one of the 6 agencies with enough data, the abbreviated tender goes with 5.7 points fewer known suppliers, not more. No agency, category or period showed a confirmed increase."
+    },
+    {
+     "es": "Un modelo de aprendizaje automático llega a lo mismo. También muestra el límite de fondo: en el 67% de los procesos la vía era casi segura de antemano, y ahí no hay con quién comparar.",
+     "en": "A machine learning model reaches the same answer. It also shows the underlying limit: in 67% of processes the route was almost certain beforehand, and there is nothing to compare them with."
+    }
+   ],
+   "experimento": {
+    "es": "Tomar compras que la norma permite hacer por las dos vías y sortear cuál se usa. Con el sorteo, la urgencia y los vínculos previos quedarían repartidos por igual.",
+    "en": "Take purchases that the rules allow through either route and draw lots to decide which one is used. The draw would spread urgency and prior ties evenly."
+   },
+   "dato": {
+    "es": "Cuántas ofertas recibió cada proceso. COMPR.AR no lo publica.",
+    "en": "How many bids each process received. COMPR.AR does not publish it."
+   },
    "limites": {
     "es": "COMPR.AR no publica cuántas ofertas recibe cada proceso. Tampoco se observan el tamaño del mercado, la urgencia ni la captura.",
     "en": "COMPR.AR does not publish how many bids each process receives. Market size, urgency and capture are not observed either."
@@ -102,7 +216,8 @@
        "es": "Organismo",
        "en": "Agency"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "periodo",
@@ -110,7 +225,8 @@
        "es": "Período",
        "en": "Period"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "rubro",
@@ -118,7 +234,8 @@
        "es": "Rubro",
        "en": "Category"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "modalidad",
@@ -126,7 +243,8 @@
        "es": "Modalidad",
        "en": "Contract form"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "monto",
@@ -134,7 +252,8 @@
        "es": "Monto estimado",
        "en": "Estimated amount"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "historial",
@@ -142,7 +261,8 @@
        "es": "Historial",
        "en": "Track record"
       },
-      "observado": true
+      "observado": true,
+      "papel": "solo_resultado"
      },
      {
       "id": "mercado",
@@ -150,7 +270,8 @@
        "es": "Tamaño del mercado",
        "en": "Market size"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "urgencia",
@@ -158,7 +279,8 @@
        "es": "Urgencia",
        "en": "Urgency"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "captura",
@@ -166,7 +288,8 @@
        "es": "Captura",
        "en": "Capture"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "procedimiento",
@@ -174,7 +297,8 @@
        "es": "Procedimiento",
        "en": "Procedure"
       },
-      "observado": true
+      "observado": true,
+      "papel": "causa"
      },
      {
       "id": "difusion",
@@ -182,7 +306,8 @@
        "es": "Difusión",
        "en": "Publicity"
       },
-      "observado": true
+      "observado": true,
+      "papel": "paso"
      },
      {
       "id": "oferentes",
@@ -190,7 +315,8 @@
        "es": "Oferentes",
        "en": "Bidders"
       },
-      "observado": false
+      "observado": false,
+      "papel": "paso"
      },
      {
       "id": "adjudicado",
@@ -198,7 +324,8 @@
        "es": "Adjudicado",
        "en": "Awarded"
       },
-      "observado": true
+      "observado": true,
+      "papel": "posterior"
      },
      {
       "id": "recurrencia",
@@ -206,7 +333,8 @@
        "es": "Gana un conocido",
        "en": "Known firm wins"
       },
-      "observado": true
+      "observado": true,
+      "papel": "resultado"
      },
      {
       "id": "concentracion",
@@ -214,7 +342,8 @@
        "es": "Concentración",
        "en": "Concentration"
       },
-      "observado": true
+      "observado": true,
+      "papel": "posterior"
      }
     ],
     "aristas": [
@@ -367,7 +496,8 @@
    "enlaces": {
     "informe": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_COMPRAS.md",
     "datos": "https://github.com/Viny2030/Integridad/blob/main/data/causal/compras.json",
-    "preregistro": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_COMPRAS_PREREGISTRO.md"
+    "preregistro": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_COMPRAS_PREREGISTRO.md",
+    "ampliacion": "https://github.com/Viny2030/Integridad/blob/main/docs/CAUSAL_AMPLIACION.md"
    }
   },
   {
@@ -388,8 +518,8 @@
    "graficos": [
     {
      "titulo": {
-      "es": "Cambio después del paso",
-      "en": "Change after the move"
+      "es": "Entrada: cambio en la participación del sector",
+      "en": "Entry: change in the sector's share"
      },
      "unidad": {
       "es": "puntos porcentuales",
@@ -398,43 +528,160 @@
      "filas": [
       {
        "nombre": {
-        "es": "Entrada: participación del sector",
-        "en": "Entry: sector share"
+        "es": "Solo antes y después",
+        "en": "Plain before and after"
+       },
+       "valor": 0.67,
+       "ic": null,
+       "control": false,
+       "crudo": true
+      },
+      {
+       "nombre": {
+        "es": "Frente a los demás sectores y organismos",
+        "en": "Against other sectors and agencies"
        },
        "valor": 0.4487,
        "ic": [
         -1.092,
         1.989
        ],
-       "control": false
+       "control": false,
+       "crudo": false
+      }
+     ]
+    },
+    {
+     "titulo": {
+      "es": "Entrada: cambio en las compras por vías no abiertas",
+      "en": "Entry: change in purchases through non-open routes"
+     },
+     "unidad": {
+      "es": "puntos porcentuales",
+      "en": "percentage points"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Solo antes y después",
+        "en": "Plain before and after"
+       },
+       "valor": -3.93,
+       "ic": null,
+       "control": false,
+       "crudo": true
       },
       {
        "nombre": {
-        "es": "Entrada: compras por vías no abiertas",
-        "en": "Entry: purchases through non-open routes"
+        "es": "Frente a los demás sectores y organismos",
+        "en": "Against other sectors and agencies"
        },
        "valor": -0.6759,
        "ic": [
         -10.56,
         9.204
        ],
-       "control": false
+       "control": false,
+       "crudo": false
+      }
+     ]
+    },
+    {
+     "titulo": {
+      "es": "Salida: cambio en la participación del sector",
+      "en": "Exit: change in the sector's share"
+     },
+     "unidad": {
+      "es": "puntos porcentuales",
+      "en": "percentage points"
+     },
+     "filas": [
+      {
+       "nombre": {
+        "es": "Solo antes y después",
+        "en": "Plain before and after"
+       },
+       "valor": -4.34,
+       "ic": null,
+       "control": false,
+       "crudo": true
       },
       {
        "nombre": {
-        "es": "Salida: participación del sector",
-        "en": "Exit: sector share"
+        "es": "Frente a los demás sectores y organismos",
+        "en": "Against other sectors and agencies"
        },
        "valor": -3.604,
        "ic": [
         -7.391,
         0.1839
        ],
-       "control": false
+       "control": false,
+       "crudo": false
       }
      ]
     }
    ],
+   "comparables": {
+    "es": "398 de 708 pasos declarados se pudieron ubicar en un organismo y un sector con datos de compras. Con eso se estudian 106 pares de organismo y sector en las entradas (44 para las vías no abiertas) y 25 en las salidas.",
+    "en": "398 of 708 declared moves could be matched to an agency and a sector with purchase data. That leaves 106 agency-sector pairs for entries (44 for non-open routes) and 25 for exits."
+   },
+   "importante": [
+    {
+     "nombre": {
+      "es": "Entrada: compras por vías no abiertas",
+      "en": "Entry: purchases through non-open routes"
+     },
+     "tamanio": {
+      "es": "10 puntos",
+      "en": "10 points"
+     },
+     "sube": [
+      1.0,
+      1.7
+     ],
+     "baja": [
+      1.8,
+      3.2
+     ]
+    },
+    {
+     "nombre": {
+      "es": "Salida: participación del sector",
+      "en": "Exit: sector share"
+     },
+     "tamanio": {
+      "es": "5 puntos",
+      "en": "5 points"
+     },
+     "sube": [
+      0.0,
+      0.0
+     ],
+     "baja": [
+      15.0,
+      23.5
+     ]
+    }
+   ],
+   "sin_importante": {
+    "es": "No se calcula para la participación en las entradas: las compras ya venían subiendo antes del paso y la cuenta saldría corrida.",
+    "en": "It is not computed for the sector share in entries: purchases were already rising before the move, so the figure would be biased."
+   },
+   "pruebas": [
+    {
+     "es": "El grafo predice que 6 pares de variables son independientes. Todavía no se pusieron a prueba.",
+     "en": "The graph predicts that 6 pairs of variables are independent. They have not been tested yet."
+    }
+   ],
+   "experimento": {
+    "es": "No se puede sortear quién cambia de trabajo. Sí se puede sortear en qué organismos una unidad externa revisa las compras al sector de origen: si ahí bajan más que en el resto, había un favor.",
+    "en": "Who changes jobs cannot be drawn by lot. What can be drawn is which agencies get an external review of purchases from the sector of origin: if they fall more there than elsewhere, there was a favour."
+   },
+   "dato": {
+    "es": "El CUIT de la empresa de la que viene o a la que va cada persona, para mirar la empresa y no todo el sector.",
+    "en": "The tax ID of the firm each person comes from or goes to, to look at the firm and not at the whole sector."
+   },
    "limites": {
     "es": "Se mide el sector completo, así que un favor a una sola empresa se diluye y no queda descartado. Un paso declarado no es una infracción.",
     "en": "The whole sector is measured, so a favour to a single firm is diluted and is not ruled out. A declared move is not a violation."
@@ -447,7 +694,8 @@
        "es": "Organismo",
        "en": "Agency"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "periodo",
@@ -455,7 +703,8 @@
        "es": "Período",
        "en": "Period"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "sector",
@@ -463,7 +712,8 @@
        "es": "Sector",
        "en": "Sector"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "agenda",
@@ -471,7 +721,8 @@
        "es": "Agenda del organismo",
        "en": "Agency agenda"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "red_previa",
@@ -479,7 +730,8 @@
        "es": "Vínculos previos",
        "en": "Prior ties"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "paso",
@@ -487,7 +739,8 @@
        "es": "Paso público-privado",
        "en": "Public-private move"
       },
-      "observado": true
+      "observado": true,
+      "papel": "causa"
      },
      {
       "id": "influencia",
@@ -495,7 +748,8 @@
        "es": "Influencia",
        "en": "Influence"
       },
-      "observado": false
+      "observado": false,
+      "papel": "paso"
      },
      {
       "id": "via",
@@ -503,7 +757,8 @@
        "es": "Tipo de compra",
        "en": "Purchase route"
       },
-      "observado": true
+      "observado": true,
+      "papel": "paso"
      },
      {
       "id": "favor",
@@ -511,7 +766,8 @@
        "es": "Compras al sector",
        "en": "Sector purchases"
       },
-      "observado": true
+      "observado": true,
+      "papel": "resultado"
      }
     ],
     "aristas": [
@@ -633,7 +889,8 @@
        },
        "valor": -68.719416,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -642,7 +899,8 @@
        },
        "valor": -0.124935,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -651,7 +909,8 @@
        },
        "valor": 43.220027,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -660,7 +919,8 @@
        },
        "valor": -25.624325,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       }
      ]
     },
@@ -682,7 +942,8 @@
        },
        "valor": -29.523269,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -691,7 +952,8 @@
        },
        "valor": -1.109625,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -700,7 +962,8 @@
        },
        "valor": 24.905444,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -709,7 +972,8 @@
        },
        "valor": -5.72745,
        "ic": null,
-       "control": false
+       "control": false,
+       "crudo": false
       }
      ]
     }
@@ -717,6 +981,14 @@
    "limites": {
     "es": "Es crédito, no gasto ejecutado. No dice que haya sido involuntario: decidir cuánto actualizar el presupuesto también es una decisión.",
     "en": "This is credit, not actual spending. It does not mean it was unintended: deciding how much to update the budget is also a decision."
+   },
+   "experimento": {
+    "es": "No hace falta: es una cuenta, no una estimación.",
+    "en": "None is needed: it is a calculation, not an estimate."
+   },
+   "dato": {
+    "es": "Ninguno para esta cuenta. Para saber por qué no se actualizó el presupuesto, las metas fiscales de cada norma.",
+    "en": "None for this calculation. To know why the budget was not updated, the fiscal targets behind each instrument."
    },
    "grafo": {
     "nodos": [
@@ -866,6 +1138,19 @@
      "filas": [
       {
        "nombre": {
+        "es": "Resto del año, sin comparar parecidos",
+        "en": "Rest of the year, without matching similar cases"
+       },
+       "valor": 0.991,
+       "ic": [
+        0.7939,
+        1.188
+       ],
+       "control": false,
+       "crudo": true
+      },
+      {
+       "nombre": {
         "es": "Resto del año",
         "en": "Rest of the year"
        },
@@ -874,7 +1159,21 @@
         0.5294,
         0.9546
        ],
-       "control": false
+       "control": false,
+       "crudo": false
+      },
+      {
+       "nombre": {
+        "es": "Tres meses siguientes, sin comparar parecidos",
+        "en": "Next three months, without matching similar cases"
+       },
+       "valor": 0.3542,
+       "ic": [
+        0.2879,
+        0.4205
+       ],
+       "control": false,
+       "crudo": true
       },
       {
        "nombre": {
@@ -886,7 +1185,8 @@
         0.1773,
         0.3187
        ],
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -898,7 +1198,8 @@
         0.1841,
         0.2897
        ],
-       "control": true
+       "control": true,
+       "crudo": false
       }
      ]
     }
@@ -906,6 +1207,29 @@
    "limites": {
     "es": "Junta todas las normas, sin distinguir cuál hizo cada recorte. No se observan la prioridad política ni los planes ya cancelados.",
     "en": "It pools all legal instruments, without telling which one made each cut. Political priority and already cancelled plans are not observed."
+   },
+   "comparables": {
+    "es": "428 de 436 recortes tenían con quién compararse: programas con un ritmo de gasto parecido en el mismo mes (8.013 casos).",
+    "en": "428 of 436 cuts had a match: programmes with a similar spending pace in the same month (8,013 cases)."
+   },
+   "importante": [],
+   "sin_importante": {
+    "es": "No se calcula: la prueba de control ya mostró que la diferencia existía antes del recorte, y la cuenta saldría corrida.",
+    "en": "It is not computed: the check already showed that the gap existed before the cut, so the figure would be biased."
+   },
+   "pruebas": [
+    {
+     "es": "Este grafo no predice nada que los datos puedan desmentir: todo lo observado está conectado entre sí. Sus supuestos no se pueden probar con estos datos.",
+     "en": "This graph predicts nothing that the data could contradict: everything observed is connected. Its assumptions cannot be tested with these data."
+    }
+   ],
+   "experimento": {
+    "es": "Cuando haya que recortar, sortear entre programas con el mismo ritmo de gasto cuáles se recortan primero y cuáles unos meses después.",
+    "en": "When cuts are needed, draw lots among programmes with the same spending pace to decide which are cut first and which a few months later."
+   },
+   "dato": {
+    "es": "El motivo de cada recorte y las cuotas de pago que Hacienda asigna a cada programa.",
+    "en": "The reason for each cut and the payment quotas that the Treasury assigns to each programme."
    },
    "grafo": {
     "nodos": [
@@ -915,7 +1239,8 @@
        "es": "Ritmo de ejecución",
        "en": "Spending pace"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "programa",
@@ -923,7 +1248,8 @@
        "es": "Tipo de programa",
        "en": "Programme type"
       },
-      "observado": true
+      "observado": true,
+      "papel": "controlado"
      },
      {
       "id": "prioridad",
@@ -931,7 +1257,8 @@
        "es": "Prioridad política",
        "en": "Political priority"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "plan_cancelado",
@@ -939,7 +1266,8 @@
        "es": "Plan cancelado",
        "en": "Cancelled plan"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "caja",
@@ -947,7 +1275,8 @@
        "es": "Cuotas de pago",
        "en": "Payment quotas"
       },
-      "observado": false
+      "observado": false,
+      "papel": "no_observado"
      },
      {
       "id": "recorte",
@@ -955,7 +1284,8 @@
        "es": "Baja del crédito",
        "en": "Credit cut"
       },
-      "observado": true
+      "observado": true,
+      "papel": "causa"
      },
      {
       "id": "gasto",
@@ -963,7 +1293,8 @@
        "es": "Gasto",
        "en": "Spending"
       },
-      "observado": true
+      "observado": true,
+      "papel": "resultado"
      }
     ],
     "aristas": [
@@ -1055,6 +1386,16 @@
      "filas": [
       {
        "nombre": {
+        "es": "Solo los que terminan: último año menos el anterior",
+        "en": "Only those finishing: final year minus the previous one"
+       },
+       "valor": -0.51,
+       "ic": null,
+       "control": false,
+       "crudo": true
+      },
+      {
+       "nombre": {
         "es": "Frente a los demás senadores",
         "en": "Against all other senators"
        },
@@ -1063,7 +1404,8 @@
         -12.02,
         -0.4503
        ],
-       "control": false
+       "control": false,
+       "crudo": false
       },
       {
        "nombre": {
@@ -1075,7 +1417,8 @@
         -10.98,
         7.012
        ],
-       "control": false
+       "control": false,
+       "crudo": false
       }
      ]
     }
@@ -1083,6 +1426,44 @@
    "limites": {
     "es": "Son 34 días de sesión: la fuente no tiene todas las votaciones. \"Ausente\" incluye licencias y misiones oficiales. Ningún senador se nombra ni se puntúa.",
     "en": "It covers 34 session days: the source does not have every vote. \"Absent\" includes leave and official missions. No senator is named or scored."
+   },
+   "comparables": {
+    "es": "68 mandatos que vencían contra 142 que seguían, en 34 días de sesión y tres vencimientos: 2017, 2019 y 2025.",
+    "en": "68 terms that were ending against 142 that continued, over 34 session days and three renewals: 2017, 2019 and 2025."
+   },
+   "importante": [
+    {
+     "nombre": {
+      "es": "Ausencias en el último año",
+      "en": "Absences in the final year"
+     },
+     "tamanio": {
+      "es": "10 puntos",
+      "en": "10 points"
+     },
+     "sube": [
+      0.0,
+      0.0
+     ],
+     "baja": [
+      6.6,
+      10.1
+     ]
+    }
+   ],
+   "pruebas": [
+    {
+     "es": "El grafo predice que 9 pares de variables son independientes. Todavía no se pusieron a prueba.",
+     "en": "The graph predicts that 9 pairs of variables are independent. They have not been tested yet."
+    }
+   ],
+   "experimento": {
+    "es": "Ya ocurrió algo parecido: en 2001 se renovó todo el Senado y un sorteo decidió qué mandatos duraban 2, 4 o 6 años. Dal Bó y Rossi (2011) lo usaron para medir el esfuerzo de los legisladores.",
+    "en": "Something similar already happened: in 2001 the whole Senate was renewed and a draw decided which terms lasted 2, 4 or 6 years. Dal Bó and Rossi (2011) used it to measure legislators' effort."
+   },
+   "dato": {
+    "es": "La asistencia de cada votación de 2001 a 2007 y el motivo de cada ausencia.",
+    "en": "Attendance at every vote from 2001 to 2007 and the reason for each absence."
    },
    "grafo": {
     "nodos": [
@@ -1092,7 +1473,8 @@
        "es": "Calendario electoral",
        "en": "Electoral calendar"
       },
-      "observado": true
+      "observado": true,
+      "papel": "solo_causa"
      },
      {
       "id": "senador",
@@ -1100,7 +1482,8 @@
        "es": "Rasgos del senador",
        "en": "Senator traits"
       },
-      "observado": true
+      "observado": true,
+      "papel": "solo_resultado"
      },
      {
       "id": "dia",
@@ -1108,7 +1491,8 @@
        "es": "Sesión del día",
        "en": "Day's session"
       },
-      "observado": true
+      "observado": true,
+      "papel": "solo_resultado"
      },
      {
       "id": "bloque",
@@ -1116,7 +1500,8 @@
        "es": "Decisión del bloque",
        "en": "Bloc decision"
       },
-      "observado": true
+      "observado": true,
+      "papel": "solo_resultado"
      },
      {
       "id": "ultimo_anio",
@@ -1124,7 +1509,8 @@
        "es": "Último año",
        "en": "Final year"
       },
-      "observado": true
+      "observado": true,
+      "papel": "causa"
      },
      {
       "id": "reeleccion",
@@ -1132,7 +1518,8 @@
        "es": "Reelección",
        "en": "Re-election"
       },
-      "observado": false
+      "observado": false,
+      "papel": "paso"
      },
      {
       "id": "campania",
@@ -1140,7 +1527,8 @@
        "es": "Campaña",
        "en": "Campaign"
       },
-      "observado": false
+      "observado": false,
+      "papel": "paso"
      },
      {
       "id": "salud",
@@ -1148,7 +1536,8 @@
        "es": "Salud",
        "en": "Health"
       },
-      "observado": false
+      "observado": false,
+      "papel": "solo_resultado"
      },
      {
       "id": "ausencia",
@@ -1156,7 +1545,8 @@
        "es": "Ausencia",
        "en": "Absence"
       },
-      "observado": true
+      "observado": true,
+      "papel": "resultado"
      }
     ],
     "aristas": [
