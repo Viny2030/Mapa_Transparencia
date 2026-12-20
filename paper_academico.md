@@ -31,7 +31,7 @@ We present the Mapa de Transparencia platform and its core innovation, the Insti
 
 ### 2.1 Regressive Income Transfer theory
 
-The IRI is grounded in the *Regressive Income Transfer* (RIT) theory (Monteverde, 2022), which models systemic corruption as a structured mechanism of income redistribution. Under RIT, public procurement and budget processes are captured by networks of actors who redirect public resources toward private benefit — not through isolated acts, but through institutionalized patterns detectable in administrative data.
+The IRI is grounded in the *Regressive Income Transfer* (RIT) theory (Monteverde, 2021, 2022), which models systemic corruption as a structured mechanism of income redistribution. Under RIT, public procurement and budget processes are captured by networks of actors who redirect public resources toward private benefit — not through isolated acts, but through institutionalized patterns detectable in administrative data.
 
 RIT predicts that institutional corruption leaves systematic signatures: abnormal contract award patterns, budget execution clustering, payroll anomalies, and information opacity. The IRI operationalizes these predicted signatures into measurable indicators.
 
@@ -47,14 +47,18 @@ Training a supervised classifier would require a set of contracts with confirmed
 
 ## 3. Platform architecture
 
-The Mapa de Transparencia platform consists of seven independent monitors deployed as microservices and aggregated through a central hub:
+The Mapa de Transparencia platform consists of twelve sites: a central hub and eleven independent monitors deployed as microservices.
 
-- Three Executive monitors (Chief of Staff, Contracts v1 and v2 with rule-based alerts)
+- Three procurement and Executive monitors (Chief of Staff, and two contract monitors with rule-based alerts)
 - Two Legislative monitors (Deputies and Senate)
-- One Judicial monitor (Supreme Court and Judiciary Council)
+- One Judicial monitor
+- One asset declarations monitor
+- One budget adjustment monitor
+- One monitor of Argentine companies in international corruption cases
+- One research module on foreign state influence, which does not yet feed the IRI
 - One cross-branch IRI dashboard
 
-The technical stack is intentionally minimal: Python 3, FastAPI, HTTPX for data fetching, deployed on Railway. All data is retrieved daily from official Argentine government APIs (JGM, COMPR.AR, BORA, CSJN). The platform is fully open source (MIT license) and publicly accessible at mapa.ecosistematransparencia.com.ar.
+The technical stack is intentionally minimal: Python 3, FastAPI, HTTPX for data fetching, deployed on Railway. Data come from official Argentine sources (JGM, COMPR.AR, BORA, CSJN). Most are retrieved automatically every day; a few, such as the payroll of officials, require a manual download. The platform is fully open source (MIT license) and publicly accessible at mapa.ecosistematransparencia.com.ar.
 
 ---
 
@@ -103,15 +107,15 @@ The groups are measured with different components, so their means should not be 
 
 ## 6. Validation
 
-Formal validation of the IRI is ongoing. Our validation approach includes three methods:
+The IRI has not been validated yet. Formal validation is planned through three methods:
 
-**Historical backtesting** computes retrospective IRI scores for periods preceding known corruption investigations (e.g., Cuadernos de las coimas, Obra Pública cases). Elevated scores preceding formal investigations would provide empirical support for the index's predictive validity.
+**Historical backtesting** will compute retrospective IRI scores for periods preceding known corruption investigations (e.g., Cuadernos de las coimas, Obra Pública cases). Elevated scores preceding formal investigations would provide empirical support for the index's predictive validity.
 
-**Expert review** involves assessment by practitioners in public procurement, anti-corruption policy, and judicial administration to evaluate face validity and identify blind spots.
+**Expert review** will involve assessment by practitioners in public procurement, anti-corruption policy, and judicial administration to evaluate face validity and identify blind spots.
 
-**Cross-country replication** applies the IRI methodology to Uruguay and Chile — countries with similar institutional structures but different corruption profiles — to evaluate discriminant validity and international generalizability.
+**Cross-country replication** will apply the IRI methodology to Uruguay and Chile — countries with similar institutional structures but different corruption profiles — to evaluate discriminant validity and international generalizability.
 
-*Validation results will be reported in a forthcoming paper.*
+*Validation results will be reported in a separate paper.*
 
 ---
 
@@ -160,7 +164,8 @@ The most significant implication is replicability: the methodology is country-ag
 - Fazekas, M., & Kocsis, G. (2020). Uncovering high-level corruption: Cross-national objective corruption risk indicators using public procurement data. *British Journal of Political Science*, 50(1), 155–164.
 - Ferwerda, J., Deleanu, I., & Unger, B. (2017). Corruption in public procurement: Finding the right indicators. *European Journal on Criminal Policy and Research*, 23(2), 245–267.
 - Lundberg, S. M., & Lee, S. I. (2017). A unified approach to interpreting model predictions. *Advances in Neural Information Processing Systems*, 30.
-- Monteverde, V.H. (2022). [Publication in Journal of Financial Crime, Emerald Publishing — full citation to be inserted]
+- Monteverde, V.H. (2021). Great corruption – theory of corrupt phenomena. *Journal of Financial Crime*, 28(2), 580–592. https://doi.org/10.1108/JFC-07-2019-0104
+- Monteverde, V.H. (2022). The cost of corruption and undue private benefit: Two hidden faces of the same mirror. *Journal of Financial Crime*, 29(2), 653–664. https://doi.org/10.1108/JFC-03-2021-0064
 - Transparency International (2024). *Corruption Perceptions Index*. Berlin: TI.
 - World Bank (2024). *Worldwide Governance Indicators*. Washington: World Bank Group.
 

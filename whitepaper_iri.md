@@ -18,7 +18,7 @@ The Institutional Risk Index (IRI) is a composite algorithmic indicator designed
 
 Traditional anti-corruption tools rely on post-hoc audits, whistleblowers, or journalistic investigation. These mechanisms are slow, expensive, and reactive. The IRI offers a proactive, data-driven complement: a continuously updated risk signal derived entirely from official public data.
 
-The theoretical foundation is the *Regressive Income Transfer* (RIT) theory (Monteverde, 2022), which models systemic corruption as a mechanism of income redistribution from the public to private actors through institutional capture of procurement and budget processes. The IRI operationalizes the RIT theory into a measurable, monitorable index.
+The theoretical foundation is the *Regressive Income Transfer* (RIT) theory (Monteverde, 2021, 2022), which models systemic corruption as a mechanism of income redistribution from the public to private actors through institutional capture of procurement and budget processes. The IRI operationalizes the RIT theory into a measurable, monitorable index.
 
 ---
 
@@ -120,6 +120,11 @@ The platform does not store personal data. All processing is based on institutio
 If using the IRI methodology in academic work, please cite:
 
 > Monteverde, V.H. (2025). *Institutional Risk Index (IRI): A composite algorithmic indicator for real-time government transparency monitoring*. Mapa de Transparencia del Estado Argentino. https://mapa.ecosistematransparencia.com.ar
+
+References for the theoretical foundation:
+
+- Monteverde, V.H. (2021). Great corruption – theory of corrupt phenomena. *Journal of Financial Crime*, 28(2), 580–592. https://doi.org/10.1108/JFC-07-2019-0104
+- Monteverde, V.H. (2022). The cost of corruption and undue private benefit: Two hidden faces of the same mirror. *Journal of Financial Crime*, 29(2), 653–664. https://doi.org/10.1108/JFC-03-2021-0064
 
 ---
 
