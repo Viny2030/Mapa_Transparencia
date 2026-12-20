@@ -57,7 +57,7 @@ Mapa de Transparencia is the first open-source platform to:
 
 ## SLIDE 5 — Platform Overview
 
-**7 live monitors · 3 branches · Daily updates**
+**12 live sites · 3 branches · Daily updates**
 
 - ⚡ **Executive** — Chief of Staff, Presidency, Contracts (×2), Payroll
 - 🏛️ **Legislative** — Chamber of Deputies + Senate
