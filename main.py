@@ -22,7 +22,7 @@ SERVICES = {
     "senadores":    os.getenv("SENADORES_API_URL",   "https://senadores.ecosistematransparencia.com.ar"),
     "iri":          os.getenv("IRI_API_URL",         "https://monitor.ecosistematransparencia.com.ar"),
     "ajuste":       os.getenv("AJUSTE_API_URL",      "https://ajuste.ecosistematransparencia.com.ar"),
-    "corrupcion_estrategica": os.getenv("CORRUPCION_ESTRATEGICA_API_URL", "https://corrupcionestrategica-production.up.railway.app"),
+    "corrupcion_estrategica": os.getenv("CORRUPCION_ESTRATEGICA_API_URL", "https://estrategica.ecosistematransparencia.com.ar"),
     "meaci":        os.getenv("MEACI_API_URL",       "https://meaci.ecosistematransparencia.com.ar"),
     "ddjj":         os.getenv("DECLA_API_URL",       "https://decla.ecosistematransparencia.com.ar"),
 }
@@ -260,7 +260,7 @@ HTML_CONTENT = """<!DOCTYPE html>
       <div><h3>Vectores de Influencia Estatal Extranjera</h3><p>Framework NEST de corrupción estratégica · China · Rusia · 18 vectores investigados</p></div>
     </div>
     <div class="monitor-list">
-      <a class="monitor-item" href="https://corrupcionestrategica-production.up.railway.app" target="_blank" rel="noopener">
+      <a class="monitor-item" href="https://estrategica.ecosistematransparencia.com.ar" target="_blank" rel="noopener">
         <span class="mi-icon">🕸️</span>
         <div class="mi-info"><div class="mi-title">Vectores de Influencia Estatal Extranjera</div><div class="mi-desc">Clasifica casos de influencia de China y Rusia sobre decisiones públicas argentinas (nuclear, litio, puertos, banca, defensa) bajo el framework NEST de corrupción estratégica</div></div>
         <span class="mi-status status-live" id="st-corrupcion_estrategica">EN VIVO</span>

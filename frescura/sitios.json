@@ -11,6 +11,6 @@
     {"id": "justicia",     "nombre": "JUSTICIA",               "url": "https://justicia.ecosistematransparencia.com.ar/"},
     {"id": "legislativo",  "nombre": "LEGISLATIVO",            "url": "https://legislativo.ecosistematransparencia.com.ar/"},
     {"id": "senadores",    "nombre": "SENADORES",              "url": "https://senadores.ecosistematransparencia.com.ar/"},
-    {"id": "corrupcion",   "nombre": "CORRUPCIÓN ESTRATÉGICA", "url": "https://corrupcionestrategica-production.up.railway.app/"}
+    {"id": "corrupcion",   "nombre": "CORRUPCIÓN ESTRATÉGICA", "url": "https://estrategica.ecosistematransparencia.com.ar/"}
   ]
 }

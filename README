@@ -53,7 +53,7 @@ El ecosistema tiene **11 sitios** ordenados en capas según qué tan cerca está
 | 3 · Patrimonio y Justicia | [Justicia](https://justicia.ecosistematransparencia.com.ar) | Monitor Judicial: CSJN, Magistratura, juzgados | datos.jus.gob.ar · CSJN · PJN |
 | 4 · Poder Legislativo | [Diputados](https://legislativo.ecosistematransparencia.com.ar) | Monitor Legislativo de la Cámara de Diputados | HCDN |
 | 4 · Poder Legislativo | [Senadores](https://senadores.ecosistematransparencia.com.ar) | Monitor del Senado | Senado · ArgentinaDatos |
-| Satélite* | [Vectores](https://corrupcionestrategica-production.up.railway.app) | Influencia estatal extranjera (corrupción estratégica) | Casos con fuentes públicas |
+| Satélite* | [Vectores](https://estrategica.ecosistematransparencia.com.ar) | Influencia estatal extranjera (corrupción estratégica) | Casos con fuentes públicas |
 
 \* Vectores corre sobre Railway (`railway.app`) en vez del dominio propio `ecosistematransparencia.com.ar` que usan los demás sitios; es el único caso.
 
@@ -125,7 +125,7 @@ The ecosystem has **11 sites** arranged in layers by how close they are to the o
 | 3 · Assets & Judiciary | [Justicia](https://justicia.ecosistematransparencia.com.ar) | Judicial monitor: Supreme Court, Judicial Council, courts | datos.jus.gob.ar · CSJN · PJN |
 | 4 · Legislative branch | [Deputies](https://legislativo.ecosistematransparencia.com.ar) | Chamber of Deputies legislative monitor | HCDN |
 | 4 · Legislative branch | [Senators](https://senadores.ecosistematransparencia.com.ar) | Senate monitor | Senate · ArgentinaDatos |
-| Satellite* | [Vectores](https://corrupcionestrategica-production.up.railway.app) | Foreign state influence (strategic corruption) | Cases with public sources |
+| Satellite* | [Vectores](https://estrategica.ecosistematransparencia.com.ar) | Foreign state influence (strategic corruption) | Cases with public sources |
 
 \* Vectores runs on Railway (`railway.app`) instead of the `ecosistematransparencia.com.ar` domain the other sites use; it's the only exception.
 
