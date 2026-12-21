@@ -230,7 +230,7 @@
     },
     "corrupcion": {
       "nombre": {"es": "Corrupción Estratégica · Vectores", "en": "Strategic Corruption · Vectors"},
-      "url": "https://corrupcionestrategica-production.up.railway.app/",
+      "url": "https://estrategica.ecosistematransparencia.com.ar/",
       "nodos": [
         {"id": "inv", "col": "fuente", "nom": {"es": "Investigación documentada", "en": "Documented research"}, "sub": {"es": "Casos, evidencia y enablers relevados a mano", "en": "Cases, evidence and enablers gathered by hand"}},
         {"id": "bcra", "col": "fuente", "nom": {"es": "BCRA", "en": "BCRA"}, "sub": {"es": "Comunicados del Banco Central", "en": "Central Bank announcements"}},
