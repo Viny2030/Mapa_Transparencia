@@ -177,7 +177,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         <span class="mi-status status-live" id="st-contratos">EN VIVO</span>
       </a>
       <a class="monitor-item" href="https://contratos.ecosistematransparencia.com.ar" target="_blank" rel="noopener">
-        <span class="mi-icon">📊</span><div class="mi-info"><div class="mi-title">Monitor de Contratos v2</div><div class="mi-desc">BORA + COMPR.AR · Detección de irregularidades XAI</div></div>
+        <span class="mi-icon">📊</span><div class="mi-info"><div class="mi-title">Monitor de Contratos v2</div><div class="mi-desc">BORA + COMPR.AR · Alertas explicables de irregularidades</div></div>
         <span class="mi-status status-live" id="st-contratos_v2">EN VIVO</span>
       </a>
     </div>
