@@ -74,15 +74,15 @@ IRI = (R_F × 0.35) + (R_C × 0.30) + (R_O × 0.20) + (R_D × 0.15)
 
 Each component is a rule-based indicator on a 0–100 scale. No component is estimated with a trained model. The inputs currently available differ by branch.
 
-**Financial Risk (R_F).** For the Chamber of Deputies, the share of the current budget credit left unexecuted in the last closed fiscal year. For judicial bodies, a proxy derived from the vacancy rate *v*: 1.5*v*, bounded between 10 and 100. It is not available for the Senate or for Executive agencies.
+**Financial Risk (R_F).** For the Chamber of Deputies, the share of the current budget credit left unexecuted in the last closed fiscal year. It is not available for judicial bodies, the Senate or Executive agencies.
 
 **Procurement Risk (R_C).** The percentage of procedures awarded through direct contracting (*contratación directa*) over all procedures awarded by the agency in COMPR.AR during the two most recent fiscal years in the official dataset. Direct contracting covers several legal grounds, some of them competitive to a degree, such as the abbreviated tender. The indicator therefore measures how often the agency departs from open tendering, not irregularity. It is computed only for agencies with at least 20 procedures. Agencies that procure outside COMPR.AR are listed without a score.
 
-**Operational Risk (R_O).** For the Chamber of Deputies, the average absence rate; for its blocs, 60% absence and 40% share of bills not approved, when both are available. For the Senate and its blocs, 1.1 times the absence rate, capped at 100. For judicial bodies, 1.2*v*, bounded between 10 and 100.
+**Operational Risk (R_O).** For the Chamber of Deputies, the average absence rate; for its blocs, 60% absence and 40% share of bills not approved, when both are available. For the Senate and its blocs, 1.1 times the absence rate, capped at 100. For judicial bodies, the vacancy rate *v* (share of posts vacant, in percent) as is.
 
-**Data Risk (R_D).** Currently computed only for judicial bodies, as 0.8*v* + 10, bounded between 15 and 100. It is a placeholder proxy and does not measure publication quality.
+**Data Risk (R_D).** Not computed for any body today. Judicial bodies used a placeholder derived from the vacancy rate until December 2026; it did not measure publication quality and was removed.
 
-For the Supreme Court, the Judiciary Council, the Public Prosecutor's Office and the Public Defender's Office, *v* is the national vacancy rate, since no body-specific figure is available; their multipliers and bounds differ slightly (see the source code).
+The Supreme Court, the Judiciary Council, the Public Prosecutor's Office and the Public Defender's Office are not listed: no body-specific figure is available, and until December 2026 they received scores computed from the national vacancy rate.
 
 ### 4.3 Normalization and aggregation
 
@@ -94,12 +94,12 @@ Scores are labelled low below 30, medium from 30 to 59.9 and high from 60; units
 
 ## 5. Current measurements
 
-As of 20 December 2026, the platform covers 143 units: 34 with three components, 11 with two, 86 with one and 12 with none. No unit has all four. For the 77 Executive agencies with a score, the IRI equals their share of direct awards.
+As of 20 December 2026, the platform covers 139 units: 11 with two components, 116 with one and 12 with none. No unit has all four. For the 77 Executive agencies with a score, the IRI equals their share of direct awards.
 
 | Group | Units | With a score | Components | Mean IRI | Range |
 |---|---|---|---|---|---|
 | Executive agencies | 89 | 77 | R_C | 46.5 | 1.1–92.2 |
-| Judiciary | 34 | 34 | R_F, R_O, R_D (all from the vacancy rate) | 47.2 | 11.1–97.9 |
+| Judiciary | 30 | 30 | R_O (the vacancy rate) | 35.9 | 0.0–100.0 |
 | Chamber of Deputies and blocs | 11 | 11 | R_F, R_O | 9.3 | 0.2–14.4 |
 | Senate and blocs | 9 | 9 | R_O | 5.5 | 0.0–9.5 |
 
@@ -125,7 +125,7 @@ A first test against an observed outcome is reported in Section 2.2: in a sample
 
 ## 7. Limitations
 
-Coverage is uneven: most units have a single component, so the IRI is not yet the four-dimensional index its formula describes. In the judiciary, three components depend on the same vacancy rate. Direct contracting is a legal procedure and its share also reflects agency size and type of purchase. Weights and thresholds are normative and have not been validated against confirmed cases. COMPR.AR does not include agencies that buy outside the system, and its data are published with a delay of several months.
+Coverage is uneven: most units have a single component, so the IRI is not yet the four-dimensional index its formula describes. In the judiciary, the only component is the vacancy rate. Direct contracting is a legal procedure and its share also reflects agency size and type of purchase. Weights and thresholds are normative and have not been validated against confirmed cases. COMPR.AR does not include agencies that buy outside the system, and its data are published with a delay of several months.
 
 ---
 

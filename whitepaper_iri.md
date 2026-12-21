@@ -29,10 +29,10 @@ Where each component is normalized to a 0–100 scale:
 
 | Component | Symbol | Weight | Description |
 |---|---|---|---|
-| Financial Risk | R_F | 35% | Unexecuted credit (Deputies); vacancy-rate proxy (judiciary) |
+| Financial Risk | R_F | 35% | Unexecuted credit (Deputies) |
 | Procurement Risk | R_C | 30% | Share of direct awards in COMPR.AR |
-| Operational Risk | R_O | 20% | Absence rate (Congress); vacancy-rate proxy (judiciary) |
-| Data Risk | R_D | 15% | Vacancy-rate proxy (judiciary only) |
+| Operational Risk | R_O | 20% | Absence rate (Congress); vacancy rate (judiciary) |
+| Data Risk | R_D | 15% | Not computed today |
 
 **IRI interpretation:**
 - Below 30: low
@@ -47,15 +47,15 @@ These labels rank units for review. They do not establish irregularities.
 
 Each component is a rule-based indicator on a 0–100 scale. No component is estimated with a trained model. The inputs currently available differ by branch.
 
-**Financial Risk (R_F).** For the Chamber of Deputies, the share of the current budget credit left unexecuted in the last closed fiscal year. For judicial bodies, a proxy derived from the vacancy rate *v*: 1.5*v*, bounded between 10 and 100. It is not available for the Senate or for Executive agencies.
+**Financial Risk (R_F).** For the Chamber of Deputies, the share of the current budget credit left unexecuted in the last closed fiscal year. It is not available for judicial bodies, the Senate or Executive agencies.
 
 **Procurement Risk (R_C).** The percentage of procedures awarded through direct contracting (*contratación directa*) over all procedures awarded by the agency in COMPR.AR during the two most recent fiscal years in the official dataset. Direct contracting covers several legal grounds, some of them competitive to a degree, such as the abbreviated tender. The indicator therefore measures how often the agency departs from open tendering, not irregularity. It is computed only for agencies with at least 20 procedures. Agencies that procure outside COMPR.AR are listed without a score.
 
-**Operational Risk (R_O).** For the Chamber of Deputies, the average absence rate; for its blocs, 60% absence and 40% share of bills not approved, when both are available. For the Senate and its blocs, 1.1 times the absence rate, capped at 100. For judicial bodies, 1.2*v*, bounded between 10 and 100.
+**Operational Risk (R_O).** For the Chamber of Deputies, the average absence rate; for its blocs, 60% absence and 40% share of bills not approved, when both are available. For the Senate and its blocs, 1.1 times the absence rate, capped at 100. For judicial bodies, the vacancy rate *v* (share of posts vacant, in percent) as is.
 
-**Data Risk (R_D).** Currently computed only for judicial bodies, as 0.8*v* + 10, bounded between 15 and 100. It is a placeholder proxy and does not measure publication quality.
+**Data Risk (R_D).** Not computed for any body today. Judicial bodies used a placeholder derived from the vacancy rate until December 2026; it did not measure publication quality and was removed.
 
-For the Supreme Court, the Judiciary Council, the Public Prosecutor's Office and the Public Defender's Office, *v* is the national vacancy rate, since no body-specific figure is available; their multipliers and bounds differ slightly (see the source code). Because R_F, R_O and R_D are functions of the same variable in the judiciary, the judicial IRI is in practice a rescaled vacancy rate.
+The Supreme Court, the Judiciary Council, the Public Prosecutor's Office and the Public Defender's Office are not listed: no body-specific figure is available. In the judiciary, R_O is the only component, so the judicial IRI is the vacancy rate itself.
 
 ---
 
@@ -77,7 +77,7 @@ As of 20 December 2026, the platform covers 143 units: 34 with three components,
 | Official Gazette (BORA), through the Contratos monitor | List of agencies that buy outside COMPR.AR |
 | Chamber of Deputies and Presupuesto Abierto, through the Diputados monitor | R_F, R_O |
 | Senate, through the Senadores monitor | R_O |
-| Judges and vacancies, through the Justicia monitor | R_F, R_O, R_D |
+| Judges and vacancies, through the Justicia monitor | R_O |
 
 ---
 
@@ -102,7 +102,7 @@ This section is included in the interest of scientific transparency:
 - **Correlation, not causation:** A high IRI score indicates high values on the available indicators, not confirmed wrongdoing. Legal determination requires human investigation.
 - **Data quality dependency:** The IRI is only as good as the underlying official data. Intentional data manipulation by government entities would degrade score accuracy.
 - **Normative weights:** Weights, multipliers and thresholds are the author's choices and have not been calibrated against confirmed cases.
-- **Coverage gaps:** Most units have a single component and none has all four. In the judiciary, three components depend on the same vacancy rate. Scores are not comparable across branches.
+- **Coverage gaps:** Most units have a single component and none has all four. In the judiciary, the only component is the vacancy rate. Scores are not comparable across branches.
 - **Temporal lag:** The score is recomputed daily, but the COMPR.AR dataset is published with a delay of several months.
 
 ---

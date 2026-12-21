@@ -46,10 +46,10 @@ Mapa de Transparencia is the first open-source platform to:
 
 | Dimension | Weight | What it measures |
 |---|---|---|
-| Financial Risk (R_F) | 35% | Unexecuted credit; vacancy-rate proxy |
+| Financial Risk (R_F) | 35% | Unexecuted credit |
 | Procurement Risk (R_C) | 30% | Share of direct awards in COMPR.AR |
-| Operational Risk (R_O) | 20% | Absence rate; vacancy-rate proxy |
-| Data Risk (R_D) | 15% | Vacancy-rate proxy (judiciary only) |
+| Operational Risk (R_O) | 20% | Absence rate; vacancy rate (judiciary) |
+| Data Risk (R_D) | 15% | Not computed today |
 
 **Key differentiator:** explicit rules make every risk score explainable to non-technical users, judges, and journalists — not a black box.
 
