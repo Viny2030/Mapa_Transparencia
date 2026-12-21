@@ -101,10 +101,10 @@ The IRI is the platform's methodological core. It is a composite score aggregati
 
 | Dimension | Weight | Description |
 |---|---|---|
-| Financial Risk | 35% | Unexecuted credit (Deputies); vacancy rate (judiciary) |
+| Financial Risk | 35% | Unexecuted credit (Deputies) |
 | Procurement Risk | 30% | Share of direct awards in COMPR.AR (Executive) |
 | Operational Risk | 20% | Absence rate (Congress); vacancy rate (judiciary) |
-| Data Risk | 15% | Vacancy rate (judiciary only, provisional) |
+| Data Risk | 15% | Not computed today |
 
 All components are **explicit rules**, not trained models. When a unit lacks a component, the others are reweighted: today most units have only one, so scores are not comparable across branches. Details in `whitepaper_iri.md`.
 
