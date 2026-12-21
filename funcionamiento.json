@@ -342,6 +342,7 @@
         {"id": "cruce", "col": "proceso", "nom": {"es": "Cruce entre fuentes", "en": "Source cross-check"}, "sub": {"es": "BORA → Comprar → TGN, por nombre del organismo", "en": "BORA → Comprar → Treasury, by agency name"}},
         {"id": "riesgo", "col": "proceso", "nom": {"es": "Matriz de riesgo", "en": "Risk matrix"}, "sub": {"es": "Calcula el riesgo licitatorio de cada aviso", "en": "Computes the tender risk of each notice"}},
         {"id": "sync", "col": "proceso", "nom": {"es": "Publicación en el sitio", "en": "Site publishing"}, "sub": {"es": "El servidor toma los reportes del repositorio", "en": "The server takes the reports from the repository"}},
+        {"id": "red", "col": "proceso", "nom": {"es": "Armado de la red", "en": "Network building"}, "sub": {"es": "Cuenta los avisos del BORA por organismo y rubro; se rehace con cada reporte nuevo", "en": "Counts BORA notices by agency and category; rebuilt with each new report"}},
         {"id": "alerta", "col": "proceso", "nom": {"es": "Control de faltantes", "en": "Missing-report check"}, "sub": {"es": "Días hábiles 14:00: avisa por mail si falta el reporte", "en": "Business days 14:00 ART: emails if the report is missing"}},
         {"id": "excel", "col": "dato", "nom": {"es": "Reportes Excel", "en": "Excel reports"}, "sub": {"es": "Licitaciones, adjudicaciones, Comprar, TGN y riesgo, por día", "en": "Tenders, awards, Comprar, Treasury and risk, per day"}},
         {"id": "marco", "col": "dato", "nom": {"es": "Marco normativo", "en": "Legal framework"}, "sub": {"es": "Régimen y topes de cada procedimiento", "en": "Regime and limits of each procedure"}},
@@ -349,6 +350,7 @@
         {"id": "lici", "col": "salida", "nom": {"es": "Licitaciones", "en": "Tenders"}, "sub": {"es": "Flujo cruzado del día, con alertas de MEACI", "en": "Daily cross-checked flow, with MEACI alerts"}},
         {"id": "pmarco", "col": "salida", "nom": {"es": "Marco normativo", "en": "Legal framework"}, "sub": {"es": "Página y /api/marco-normativo", "en": "Page and /api/marco-normativo"}},
         {"id": "api", "col": "salida", "nom": {"es": "API y descargas", "en": "API and downloads"}, "sub": {"es": "/api/reportes y Excel por día; la consulta el Mapa", "en": "/api/reportes and Excel per day; queried by the Map"}},
+        {"id": "redp", "col": "salida", "nom": {"es": "Red organismo ↔ rubro", "en": "Agency ↔ category network"}, "sub": {"es": "/red: avisos de licitación por organismo y rubro, sin proveedores", "en": "/red: tender notices by agency and category, without suppliers"}},
         {"id": "estado", "col": "salida", "nom": {"es": "Estado", "en": "Status"}, "sub": {"es": "/estado: salud del sistema y días faltantes", "en": "/estado: system health and missing days"}},
         {"id": "fresc", "col": "salida", "nom": {"es": "Ficha de frescura", "en": "Freshness sheet"}, "sub": {"es": "/api/frescura: último reporte guardado", "en": "/api/frescura: latest stored report"}}
       ],
@@ -357,7 +359,7 @@
         ["ext", "cruce"], ["cruce", "riesgo"], ["riesgo", "excel"], ["excel", "sync"],
         ["excel", "alerta"], ["sync", "panel"], ["sync", "lici"], ["sync", "api"],
         ["sync", "estado"], ["sync", "fresc"], ["meaci", "lici"], ["ia", "lici"],
-        ["marco", "lici"], ["marco", "pmarco"]
+        ["marco", "lici"], ["marco", "pmarco"], ["excel", "red"], ["red", "redp"]
       ]
     }
   }
