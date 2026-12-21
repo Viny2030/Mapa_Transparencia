@@ -230,6 +230,63 @@ def pendiente(dag):
               f"The graph predicts that {n} pairs of variables are independent. They have not been tested yet.")]
 
 
+def _coma(x, dec=1):
+    return f"{x:.{dec}f}".replace(".", ",")
+
+
+def pruebas_puerta(dag, g):
+    """Texto de la prueba del grafo de la puerta giratoria contra los datos."""
+    pruebas = g["pruebas"]
+    if not (pruebas and all(x["contradicho"] for x in pruebas)
+            and not any(x.get("cambia_los_confusores_abiertos") for x in pruebas)):
+        raise ValueError("cambió la prueba del grafo de la puerta giratoria, hay que revisar los textos")
+    total, n, resto = len(predicciones(dag)), len(pruebas), len(predicciones(dag)) - len(pruebas)
+    return [
+        b(f"El grafo predice {total} pares de variables independientes. Se pudieron probar {n} (la vía de compra frente al "
+          f"organismo, el sector y el período, una vez dado el paso) y los datos contradijeron las {n}: cada organismo, sector "
+          f"y período tiene su propia costumbre de compra. Los otros {resto} no se pueden desmentir: la tabla cruza todos "
+          "los organismos, sectores y períodos. Agregar las flechas que faltan no cambia qué hay que controlar, así que la "
+          "respuesta no cambia.",
+          f"The graph predicts {total} pairs of independent variables. {n} could be tested (the purchase route against agency, "
+          f"sector and period, given the move) and the data contradicted all {n}: each agency, sector and period has its own "
+          f"purchasing habit. The other {resto} cannot be contradicted: the table crosses every agency, sector and period. "
+          "Adding the missing arrows does not change what must be controlled for, so the answer stands.")]
+
+
+def pruebas_mandato(dag, g):
+    """Texto de la prueba del grafo del último año de mandato contra los datos."""
+    p = g["pruebas"]
+    p1, p2, p3 = (p[k] for k in ("P1_calendario_y_ausencia", "P2_calendario_y_bloque", "P3_bloque_y_ultimo_anio"))
+    if not (p2["contradicho"] and p3["contradicho"] and not p1["contradicho"] and 0.01 <= p1["p"] < 0.05):
+        raise ValueError("cambió la prueba del grafo del mandato, hay que revisar los textos")
+    total = len(predicciones(dag))
+    return [
+        b(f"El grafo predice {total} pares de variables independientes; 3 se pudieron probar. Dos los contradijeron los datos y una "
+          f"quedó al borde (p = {_coma(p1['p'], 3)}). Los senadores a los que se les vence el mandato ya se ausentaban más, "
+          "y su bloque también, antes del último año, y el último año cambia la ausencia de su bloque. El cálculo ya compara "
+          "a cada senador consigo mismo, así que el resultado no cambia, pero supone que los dos grupos habrían evolucionado igual, "
+          "y con tres vencimientos eso no se puede probar.",
+          f"The graph predicts {total} pairs of independent variables; 3 could be tested. The data contradicted two and one was "
+          f"borderline (p = {p1['p']:.3f}). Senators whose terms were ending already missed more votes, and so did their bloc, "
+          "before the final year, and the final year changes their bloc's absence. The calculation already compares each senator "
+          "with themselves, so the result stands, but it assumes both groups would have evolved alike, and with three renewals "
+          "that cannot be tested.")]
+
+
+def dato_oferta_unica(o):
+    """Frase sobre la oferta única por organismo (4.512 procesos), para el cuadro de compras."""
+    rho, ic = o["spearman"]["rho"], o["spearman"]["ic95"]
+    if not (ic[0] < 0 < ic[1]):
+        raise ValueError("cambió la oferta única por organismo, hay que revisar los textos")
+    n, org, tot = o["lectura"]["con_dato"], o["organismos"], 100 * o["oferta_unica_total"]
+    return b(f" Ya se leyeron {miles(n, 'es')} procesos de {org} organismos: {_coma(tot)}% recibió una sola oferta, y la oferta única "
+             f"no ordena a los organismos como lo hace el porcentaje de contrataciones directas (Spearman {_coma(rho, 2)}, "
+             f"IC 95% de {_coma(ic[0], 2)} a {_coma(ic[1], 2)}), por lo que queda como dato descriptivo y no como componente del IRI.",
+             f" {miles(n, 'en')} processes from {org} agencies have now been read: {tot:.1f}% received a single bid, and single bidding "
+             f"does not rank agencies the way the share of direct contracting does (Spearman {rho:.2f}, 95% CI {ic[0]:.2f} to "
+             f"{ic[1]:.2f}), so it is kept as descriptive data and not as an IRI component.")
+
+
 def pruebas_compras(amp):
     g, h1, h2 = amp["grafo"], amp["H1_recurrente_24m"], amp["H2_adjudicatarios"]
     org, dml = h1["por_grupo"]["nro_saf"], h1["dml"]
@@ -259,7 +316,7 @@ def pruebas_compras(amp):
     ]
 
 
-def compras(d, amp):
+def compras(d, amp, oferta):
     h1, h2 = d["H1_recurrente_24m"], d["H2_adjudicatarios"]
     n, total = h1["principal"]["n"], d["muestra"]["adjudicados"]
     pct = lambda e: (100 * e["efecto"], [100 * x for x in e["ic95"]])  # noqa: E731
@@ -311,11 +368,12 @@ def compras(d, amp):
             "Cuántas ofertas recibió cada uno de los procesos comparados. Los datos abiertos no lo traen, pero la "
             "página de cada proceso en COMPR.AR sí lo muestra: hay que leerlas de a una. Un trabajo reciente "
             "muestra que el texto de los requisitos ayuda a anticipar la oferta única antes de que se presenten "
-            "las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares).",
+            "las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares)."
+            + dato_oferta_unica(oferta)["es"],
             "How many bids each of the compared processes received. The open dataset does not include it, but "
             "each process page on COMPR.AR does show it: the pages have to be read one by one. Recent work shows "
             "that the text of eligibility requirements helps anticipate single bidding before bids are submitted "
-            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)."),
+            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)." + dato_oferta_unica(oferta)["en"]),
         "limites": b(
             "Este análisis no usa cuántas ofertas recibió cada proceso: no está en los datos abiertos de "
             "COMPR.AR, solo en la página de cada uno. Tampoco se observan el tamaño del mercado, la urgencia ni "
@@ -327,7 +385,7 @@ def compras(d, amp):
                     "ampliacion": WEB.format(repo="Integridad", ruta="docs/CAUSAL_AMPLIACION.md")}}
 
 
-def puerta(d):
+def puerta(d, g):
     f = lambda es, en, k: fila(es, en, d[k]["efecto"]["efecto"], d[k]["efecto"]["ic95"])  # noqa: E731
     crudo = lambda es, en, k: fila(es, en, d[k]["media_despues"] - d[k]["media_antes"], crudo=True)  # noqa: E731
     imp = lambda es, en, k, tam: importante(es, en, f"{tam} puntos", f"{tam} points",  # noqa: E731
@@ -363,7 +421,7 @@ def puerta(d):
                             "y la cuenta saldría corrida.",
                             "It is not computed for the sector share in entries: purchases were already rising before the move, "
                             "so the figure would be biased."),
-        "pruebas": pendiente(d["dag"]),
+        "pruebas": pruebas_puerta(d["dag"], g),
         "experimento": b(
             "No se puede sortear quién cambia de trabajo. Sí se puede sortear en qué organismos una unidad externa revisa las "
             "compras al sector de origen: si ahí bajan más que en el resto, había un favor.",
@@ -456,7 +514,7 @@ def gasto(d):
         "grafo": grafo("gasto", d["dag"], "recorte", "gasto", ("ritmo", "programa")), "enlaces": enlaces("Ajuste", "CAUSAL_GASTO", "gasto")}
 
 
-def mandato(d):
+def mandato(d, g):
     v, medias = d["muestra"]["vencimientos"], d["medias"]
     vencen, siguen = sum(x["senadores_que_vencen"] for x in v), sum(x["senadores_comparacion"] for x in v)
     dias = sum(x["dias_antes"] + x["dias_ultimo_anio"] for x in v)
@@ -489,7 +547,7 @@ def mandato(d):
             "2017, 2019 and 2025."),
         "importante": [importante("Ausencias en el último año", "Absences in the final year", "10 puntos", "10 points",
                                   d["efecto"]["efecto"], d["efecto"]["error_estandar"], 10)],
-        "pruebas": pendiente(d["dag"]),
+        "pruebas": pruebas_mandato(d["dag"], g),
         "experimento": b(
             "Ya ocurrió algo parecido: en 2001 se renovó todo el Senado y un sorteo decidió qué mandatos duraban 2, 4 o 6 años. "
             "Dal Bó y Rossi (2011) lo usaron para medir el esfuerzo de los legisladores.",
@@ -503,11 +561,14 @@ def mandato(d):
 
 def armar() -> dict:
     return {"actualizado": date.today().isoformat(), "analisis": [
-        compras(leer("Integridad", "data/causal/compras.json"), leer("Integridad", "data/causal/compras_ampliacion.json")),
-        puerta(leer("Integridad", "data/causal/puerta_giratoria.json")),
+        compras(leer("Integridad", "data/causal/compras.json"), leer("Integridad", "data/causal/compras_ampliacion.json"),
+                leer("Integridad", "data/referencia/oferta_unica_organismos_100.json")),
+        puerta(leer("Integridad", "data/causal/puerta_giratoria.json"),
+               leer("Integridad", "data/causal/puerta_giratoria_grafo.json")),
         ajuste(leer("Ajuste", "data/causal/ajuste.json")),
         gasto(leer("Ajuste", "data/causal/gasto.json")),
-        mandato(leer("monitor_legistativo_senadores", "data/causal/mandato.json")),
+        mandato(leer("monitor_legistativo_senadores", "data/causal/mandato.json"),
+                leer("monitor_legistativo_senadores", "data/causal/mandato_grafo.json")),
     ], "no_estimables": NO_ESTIMABLES}
 
 
