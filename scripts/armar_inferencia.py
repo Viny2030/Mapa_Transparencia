@@ -307,6 +307,22 @@ def dato_prediccion(q):
              "suspects: a single bid signals low competition, not corruption.")
 
 
+def dato_compras_ofertas(c):
+    """Frase sobre compulsa vs licitacion privada con las ofertas reales (prueba 9)."""
+    o1, o2 = c["O1_oferta_unica"], c["O2_cantidad_de_ofertas"]
+    p1, p2 = o1["principal"], o2["principal"]
+    if not (o1["veredicto"] == "no concluyente" and p1["ic95"][0] < 0 < p1["ic95"][1] and p2["efecto"] > 0):
+        raise ValueError("cambió la prueba con ofertas reales, hay que revisar los textos")
+    n, e = c["procesos_en_estratos"], p1["efecto"] * 100
+    ic = [100 * x for x in p1["ic95"]]
+    return b(f" Con las ofertas realmente presentadas ({miles(n, 'es')} procesos comparables) tampoco se ve que la compulsa abreviada "
+             f"reduzca la competencia: la oferta única cambia {_coma(e, 1)} puntos (de {_coma(ic[0], 1)} a {_coma(ic[1], 1)}) y la cantidad de "
+             f"ofertas sube, no baja ({_coma(p2['efecto'], 1)}), un resultado que no resiste los controles. Queda sin concluir.",
+             f" With the bids actually submitted ({miles(n, 'en')} comparable processes) there is no sign either that the abbreviated "
+             f"tender reduces competition: single bidding changes by {e:.1f} points ({ic[0]:.1f} to {ic[1]:.1f}) and the number of "
+             f"bids goes up, not down ({p2['efecto']:.1f}), a result that does not survive the cross-checks. It stays inconclusive.")
+
+
 def pruebas_compras(amp):
     g, h1, h2 = amp["grafo"], amp["H1_recurrente_24m"], amp["H2_adjudicatarios"]
     org, dml = h1["por_grupo"]["nro_saf"], h1["dml"]
@@ -336,7 +352,7 @@ def pruebas_compras(amp):
     ]
 
 
-def compras(d, amp, oferta, prediccion):
+def compras(d, amp, oferta, prediccion, ofertas):
     h1, h2 = d["H1_recurrente_24m"], d["H2_adjudicatarios"]
     n, total = h1["principal"]["n"], d["muestra"]["adjudicados"]
     pct = lambda e: (100 * e["efecto"], [100 * x for x in e["ic95"]])  # noqa: E731
@@ -389,11 +405,11 @@ def compras(d, amp, oferta, prediccion):
             "página de cada proceso en COMPR.AR sí lo muestra: hay que leerlas de a una. Un trabajo reciente "
             "muestra que el texto de los requisitos ayuda a anticipar la oferta única antes de que se presenten "
             "las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares)."
-            + dato_oferta_unica(oferta)["es"] + dato_prediccion(prediccion)["es"],
+            + dato_oferta_unica(oferta)["es"] + dato_prediccion(prediccion)["es"] + dato_compras_ofertas(ofertas)["es"],
             "How many bids each of the compared processes received. The open dataset does not include it, but "
             "each process page on COMPR.AR does show it: the pages have to be read one by one. Recent work shows "
             "that the text of eligibility requirements helps anticipate single bidding before bids are submitted "
-            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)." + dato_oferta_unica(oferta)["en"] + dato_prediccion(prediccion)["en"]),
+            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)." + dato_oferta_unica(oferta)["en"] + dato_prediccion(prediccion)["en"] + dato_compras_ofertas(ofertas)["en"]),
         "limites": b(
             "Este análisis no usa cuántas ofertas recibió cada proceso: no está en los datos abiertos de "
             "COMPR.AR, solo en la página de cada uno. Tampoco se observan el tamaño del mercado, la urgencia ni "
@@ -583,7 +599,8 @@ def armar() -> dict:
     return {"actualizado": date.today().isoformat(), "analisis": [
         compras(leer("Integridad", "data/causal/compras.json"), leer("Integridad", "data/causal/compras_ampliacion.json"),
                 leer("Integridad", "data/referencia/oferta_unica_organismos_100.json"),
-                leer("Integridad", "data/referencia/prediccion_oferta_unica.json")),
+                leer("Integridad", "data/referencia/prediccion_oferta_unica.json"),
+                leer("Integridad", "data/causal/compras_ofertas.json")),
         puerta(leer("Integridad", "data/causal/puerta_giratoria.json"),
                leer("Integridad", "data/causal/puerta_giratoria_grafo.json")),
         ajuste(leer("Ajuste", "data/causal/ajuste.json")),
