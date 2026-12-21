@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20",
+ "actualizado": "2026-12-21",
  "analisis": [
   {
    "id": "compras",
@@ -201,8 +201,8 @@
     "en": "Take purchases that the rules allow through either route and draw lots to decide which one is used. The draw would spread urgency and prior ties evenly."
    },
    "dato": {
-    "es": "Cuántas ofertas recibió cada uno de los procesos comparados. Los datos abiertos no lo traen, pero la página de cada proceso en COMPR.AR sí lo muestra: hay que leerlas de a una. Un trabajo reciente muestra que el texto de los requisitos ayuda a anticipar la oferta única antes de que se presenten las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares).",
-    "en": "How many bids each of the compared processes received. The open dataset does not include it, but each process page on COMPR.AR does show it: the pages have to be read one by one. Recent work shows that the text of eligibility requirements helps anticipate single bidding before bids are submitted (Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)."
+    "es": "Cuántas ofertas recibió cada uno de los procesos comparados. Los datos abiertos no lo traen, pero la página de cada proceso en COMPR.AR sí lo muestra: hay que leerlas de a una. Un trabajo reciente muestra que el texto de los requisitos ayuda a anticipar la oferta única antes de que se presenten las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares). Ya se leyeron 4.512 procesos de 77 organismos: 16,8% recibió una sola oferta, y la oferta única no ordena a los organismos como lo hace el porcentaje de contrataciones directas (Spearman -0,04, IC 95% de -0,25 a 0,18), por lo que queda como dato descriptivo y no como componente del IRI.",
+    "en": "How many bids each of the compared processes received. The open dataset does not include it, but each process page on COMPR.AR does show it: the pages have to be read one by one. Recent work shows that the text of eligibility requirements helps anticipate single bidding before bids are submitted (Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed). 4,512 processes from 77 agencies have now been read: 16.8% received a single bid, and single bidding does not rank agencies the way the share of direct contracting does (Spearman -0.04, 95% CI -0.25 to 0.18), so it is kept as descriptive data and not as an IRI component."
    },
    "limites": {
     "es": "Este análisis no usa cuántas ofertas recibió cada proceso: no está en los datos abiertos de COMPR.AR, solo en la página de cada uno. Tampoco se observan el tamaño del mercado, la urgencia ni la captura.",
@@ -686,8 +686,8 @@
    },
    "pruebas": [
     {
-     "es": "El grafo predice que 6 pares de variables son independientes. Todavía no se pusieron a prueba.",
-     "en": "The graph predicts that 6 pairs of variables are independent. They have not been tested yet."
+     "es": "El grafo predice 6 pares de variables independientes. Se pudieron probar 3 (la vía de compra frente al organismo, el sector y el período, una vez dado el paso) y los datos contradijeron las 3: cada organismo, sector y período tiene su propia costumbre de compra. Los otros 3 no se pueden desmentir: la tabla cruza todos los organismos, sectores y períodos. Agregar las flechas que faltan no cambia qué hay que controlar, así que la respuesta no cambia.",
+     "en": "The graph predicts 6 pairs of independent variables. 3 could be tested (the purchase route against agency, sector and period, given the move) and the data contradicted all 3: each agency, sector and period has its own purchasing habit. The other 3 cannot be contradicted: the table crosses every agency, sector and period. Adding the missing arrows does not change what must be controlled for, so the answer stands."
     }
    ],
    "experimento": {
@@ -1469,8 +1469,8 @@
    ],
    "pruebas": [
     {
-     "es": "El grafo predice que 9 pares de variables son independientes. Todavía no se pusieron a prueba.",
-     "en": "The graph predicts that 9 pairs of variables are independent. They have not been tested yet."
+     "es": "El grafo predice 9 pares de variables independientes; 3 se pudieron probar. Dos los contradijeron los datos y una quedó al borde (p = 0,047). Los senadores a los que se les vence el mandato ya se ausentaban más, y su bloque también, antes del último año, y el último año cambia la ausencia de su bloque. El cálculo ya compara a cada senador consigo mismo, así que el resultado no cambia, pero supone que los dos grupos habrían evolucionado igual, y con tres vencimientos eso no se puede probar.",
+     "en": "The graph predicts 9 pairs of independent variables; 3 could be tested. The data contradicted two and one was borderline (p = 0.047). Senators whose terms were ending already missed more votes, and so did their bloc, before the final year, and the final year changes their bloc's absence. The calculation already compares each senator with themselves, so the result stands, but it assumes both groups would have evolved alike, and with three renewals that cannot be tested."
     }
    ],
    "experimento": {
