@@ -47,7 +47,7 @@ Mapa de Transparencia is the first open-source platform to:
 | Dimension | Weight | What it measures |
 |---|---|---|
 | Financial Risk (R_F) | 35% | Budget anomalies, payment flows |
-| Procurement Risk (R_C) | 30% | Contract irregularities (XAI) |
+| Procurement Risk (R_C) | 30% | Share of direct awards (not competition) |
 | Operational Risk (R_O) | 20% | Performance, absenteeism |
 | Data Risk (R_D) | 15% | Publication quality & timeliness |
 

@@ -30,7 +30,7 @@ Where each component is normalized to a 0–100 scale:
 | Component | Symbol | Weight | Description |
 |---|---|---|---|
 | Financial Risk | R_F | 35% | Budget execution anomalies |
-| Procurement Risk | R_C | 30% | Contract irregularities (XAI) |
+| Procurement Risk | R_C | 30% | Share of direct awards (contrataciones directas) |
 | Operational Risk | R_O | 20% | Institutional performance |
 | Data Risk | R_D | 15% | Information publication quality |
 
@@ -59,18 +59,11 @@ R_F measures deviations from expected budget execution patterns. Inputs include:
 
 ### 3.2 Procurement Risk (R_C · 30%)
 
-R_C is the most technically sophisticated component. It applies XAI (Explainable AI) to identify irregular patterns in public procurement data. Features analyzed include:
+R_C is the share of an agency's procurement procedures that were direct awards (contrataciones directas), taken as is from COMPR.AR. It measures the use of direct contracting, **not competition**: a direct award is a lawful procedure, and the share says nothing about how many bids the agency's other procedures received.
 
-- Single-bidder contract frequency
-- Price deviation from market reference
-- Contract splitting patterns (fraccionamiento)
-- Abnormal award timing (proximity to elections, budget deadlines)
-- Vendor concentration (Herfindahl-Hirschman Index)
-- Contract modification frequency and magnitude
+**Why single-bidder rates are not in R_C:** the single-bidder rate was measured by reading the offers of 4,512 COMPR.AR procedures from the 77 agencies that carry R_C. It does not order agencies the way R_C does (Spearman −0.04, 95% CI −0.25 to 0.18; 1 agency in common among the top 10 of each measure), and with the available procedures it separates only about 10 of the 77 agencies from the common average, so it is reported as descriptive data and not as a component. Contract-level risk scores and per-feature attributions (XAI) belong to the contract monitors, not to R_C.
 
-**XAI technique:** Gradient boosting classifier (XGBoost) with SHAP (SHapley Additive exPlanations) values to produce per-contract, per-feature risk contributions. This ensures every alert is auditable: the system outputs not just a score but the specific features that drove it.
-
-**Data sources:** COMPR.AR (procurement portal), BORA (Official Gazette), TGN (National Treasury)
+**Data source:** COMPR.AR (procurement portal). The Official Gazette (BORA) is not used for the share of direct awards, because most direct awards appear only in COMPR.AR.
 
 ### 3.3 Operational Risk (R_O · 20%)
 
@@ -111,7 +104,6 @@ All components are independently normalized to [0,100] before aggregation. The w
 |---|---|---|---|
 | JGM - Presupuesto | datos.gob.ar | Daily | R_F |
 | COMPR.AR | comprar.gob.ar | Daily | R_C |
-| BORA | boletinoficial.gob.ar | Daily | R_C |
 | TGN | transparencia.gob.ar | Daily | R_F |
 | Cámara de Diputados | hcdn.gob.ar | Daily | R_O |
 | Senado | senado.gob.ar | Daily | R_O |
@@ -237,7 +229,7 @@ IRI = (R_F × 0.35) + (R_C × 0.30) + (R_O × 0.20) + (R_D × 0.15)
 
 **Financial Risk (R_F):** Derived from budget execution patterns, payment timing anomalies, and emergency fund usage. Normalized using Z-score against a 24-month rolling baseline.
 
-**Procurement Risk (R_C):** The most technically sophisticated component. A gradient boosting classifier trained on labeled procurement data produces a risk score for each contract, with SHAP values attributing the score to specific features (single-bidder status, price deviation, vendor concentration, contract splitting, timing anomalies). Normalized using percentile ranking within each procurement period.
+**Procurement Risk (R_C):** The share of an agency's procurement procedures that were direct awards (contrataciones directas, without open competition), taken as is from COMPR.AR, for agencies with enough procedures to make the percentage stable. It measures the use of direct contracting, not competition: a direct award is a lawful procedure, and the share of direct awards does not say how many of an agency's other procurements drew a single bid. A reading of 4,512 COMPR.AR procedures from the 77 agencies that carry R_C found no relationship between the two (Spearman −0.04, 95% CI −0.25 to 0.18), so single-bidder rates are reported as descriptive data and are not part of the index.
 
 **Operational Risk (R_O):** Aggregates legislative attendance, productivity metrics (bills introduced and approved), and cost-efficiency ratios. Normalized to [0,100] using min-max scaling within each institutional category.
 

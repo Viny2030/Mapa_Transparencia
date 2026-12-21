@@ -66,7 +66,7 @@ IRI = (R_F × 0.35) + (R_C × 0.30) + (R_O × 0.20) + (R_D × 0.15)
 
 **Financial Risk (R_F):** Derived from budget execution patterns, payment timing anomalies, and emergency fund usage. Normalized using Z-score against a 24-month rolling baseline.
 
-**Procurement Risk (R_C):** The most technically sophisticated component. A gradient boosting classifier trained on labeled procurement data produces a risk score for each contract, with SHAP values attributing the score to specific features (single-bidder status, price deviation, vendor concentration, contract splitting, timing anomalies). Normalized using percentile ranking within each procurement period.
+**Procurement Risk (R_C):** The share of an agency's procurement procedures that were direct awards (contrataciones directas, without open competition), taken as is from COMPR.AR, for agencies with enough procedures to make the percentage stable. It measures the use of direct contracting, not competition: a direct award is a lawful procedure, and the share of direct awards does not say how many of an agency's other procurements drew a single bid. A reading of 4,512 COMPR.AR procedures from the 77 agencies that carry R_C found no relationship between the two (Spearman −0.04, 95% CI −0.25 to 0.18), so single-bidder rates are reported as descriptive data and are not part of the index.
 
 **Operational Risk (R_O):** Aggregates legislative attendance, productivity metrics (bills introduced and approved), and cost-efficiency ratios. Normalized to [0,100] using min-max scaling within each institutional category.
 

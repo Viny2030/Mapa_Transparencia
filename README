@@ -102,11 +102,11 @@ The IRI is the platform's methodological core. It is a composite score aggregati
 | Dimension | Weight | Description |
 |---|---|---|
 | Financial Risk | 35% | Anomalies in budget execution and payment flows |
-| Procurement Risk | 30% | Irregularities in public tenders and contracts (XAI) |
+| Procurement Risk | 30% | Share of direct awards (contrataciones directas) in COMPR.AR |
 | Operational Risk | 20% | Absenteeism, productivity, and institutional performance |
 | Data Risk | 15% | Quality, completeness, and timeliness of public information |
 
-The Procurement Risk component uses **XAI (Explainable AI)** to identify irregular patterns in COMPR.AR and BORA data, making every alert interpretable and auditable.
+The Procurement Risk component (R_C) is the share of an agency's procedures that were direct awards, taken from COMPR.AR. It measures the use of direct contracting, not competition.
 
 ### The sites, organised in layers
 
