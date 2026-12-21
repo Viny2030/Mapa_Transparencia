@@ -117,7 +117,7 @@ The IRI has not been validated yet. Formal validation is planned through three m
 
 **Cross-country replication** will apply the IRI methodology to Uruguay and Chile — countries with similar institutional structures but different corruption profiles — to evaluate discriminant validity and international generalizability.
 
-A first test against an observed outcome is reported in Section 2.2: in a sample of 200 procedures, none of the contract-level alerts was associated with single bidding. A larger sample is planned before single bidding is considered as a procurement component.
+A first test against an observed outcome is reported in Section 2.2: in a sample of 200 procedures, none of the contract-level alerts was associated with single bidding. A second, pre-registered reading of 4,512 procedures from the 77 agencies that carry R_C (up to 100 per agency) found no relationship between the agency's single-bidder rate and R_C (Spearman −0.04, 95% CI −0.25 to 0.18; one agency in common among the top ten of each measure). The pre-registered rule for adopting single bidding as a component was not met: the shrinkage weighs 63% on the common average for the typical agency (the rule required under 50%), because 59 of the 77 agencies have fewer than 100 eligible procedures. Single bidding is therefore reported as descriptive data, not as a component.
 
 *Validation results will be reported in a separate paper.*
 
