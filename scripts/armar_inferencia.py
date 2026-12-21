@@ -287,6 +287,26 @@ def dato_oferta_unica(o):
              f"{ic[1]:.2f}), so it is kept as descriptive data and not as an IRI component.")
 
 
+def dato_prediccion(q):
+    """Frase sobre predecir la oferta unica (pruebas 4 a 8), para el cuadro de compras."""
+    t = q["temporal"]
+    d1, d2 = t["M1"]["diferencia_ic95"], t["M2"]["diferencia_con_M0"] - t["M1"]["diferencia_con_M0"]
+    if not (q["veredictos"]["se_anticipa_con_datos"] and q["veredictos"]["M1_mejora"] and d1[0] > 0 and d2 <= 0.01):
+        raise ValueError("cambió la predicción de la oferta única, hay que revisar los textos")
+    a0, a1, a2 = t["M0"]["auc"], t["M1"]["auc"], t["M2"]["auc"]
+    r0, r1 = q["validacion_cruzada"]["M0"]["dentro_de_rubro"]["auc"], q["validacion_cruzada"]["M1"]["dentro_de_rubro"]["auc"]
+    return b(f" Con esos procesos también se probó anticipar la oferta única antes de que se presenten las empresas, entrenando con los "
+             f"más antiguos y probando con los más recientes: solo con datos (organismo, tipo, rubro, monto, época) el acierto es "
+             f"{_coma(a0, 2)} (0,5 es azar); sumando el texto del objeto sube a {_coma(a1, 2)}, y el texto de los requisitos no agrega "
+             f"nada más ({_coma(a2, 2)}). Dentro de un mismo rubro, de {_coma(r0, 2)} a {_coma(r1, 2)}. Se usaron palabras sueltas, "
+             "no embeddings, y no es una lista de sospechosos: una sola oferta indica poca competencia, no corrupción.",
+             f" Those processes were also used to try to anticipate single bidding before firms apply, training on the older ones and "
+             f"testing on the most recent: with data alone (agency, type, category, amount, period) the score is {a0:.2f} (0.5 is chance); "
+             f"adding the text of the object raises it to {a1:.2f}, and the text of the requirements adds nothing more ({a2:.2f}). "
+             f"Within a single category, from {r0:.2f} to {r1:.2f}. Plain words were used, not embeddings, and it is not a list of "
+             "suspects: a single bid signals low competition, not corruption.")
+
+
 def pruebas_compras(amp):
     g, h1, h2 = amp["grafo"], amp["H1_recurrente_24m"], amp["H2_adjudicatarios"]
     org, dml = h1["por_grupo"]["nro_saf"], h1["dml"]
@@ -316,7 +336,7 @@ def pruebas_compras(amp):
     ]
 
 
-def compras(d, amp, oferta):
+def compras(d, amp, oferta, prediccion):
     h1, h2 = d["H1_recurrente_24m"], d["H2_adjudicatarios"]
     n, total = h1["principal"]["n"], d["muestra"]["adjudicados"]
     pct = lambda e: (100 * e["efecto"], [100 * x for x in e["ic95"]])  # noqa: E731
@@ -369,11 +389,11 @@ def compras(d, amp, oferta):
             "página de cada proceso en COMPR.AR sí lo muestra: hay que leerlas de a una. Un trabajo reciente "
             "muestra que el texto de los requisitos ayuda a anticipar la oferta única antes de que se presenten "
             "las empresas (Longobucco y otros, 2026, arXiv:2612.19432, preprint sin revisión de pares)."
-            + dato_oferta_unica(oferta)["es"],
+            + dato_oferta_unica(oferta)["es"] + dato_prediccion(prediccion)["es"],
             "How many bids each of the compared processes received. The open dataset does not include it, but "
             "each process page on COMPR.AR does show it: the pages have to be read one by one. Recent work shows "
             "that the text of eligibility requirements helps anticipate single bidding before bids are submitted "
-            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)." + dato_oferta_unica(oferta)["en"]),
+            "(Longobucco et al., 2026, arXiv:2612.19432, preprint, not peer reviewed)." + dato_oferta_unica(oferta)["en"] + dato_prediccion(prediccion)["en"]),
         "limites": b(
             "Este análisis no usa cuántas ofertas recibió cada proceso: no está en los datos abiertos de "
             "COMPR.AR, solo en la página de cada uno. Tampoco se observan el tamaño del mercado, la urgencia ni "
@@ -562,7 +582,8 @@ def mandato(d, g):
 def armar() -> dict:
     return {"actualizado": date.today().isoformat(), "analisis": [
         compras(leer("Integridad", "data/causal/compras.json"), leer("Integridad", "data/causal/compras_ampliacion.json"),
-                leer("Integridad", "data/referencia/oferta_unica_organismos_100.json")),
+                leer("Integridad", "data/referencia/oferta_unica_organismos_100.json"),
+                leer("Integridad", "data/referencia/prediccion_oferta_unica.json")),
         puerta(leer("Integridad", "data/causal/puerta_giratoria.json"),
                leer("Integridad", "data/causal/puerta_giratoria_grafo.json")),
         ajuste(leer("Ajuste", "data/causal/ajuste.json")),
