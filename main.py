@@ -577,16 +577,24 @@ async def inferencia_json():
     return JSONResponse(json.loads((_BASE_DIR / "inferencia.json").read_text(encoding="utf-8")))
 
 
+def _fila_ocde(valores: dict, oficial: dict | None) -> dict:
+    """La cifra con decimales del CSV de la OCDE vale mientras la API siga dando lo mismo."""
+    if oficial and all(valores[k] == v for k, v in oficial["api"].items()):
+        return {**valores, "ar": oficial["ar"], "ocde": oficial["ocde"], "oficial": True}
+    return {**valores, "oficial": False}
+
+
 def _armar_ocde() -> dict:
     """Une los puntajes (ocde.json) con la correspondencia del Mapa (ocde_mapa.json)."""
     leer = lambda n: json.loads((_BASE_DIR / n).read_text(encoding="utf-8"))
     datos, mapa = leer("ocde.json"), leer("ocde_mapa.json")
+    oficiales = leer("ocde_oficial.json")["indicadores"]
     sitios = {s["id"]: {"nombre": s["nombre"], "url": s["url"]} for s in leer("frescura/sitios.json")["sitios"]}
     filas, usados = [], set()
     for codigo, valores in datos["indicadores"].items():
         f = mapa["indicadores"][codigo]
         usados.update(f["monitores"])
-        filas.append({**f, **valores, "codigo": codigo, "monitores": [sitios[m] for m in f["monitores"]]})
+        filas.append({**f, **_fila_ocde(valores, oficiales.get(codigo)), "codigo": codigo, "monitores": [sitios[m] for m in f["monitores"]]})
     return {"consultado": datos["consultado"], "principios": mapa["principios"], "filas": filas,
             "sin_indicador": [s for i, s in sitios.items() if i not in usados]}
 
