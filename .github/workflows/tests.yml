@@ -1,0 +1,32 @@
+# Corre los tests en cada PR y en main. Incluye la compilación del JavaScript de las
+# páginas (tests/test_javascript.py): un apóstrofo sin escapar dejó /grafo en blanco.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt pytest
+
+      - name: Tests
+        run: python -m pytest -q

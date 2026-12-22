@@ -11,6 +11,10 @@ listas separadas:
   ejemplo, el último recibo de dieta del Senado es de enero). Son trabajo
   de búsqueda, no de código. Van aparte para que no se vuelvan ruido.
 
+Además revisa que las direcciones de datos de cada sitio ("codificacion" en
+sitios.json) no traigan texto mal codificado (UNIÓN escrito «UNIÃ“N»): un dato
+puede estar al día y roto.
+
 Si un sitio publica /api/frescura (formato frescura/1) se usan sus datos;
 si no, solo se controla que la página responda.
 
@@ -28,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -37,6 +42,11 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITIOS = os.path.join(RAIZ, "frescura", "sitios.json")
 UA = "EcosistemaTransparencia-Frescura/1.0"
 TIMEOUT = 45
+# Lo que queda cuando un texto UTF-8 se lee como latin-1 o cp1252 (Ã o Â seguidas de un
+# carácter de la segunda mitad de la tabla, â€) o al revés (el rombo U+FFFD). El «ÃO» del
+# portugués no entra porque lo que sigue es una letra común.
+_SEGUNDO = "\u0080-\u00bf\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013-\u2022\u2026\u2030\u2039\u203a\u20ac\u2122"
+MAL_CODIFICADO = re.compile(f"[\u00c2\u00c3][{_SEGUNDO}]|\u00e2\u20ac|\ufffd")
 
 
 def _get(url: str, timeout: int = TIMEOUT):
@@ -48,6 +58,32 @@ def _get(url: str, timeout: int = TIMEOUT):
         return e.code, e.headers.get("Content-Type", "") if e.headers else "", b""
     except Exception as e:  # timeout, DNS, TLS…
         return 0, str(e)[:120], b""
+
+
+def texto_roto(cuerpo: bytes) -> list[str]:
+    """Fragmentos mal codificados de una respuesta (vacío si está bien)."""
+    texto = cuerpo.decode("utf-8", errors="replace")
+    try:  # en JSON los caracteres pueden venir escapados
+        texto = json.dumps(json.loads(texto), ensure_ascii=False)
+    except ValueError:
+        pass
+    return [texto[max(0, m.start() - 15):m.end() + 15] for m in MAL_CODIFICADO.finditer(texto)]
+
+
+def revisar_codificacion(sitio: dict, get=_get) -> list[dict]:
+    alarmas = []
+    for ruta in sitio.get("codificacion", []):
+        status, _, cuerpo = get(sitio["url"].rstrip("/") + "/" + ruta)
+        if status != 200:
+            nota = f"no se pudo revisar (HTTP {status or 'sin conexión'})"
+        else:
+            roto = texto_roto(cuerpo)
+            if not roto:
+                continue
+            ejemplo = roto[0].replace("|", "/").replace("\n", " ")
+            nota = f"{len(roto)} textos mal codificados, por ejemplo «{ejemplo}»"
+        alarmas.append({"dato": f"Codificación de {ruta}", "periodo": None, "fuente": None, "nota": nota})
+    return alarmas
 
 
 def revisar_sitio(sitio: dict, get=_get) -> dict:
@@ -74,12 +110,14 @@ def revisar_sitio(sitio: dict, get=_get) -> dict:
                     res["contenido"].append(fila)
                 else:
                     res["al_dia"] += 1
+            res["tecnicas"] += revisar_codificacion(sitio, get)
             return res
 
     # Sin ficha: alcanza con que la página principal responda
     status, detalle, _ = get(sitio["url"])
     if 200 <= status < 400:
         res["responde"] = True
+        res["tecnicas"] += revisar_codificacion(sitio, get)
     else:
         res["tecnicas"].append({"dato": "Sitio", "periodo": None, "fuente": None,
                                 "nota": f"no responde (HTTP {status or 'sin conexión'}{': ' + detalle if not status else ''})"})
