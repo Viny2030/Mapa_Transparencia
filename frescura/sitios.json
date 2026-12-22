@@ -1,16 +1,16 @@
 {
-  "_nota": "Sitios que controla la alarma diaria de frescura (scripts/frescura_check.py). Si el sitio publica /api/frescura (formato frescura/1) se leen sus datos; si no, solo se controla que responda.",
+  "_nota": "Sitios que controla la alarma diaria de frescura (scripts/frescura_check.py). Si el sitio publica /api/frescura (formato frescura/1) se leen sus datos; si no, solo se controla que responda. En \"codificacion\", las direcciones de datos donde se busca texto mal codificado.",
   "sitios": [
-    {"id": "comprar",      "nombre": "COMPRAR",                "url": "https://comprar.ecosistematransparencia.com.ar/"},
-    {"id": "contratos",    "nombre": "CONTRATOS",              "url": "https://contratos.ecosistematransparencia.com.ar/"},
-    {"id": "jefatura",     "nombre": "JEFATURA",               "url": "https://jefatura.ecosistematransparencia.com.ar/"},
-    {"id": "monitor",      "nombre": "MONITOR IRI",            "url": "https://monitor.ecosistematransparencia.com.ar/"},
-    {"id": "meaci",        "nombre": "MEACI",                  "url": "https://meaci.ecosistematransparencia.com.ar/"},
-    {"id": "ajuste",       "nombre": "AJUSTE",                 "url": "https://ajuste.ecosistematransparencia.com.ar/"},
-    {"id": "decla",        "nombre": "DECLA",                  "url": "https://decla.ecosistematransparencia.com.ar/"},
-    {"id": "justicia",     "nombre": "JUSTICIA",               "url": "https://justicia.ecosistematransparencia.com.ar/"},
-    {"id": "legislativo",  "nombre": "LEGISLATIVO",            "url": "https://legislativo.ecosistematransparencia.com.ar/"},
-    {"id": "senadores",    "nombre": "SENADORES",              "url": "https://senadores.ecosistematransparencia.com.ar/"},
-    {"id": "corrupcion",   "nombre": "CORRUPCIÓN ESTRATÉGICA", "url": "https://estrategica.ecosistematransparencia.com.ar/"}
+    {"id": "comprar",      "nombre": "COMPRAR",                "url": "https://comprar.ecosistematransparencia.com.ar/", "codificacion": ["api/reportes", "api/licitaciones/datos"]},
+    {"id": "contratos",    "nombre": "CONTRATOS",              "url": "https://contratos.ecosistematransparencia.com.ar/", "codificacion": ["api/organismos/lista", "api/proveedores?top=100"]},
+    {"id": "jefatura",     "nombre": "JEFATURA",               "url": "https://jefatura.ecosistematransparencia.com.ar/", "codificacion": ["api/contratos", "api/alertas"]},
+    {"id": "monitor",      "nombre": "MONITOR IRI",            "url": "https://monitor.ecosistematransparencia.com.ar/", "codificacion": ["datos", "grafo?top=10"]},
+    {"id": "meaci",        "nombre": "MEACI",                  "url": "https://meaci.ecosistematransparencia.com.ar/", "codificacion": ["api/casos", "api/empresas"]},
+    {"id": "ajuste",       "nombre": "AJUSTE",                 "url": "https://ajuste.ecosistematransparencia.com.ar/", "codificacion": ["api/v1/analisis/ranking", "api/v1/analisis/por-inciso"]},
+    {"id": "decla",        "nombre": "DECLA",                  "url": "https://decla.ecosistematransparencia.com.ar/", "codificacion": ["api/scoring", "api/indicadores/ranking"]},
+    {"id": "justicia",     "nombre": "JUSTICIA",               "url": "https://justicia.ecosistematransparencia.com.ar/", "codificacion": ["estrategico/api/vacancia", "operativo/api/camaras"]},
+    {"id": "legislativo",  "nombre": "LEGISLATIVO",            "url": "https://legislativo.ecosistematransparencia.com.ar/", "codificacion": ["api/diputados", "api/bloques"]},
+    {"id": "senadores",    "nombre": "SENADORES",              "url": "https://senadores.ecosistematransparencia.com.ar/", "codificacion": ["senado/senadores", "senado/red-votos"]},
+    {"id": "corrupcion",   "nombre": "CORRUPCIÓN ESTRATÉGICA", "url": "https://estrategica.ecosistematransparencia.com.ar/", "codificacion": ["api/vectores"]}
   ]
 }

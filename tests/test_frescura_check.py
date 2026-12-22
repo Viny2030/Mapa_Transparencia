@@ -59,3 +59,37 @@ def test_conserva_las_filas_y_muestra_la_nota():
     assert [d["id"] for d in r["datos"]] == ["nomina", "dieta", "comisiones"]
     r["contenido"][0]["nota"] = "Hay que revisarla"
     assert "Hay que revisarla" in fc.informe_md([r], "2026-11-08 12:00 UTC")
+
+
+ROTO = "UNI\u00c3\u0093N POR LA PATRIA"      # UNIÓN leída como latin-1, como salió en Legislativo
+SITIO_DATOS = {"id": "d", "nombre": "D", "url": "https://d.example/", "codificacion": ["api/bloques"]}
+
+
+def _revisar(cuerpo, status=200):
+    return fc.revisar_sitio(SITIO_DATOS, get=fake_get({
+        "https://d.example/": (200, "text/html", b"<html>"),
+        "https://d.example/api/bloques": (status, "application/json", cuerpo)}))
+
+
+def test_texto_mal_codificado_es_alarma_tecnica():
+    for cuerpo in (json.dumps([ROTO]).encode(),                      # escapado \u00c3
+                   json.dumps([ROTO], ensure_ascii=False).encode(),  # en UTF-8
+                   '["C\u00c3\u00adVICA"]'.encode(), '["sesi\u00f3n"]'.encode("latin-1")):
+        r = _revisar(cuerpo)
+        assert [f["dato"] for f in r["tecnicas"]] == ["Codificación de api/bloques"], cuerpo
+        assert "mal codificado" in r["tecnicas"][0]["nota"]
+
+
+def test_tildes_y_portugues_bien_escritos_no_alarman():
+    bien = ["UNIÓN CÍVICA RADICAL", "São Paulo", "AÇÃO", "IRMÃOS", "Núñez — «25 °C»", "Â"]
+    assert _revisar(json.dumps(bien, ensure_ascii=False).encode())["tecnicas"] == []
+
+
+def test_una_direccion_de_datos_que_falla_tambien_avisa():
+    r = _revisar(b"", status=500)
+    assert r["tecnicas"][0]["nota"] == "no se pudo revisar (HTTP 500)"
+
+
+def test_todos_los_sitios_tienen_datos_para_revisar():
+    with open(fc.SITIOS, encoding="utf-8") as f:
+        assert all(s.get("codificacion") for s in json.load(f)["sitios"])
