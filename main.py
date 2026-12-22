@@ -143,9 +143,11 @@ HTML_CONTENT = """<!DOCTYPE html>
   <a href="/funcionamiento">⚙️ Cómo funciona cada sitio</a>
   <a href="/informe">📅 Informe de actualización</a>
   <a href="/inferencia">🔬 Inferencia causal</a>
+  <a href="/ocde">🌐 Argentina ante la OCDE</a>
   <a href="/funcionamiento?lang=en" lang="en">⚙️ How each site works</a>
   <a href="/informe?lang=en" lang="en">📅 Update report</a>
   <a href="/inferencia?lang=en" lang="en">🔬 Causal inference</a>
+  <a href="/ocde?lang=en" lang="en">🌐 Argentina and the OECD</a>
   <a href="/docs">🔧 API</a>
   <a href="/en">🇺🇸 English</a>
 </nav>
@@ -573,6 +575,31 @@ async def inferencia():
 async def inferencia_json():
     """Resultados y grafos de /inferencia (los arma scripts/armar_inferencia.py)."""
     return JSONResponse(json.loads((_BASE_DIR / "inferencia.json").read_text(encoding="utf-8")))
+
+
+def _armar_ocde() -> dict:
+    """Une los puntajes (ocde.json) con la correspondencia del Mapa (ocde_mapa.json)."""
+    leer = lambda n: json.loads((_BASE_DIR / n).read_text(encoding="utf-8"))
+    datos, mapa = leer("ocde.json"), leer("ocde_mapa.json")
+    sitios = {s["id"]: {"nombre": s["nombre"], "url": s["url"]} for s in leer("frescura/sitios.json")["sitios"]}
+    filas, usados = [], set()
+    for codigo, valores in datos["indicadores"].items():
+        f = mapa["indicadores"][codigo]
+        usados.update(f["monitores"])
+        filas.append({**f, **valores, "codigo": codigo, "monitores": [sitios[m] for m in f["monitores"]]})
+    return {"consultado": datos["consultado"], "principios": mapa["principios"], "filas": filas,
+            "sin_indicador": [s for i, s in sitios.items() if i not in usados]}
+
+
+@app.get("/ocde", response_class=HTMLResponse)
+async def ocde():
+    """Tabla comparativa con los indicadores de integridad de la OCDE (?lang=en)."""
+    return _pagina("ocde.html")
+
+
+@app.get("/ocde.json")
+async def ocde_json():
+    return JSONResponse(_armar_ocde())
 
 
 @app.get("/manual", response_class=HTMLResponse)
