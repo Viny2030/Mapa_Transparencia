@@ -80,6 +80,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><a href="#verificacion">Cómo se verifican las cifras</a></li>
     <li><a href="#recorridos">Recorridos de investigación</a></li>
     <li><a href="#inferencia">Inferencia causal</a></li>
+    <li><a href="#ocde">Argentina ante la OCDE</a></li>
     <li><a href="#limitaciones">Limitaciones conocidas</a></li>
     <li><a href="#glosario">Glosario</a></li>
     <li><a href="#legal">Marco legal y aviso</a></li>
@@ -315,7 +316,6 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <p>Cada control termina en OK, advertencia o falla. Si hay alguna falla se abre un <em>issue</em> automáticamente en GitHub; el reporte de cada corrida queda en la pestaña <em>Actions</em> del repositorio.</p>
   <h3>Informe de actualización</h3>
   <p>La página <a href="/informe">Informe de actualización</a> reúne la ficha de datos de los 11 sitios que alimentan el Mapa: de dónde sale cada dato, qué período cubre, cuándo se cargó y si está al día. Se lee en vivo y se guarda 10 minutos. Una alarma diaria revisa lo mismo y abre un <em>issue</em> en GitHub si encuentra un atraso. También revisa los datos de cada sitio en busca de texto mal codificado (acentos ilegibles): un dato puede estar al día y roto.</p>
-  <p>La página <a href="/ocde">Argentina ante la OCDE</a> compara cada indicador de integridad pública de la OCDE con la media de sus países miembros y señala qué monitor del Mapa aporta evidencia, y dónde no hay ninguno. Para 23 indicadores usa la media oficial de la OCDE y para el resto la calcula el Mapa; la correspondencia con los monitores es un criterio propio. Una tarea semanal consulta la API de la OCDE y propone la actualización si algo cambió.</p>
   <ul>
     <li><strong>Falló la actualización:</strong> es un problema técnico y se arregla con código.</li>
     <li><strong>La fuente no publicó datos nuevos:</strong> depende del organismo o de una carga manual.</li>
@@ -404,8 +404,27 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <p>Esta página <strong>no se actualiza todos los días</strong>: al pie figura la fecha de los resultados.</p>
 </section>
 
+<section id="ocde">
+  <h2>9. Argentina ante la OCDE</h2>
+  <p>La página <a href="/ocde">Argentina ante la OCDE</a> pone los <em>Indicadores de Integridad Pública</em> de la OCDE al lado de lo que miran los monitores. Los indicadores miden el sistema de integridad que propone la Recomendación del Consejo de la OCDE sobre Integridad Pública (2017), organizada en 13 principios. Puntúan de 0 a 100.</p>
+  <h3>Qué muestra</h3>
+  <ul>
+    <li><strong>Gráfico de comparación:</strong> una fila por indicador, con un punto para Argentina y otro para la media OCDE. Arriba quedan los indicadores donde Argentina está más atrás.</li>
+    <li><strong>Tabla por principio:</strong> puntaje, media OCDE, diferencia, año del dato y qué monitor aporta evidencia.</li>
+    <li><strong>Filtros:</strong> todos, por debajo de la OCDE, con monitor, y por debajo sin monitor. El gráfico y la tabla cambian juntos.</li>
+  </ul>
+  <h3>Cómo leerla</h3>
+  <ul>
+    <li><strong>«cifra OCDE»</strong> indica valores tomados de los archivos del portal de la OCDE; <strong>«calculada»</strong>, que la media la hizo el Mapa con los puntajes redondeados de la API, y puede diferir en decimales.</li>
+    <li>La correspondencia entre indicadores y monitores es un <strong>criterio del Mapa</strong>, no de la OCDE. «Directa» es que el monitor observa el mismo fenómeno; «parcial», solo una parte.</li>
+    <li>Los monitores aportan evidencia de la práctica y <strong>no cambian el puntaje</strong>.</li>
+    <li>Los indicadores sin dato de Argentina no se grafican ni se toman como cero.</li>
+  </ul>
+  <p>Una tarea semanal consulta la API de la OCDE y, si cambió algún puntaje, propone la actualización para revisarla antes de publicar.</p>
+</section>
+
 <section id="limitaciones">
-  <h2>9. Limitaciones conocidas</h2>
+  <h2>10. Limitaciones conocidas</h2>
   <p>Detectadas por la validación cruzada y la verificación de sitios del 04–05/11/2026:</p>
   <ul>
     <li><strong>Alertas de MEACI:</strong> las alertas etiquetadas <code>contratos_v2</code> indican que la empresa sancionada tiene <em>presencia en Argentina</em>; ninguna de las 13 CUIT sancionadas figura hoy como proveedora en Contratos.</li>
@@ -418,7 +437,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="glosario">
-  <h2>10. Glosario</h2>
+  <h2>11. Glosario</h2>
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Boletín Oficial de la República Argentina. La 3.ª sección publica avisos de contrataciones y adjudicaciones.</td></tr>
     <tr><th>COMPR.AR</th><td>Sistema electrónico de compras y contrataciones de la Administración Pública Nacional.</td></tr>
@@ -440,7 +459,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="legal">
-  <h2>11. Marco legal y aviso</h2>
+  <h2>12. Marco legal y aviso</h2>
   <p>Todos los datos provienen de fuentes oficiales públicas. Su reutilización está amparada por la <strong>Ley 27.275</strong> de Acceso a la Información Pública y el <strong>Decreto 1172/2003</strong>. Se procesa información de funcionarios públicos en ejercicio de sus funciones, conforme a la Ley 25.326 y la doctrina de la AAIP.</p>
   <div class="nota">⚠️ Los indicadores, índices y alertas son <strong>resultados algorítmicos de riesgo</strong> con fines académicos y de transparencia. No implican juicio de valor, acusación ni determinación de responsabilidad sobre ninguna persona, empresa u organismo.</div>
 </section>

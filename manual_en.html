@@ -80,6 +80,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><a href="#verificacion">How figures are verified</a></li>
     <li><a href="#recorridos">Investigation walkthroughs</a></li>
     <li><a href="#inferencia">Causal inference</a></li>
+    <li><a href="#ocde">Argentina and the OECD</a></li>
     <li><a href="#limitaciones">Known limitations</a></li>
     <li><a href="#glosario">Glossary</a></li>
     <li><a href="#legal">Legal framework and disclaimer</a></li>
@@ -315,7 +316,6 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <p>Each check ends as OK, warning or failure. Any failure automatically opens a GitHub issue; every run's report is in the repository's <em>Actions</em> tab.</p>
   <h3>Update report</h3>
   <p>The <a href="/informe?lang=en">update report</a> page gathers the data sheet of the 11 sites that feed the Mapa: where each figure comes from, which period it covers, when it was loaded and whether it is up to date. It is read live and kept for 10 minutes. A daily alarm checks the same thing and opens a GitHub issue if it finds a delay. It also scans each site's data for badly encoded text (unreadable accents): a figure can be up to date and still broken.</p>
-  <p>The <a href="/ocde?lang=en">Argentina and the OECD</a> page compares each OECD public integrity indicator with the average of its member countries and shows which Mapa monitor provides evidence, and where none does. For 23 indicators it uses the official OECD average and for the rest the Mapa computes it; the match with monitors is its own judgement. A weekly task queries the OECD API and proposes an update if anything changed.</p>
   <ul>
     <li><strong>Update failed:</strong> a technical problem, fixed with code.</li>
     <li><strong>The source published nothing new:</strong> it depends on the agency or on a manual upload.</li>
@@ -404,8 +404,27 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <p>This page is <strong>not updated daily</strong>: the date of the results is shown at the bottom.</p>
 </section>
 
+<section id="ocde">
+  <h2>9. Argentina and the OECD</h2>
+  <p>The <a href="/ocde?lang=en">Argentina and the OECD</a> page puts the OECD <em>Public Integrity Indicators</em> next to what the monitors watch. The indicators measure the integrity system set out in the OECD Council Recommendation on Public Integrity (2017), organised in 13 principles. Scores go from 0 to 100.</p>
+  <h3>What it shows</h3>
+  <ul>
+    <li><strong>Comparison chart:</strong> one row per indicator, with a dot for Argentina and another for the OECD average. The indicators where Argentina lags furthest come first.</li>
+    <li><strong>Table by principle:</strong> score, OECD average, difference, year of the data and which monitor provides evidence.</li>
+    <li><strong>Filters:</strong> all, below the OECD, with a monitor, and below with no monitor. The chart and the table change together.</li>
+  </ul>
+  <h3>How to read it</h3>
+  <ul>
+    <li><strong>“OECD figure”</strong> marks values taken from the files of the OECD portal; <strong>“computed”</strong> means the Mapa averaged the rounded API scores, so decimals may differ.</li>
+    <li>The match between indicators and monitors is the <strong>Mapa's own judgement</strong>, not the OECD's. “Direct” means the monitor observes the same phenomenon; “partial”, only part of it.</li>
+    <li>Monitors provide evidence on practice and <strong>do not change the score</strong>.</li>
+    <li>Indicators with no data for Argentina are not charted or counted as zero.</li>
+  </ul>
+  <p>A weekly task queries the OECD API and, if any score changed, proposes the update for review before publishing.</p>
+</section>
+
 <section id="limitaciones">
-  <h2>9. Known limitations</h2>
+  <h2>10. Known limitations</h2>
   <p>Found by the cross-validation and the site checks of 4–5 November 2026:</p>
   <ul>
     <li><strong>MEACI alerts:</strong> alerts tagged <code>contratos_v2</code> mean the sanctioned company has a <em>presence in Argentina</em>; none of the 13 sanctioned CUITs currently appears as a supplier in Contratos.</li>
@@ -418,7 +437,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="glosario">
-  <h2>10. Glossary</h2>
+  <h2>11. Glossary</h2>
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Official Gazette of the Argentine Republic. Its 3rd section publishes procurement notices and awards.</td></tr>
     <tr><th>COMPR.AR</th><td>The national public administration's electronic procurement system.</td></tr>
@@ -440,7 +459,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="legal">
-  <h2>11. Legal framework and disclaimer</h2>
+  <h2>12. Legal framework and disclaimer</h2>
   <p>All data comes from official public sources. Its reuse is covered by <strong>Law 27,275</strong> on Access to Public Information and <strong>Decree 1172/2003</strong>. Information on public officials in the exercise of their duties is processed in accordance with Law 25,326 and AAIP doctrine.</p>
   <div class="nota">⚠️ Indicators, indices and alerts are <strong>algorithmic risk results</strong> for academic and transparency purposes. They imply no value judgement, accusation or determination of responsibility regarding any person, company or agency.</div>
 </section>
