@@ -596,7 +596,8 @@ def _armar_ocde() -> dict:
         usados.update(f["monitores"])
         filas.append({**f, **_fila_ocde(valores, oficiales.get(codigo)), "codigo": codigo, "monitores": [sitios[m] for m in f["monitores"]]})
     return {"consultado": datos["consultado"], "principios": mapa["principios"], "filas": filas,
-            "sin_indicador": [s for i, s in sitios.items() if i not in usados]}
+            "sin_indicador": [s for i, s in sitios.items() if i not in usados],
+            "sitios": list(sitios.values())}
 
 
 @app.get("/ocde", response_class=HTMLResponse)

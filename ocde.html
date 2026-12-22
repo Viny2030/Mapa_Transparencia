@@ -33,11 +33,18 @@ th{text-align:left;background:var(--cab);padding:.35rem .5rem;font-weight:600;co
 td{padding:.4rem .5rem;border-top:1px solid var(--borde);vertical-align:top;overflow-wrap:break-word}
 td small{display:block;color:var(--tenue);font-size:.74rem}
 td a{color:var(--azul);margin-right:.5rem;white-space:nowrap}
-.n{text-align:right;white-space:nowrap}
+.n{text-align:right;white-space:nowrap}th.n{white-space:normal}
 .et{display:inline-block;padding:.08rem .5rem;border-radius:5px;font-weight:600;font-size:.74rem;white-space:nowrap}
 .ok{color:var(--ok);background:var(--ok-bg)}.con{color:var(--con);background:var(--con-bg)}
 .tec{color:var(--tec);background:var(--tec-bg)}.neu{color:var(--neu);background:var(--neu-bg)}
 .error{color:var(--tec);padding:1rem 0}
+.g a{color:var(--azul);font-size:.72rem;margin-right:.45rem;white-space:nowrap}
+.g small{display:block;line-height:1.3}
+#que-mide dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;font-size:.84rem;margin-top:.4rem}
+#que-mide dt{font-weight:600}
+#referencias ul{font-size:.82rem;margin:.4rem 0 0 1.1rem}
+#referencias a{color:var(--azul)}
+@media (max-width:600px){#que-mide dl{grid-template-columns:1fr}}
 .leyenda{display:flex;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:var(--suave);margin-top:.4rem}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.35rem}
 .g{display:grid;grid-template-columns:minmax(0,34%) 1fr 3.6rem;gap:.6rem;align-items:center;font-size:.78rem;min-height:26px}
@@ -62,21 +69,27 @@ td a{color:var(--azul);margin-right:.5rem;white-space:nowrap}
   </nav>
 </header>
 <main>
+  <div class="bloque" id="que-mide" style="margin:0 0 .8rem"></div>
   <div class="kpis" id="kpis"></div>
   <div class="filtros" id="filtros"></div>
   <div class="bloque" id="grafico"></div>
   <div id="tablas"></div>
   <div class="bloque" id="sin"></div>
+  <div class="bloque" id="referencias"></div>
   <p class="pie" id="t-nota"></p>
 </main>
 <script>
 const TEXTOS = {
   es: {
     titulo: 'Argentina ante la OCDE', sub: 'Indicadores de Integridad Pública de la OCDE y qué aporta cada monitor del Mapa',
-    portada: '← Portada', otro: 'English', indicador: 'Indicador', ar: 'Argentina', ocde: 'Media OCDE', dif: 'Diferencia', mapa: 'Qué aporta el Mapa',
+    portada: '← Portada', otro: 'English', indicador: 'Indicador', ar: 'Argentina (puntaje OCDE)', ocde: 'Media OCDE', dif: 'Diferencia', mapa: 'Qué aporta el Mapa',
     principio: 'Principio', general: 'Sin principio asignado', sindato: 'Sin dato', ninguno: 'Sin cobertura', directa: 'Directa', parcial: 'Parcial',
     paises: 'países', oficial: 'cifra OCDE', propia: 'calculada', total: 'indicadores de Argentina', debajo: 'por debajo de la media OCDE', faltan: 'sin dato de Argentina', cubiertos: 'con evidencia de algún monitor',
     grafico: 'Argentina frente a la media OCDE', orden: 'Ordenado por diferencia: arriba, donde Argentina está más atrás.', sincomparar: 'No hay indicadores para comparar con este filtro.',
+    quemide: 'Qué mide cada uno', t_ar: 'Argentina', d_ar: 'El puntaje que la OCDE le pone al país, de 0 a 100. No lo calcula el Mapa.',
+    t_ocde: 'Media OCDE', d_ocde: 'El promedio de los puntajes de los países miembros de la OCDE. Argentina no es miembro.',
+    t_mapa: 'Los monitores', d_mapa: 'Miran hechos concretos (contratos, vacantes, votos, declaraciones). Aportan evidencia y no entran en el puntaje.',
+    referencias: 'Referencias', r_rec: 'Recomendación del Consejo de la OCDE sobre Integridad Pública (OECD/LEGAL/0435)', r_pii: 'OCDE, Indicadores de Integridad Pública (portal)', r_api: 'Datos de la API de la OCDE usados en esta página', r_sitios: 'Sitios del ecosistema',
     todos: 'Todos', bajos: 'Por debajo de la OCDE', conmapa: 'Con monitor', vacios: 'Por debajo y sin monitor',
     sin: 'Monitores que no corresponden a ningún indicador',
     nota: 'Puntajes de 0 a 100 de la OCDE (Public Integrity Indicators), consultados el {f}. Donde dice «cifra OCDE», los valores salen de los archivos que exporta el portal de la OCDE; donde dice «calculada», la media la calcula el Mapa con los puntajes redondeados de la API y puede diferir en decimales. La correspondencia con los monitores es un criterio del Mapa: los monitores aportan evidencia de la práctica y no cambian el puntaje.',
@@ -84,10 +97,14 @@ const TEXTOS = {
   },
   en: {
     titulo: 'Argentina and the OECD', sub: 'OECD Public Integrity Indicators and what each Mapa monitor contributes',
-    portada: '← Home', otro: 'Español', indicador: 'Indicator', ar: 'Argentina', ocde: 'OECD average', dif: 'Difference', mapa: 'What the Mapa contributes',
+    portada: '← Home', otro: 'Español', indicador: 'Indicator', ar: 'Argentina (OECD score)', ocde: 'OECD average', dif: 'Difference', mapa: 'What the Mapa contributes',
     principio: 'Principle', general: 'No principle assigned', sindato: 'No data', ninguno: 'Not covered', directa: 'Direct', parcial: 'Partial',
     paises: 'countries', oficial: 'OECD figure', propia: 'computed', total: 'indicators for Argentina', debajo: 'below the OECD average', faltan: 'with no data for Argentina', cubiertos: 'with evidence from a monitor',
     grafico: 'Argentina against the OECD average', orden: 'Sorted by difference: at the top, where Argentina lags furthest behind.', sincomparar: 'No indicators to compare under this filter.',
+    quemide: 'What each one measures', t_ar: 'Argentina', d_ar: 'The score the OECD gives the country, from 0 to 100. The Mapa does not compute it.',
+    t_ocde: 'OECD average', d_ocde: 'The average of the scores of the OECD member countries. Argentina is not a member.',
+    t_mapa: 'The monitors', d_mapa: 'They watch concrete facts (contracts, vacancies, votes, declarations). They provide evidence and do not enter the score.',
+    referencias: 'References', r_rec: 'OECD Council Recommendation on Public Integrity (OECD/LEGAL/0435)', r_pii: 'OECD Public Integrity Indicators (portal)', r_api: 'OECD API data used on this page', r_sitios: 'Ecosystem sites',
     todos: 'All', bajos: 'Below OECD', conmapa: 'With a monitor', vacios: 'Below and not covered',
     sin: 'Monitors that match no indicator',
     nota: 'OECD Public Integrity Indicators, scores from 0 to 100, retrieved on {f}. Rows marked “OECD figure” use the files exported from the OECD portal; in rows marked “computed” the Mapa averages the rounded API scores, so decimals may differ. The match with monitors is the Mapa\'s own judgement: monitors provide evidence on practice and do not change the score.',
@@ -111,11 +128,13 @@ function puntos(filas) {
 
 const signo = d => (d < 0 ? '−' : '+') + num(Math.abs(d));
 
+const enlaces = ms => ms.map(m => `<a href="${esc(m.url)}">${esc(m.nombre)}</a>`).join('');
+
 function grafico(filas) {
   const p = puntos(filas);
   const eje = [0, 25, 50, 75, 100].map(v => `<span style="left:${v}%">${v}</span>`).join('');
   const filasG = p.map(f => `<div class="g" title="${esc(f[L])} — ${t('ar')}: ${num(f.ar)} · ${t('ocde')}: ${num(f.ocde)}">
-    <span>${esc(f[L])}</span>
+    <span>${esc(f[L])}${f.monitores.length ? `<small>${enlaces(f.monitores)}</small>` : ''}</span>
     <span class="pista" aria-hidden="true"><b style="left:${Math.min(f.ar, f.ocde)}%;width:${Math.abs(f.brecha)}%"></b><i class="po" style="left:${f.ocde}%"></i><i class="pa" style="left:${f.ar}%"></i></span>
     <span class="dif">${signo(f.brecha)}</span></div>`).join('');
   $('grafico').innerHTML = `<h2>${t('grafico')}</h2>
@@ -167,6 +186,13 @@ fetch('/ocde.json').then(r => { if (!r.ok) throw new Error(r.status); return r.j
     [d.filas.length, 'total'], [d.filas.filter(bajo).length, 'debajo'],
     [d.filas.filter(f => f.ar === null).length, 'faltan'], [d.filas.filter(f => f.monitores.length).length, 'cubiertos']
   ].map(([v, k]) => `<div class="kpi"><b>${v}</b><span>${t(k)}</span></div>`).join('');
+  $('que-mide').innerHTML = `<h2>${t('quemide')}</h2><dl>${['ar', 'ocde', 'mapa'].map(k => `<dt>${t('t_' + k)}</dt><dd>${t('d_' + k)}</dd>`).join('')}</dl>`;
+  const ref = (url, texto) => `<li><a href="${esc(url)}">${esc(texto)}</a></li>`;
+  $('referencias').innerHTML = `<h2>${t('referencias')}</h2><ul>
+    ${ref('https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0435', t('r_rec'))}
+    ${ref('https://oecd-public-integrity-indicators.org/', t('r_pii'))}
+    ${ref('https://sdmx.oecd.org/public/rest/data/OECD.GOV.PSI,DSD_PII@DF_PUBLIC_INTEGRITY,/all?format=csvfile', t('r_api'))}
+    <li>${t('r_sitios')}: ${d.sitios.map(m => `<a href="${esc(m.url)}">${esc(m.nombre)}</a>`).join(' · ')}</li></ul>`;
   $('sin').innerHTML = `<h2>${t('sin')}</h2><p class="pie">${d.sin_indicador.map(m => `<a href="${esc(m.url)}" style="color:var(--azul)">${esc(m.nombre)}</a>`).join(' · ')}</p>`;
   $('t-nota').textContent = t('nota').replace('{f}', d.consultado);
   dibujar();

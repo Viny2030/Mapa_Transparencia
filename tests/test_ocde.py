@@ -125,3 +125,19 @@ def test_los_manuales_explican_la_pagina_ocde():
         s = (RAIZ / nombre).read_text(encoding="utf-8")
         assert 'href="#ocde"' in s and 'id="ocde"' in s and f'href="{enlace}"' in s
         assert [int(n) for n in re.findall(r"<h2>(\d+)\.", s)] == list(range(1, 13))
+
+
+def test_el_grafico_enlaza_los_monitores_y_la_pagina_cita_sus_fuentes():
+    html = (RAIZ / "ocde.html").read_text(encoding="utf-8")
+    grafico = re.search(r"function grafico\(filas\) \{.*?\n\}", html, re.S).group(0)
+    assert "enlaces(f.monitores)" in grafico
+    assert 'id="que-mide"' in html and 'id="referencias"' in html
+    assert "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0435" in html
+    assert "https://oecd-public-integrity-indicators.org/" in html
+
+
+def test_los_datos_traen_todos_los_sitios_para_las_referencias():
+    from fastapi.testclient import TestClient
+    import main
+    d = TestClient(main.app).get("/ocde.json").json()
+    assert len(d["sitios"]) == 11 and all(s["url"].startswith("https://") for s in d["sitios"])
