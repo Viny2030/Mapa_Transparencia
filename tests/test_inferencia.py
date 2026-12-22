@@ -139,3 +139,24 @@ def test_predicciones_del_grafo():
 def test_el_iri_no_se_describe_como_probabilidad():
     texto = (RAIZ / "whitepaper_iri.md").read_text(encoding="utf-8")
     assert "measure the probability" not in texto and "interpretable as a percentile" not in texto
+
+
+def _analisis(ident):
+    return next(a for a in _datos()["analisis"] if a["id"] == ident)
+
+
+def test_compras_dice_que_la_cantidad_de_ganadores_si_baja():
+    r = _analisis("compras")["respuesta"]
+    assert "0,13" in r["es"] and "0,24" in r["es"] and "no lo confirma" in r["es"]
+    assert "0.13" in r["en"] and "0.24" in r["en"] and "does not confirm" in r["en"]
+
+
+def test_las_flechas_que_los_datos_pidieron_estan_dibujadas():
+    faltaban = {"compras": [["adjudicado", "recurrencia"]],
+                "puerta": [["organismo", "via"], ["periodo", "via"], ["sector", "via"]],
+                "mandato": [["calendario", "bloque"], ["ultimo_anio", "bloque"]]}
+    for ident, flechas in faltaban.items():
+        assert all(f in _analisis(ident)["grafo"]["aristas"] for f in flechas), ident
+    papel = lambda i, n: {x["id"]: x["papel"] for x in _analisis(i)["grafo"]["nodos"]}[n]  # noqa: E731
+    assert papel("compras", "adjudicado") == "paso"
+    assert papel("mandato", "bloque") == "paso" and papel("mandato", "calendario") == "controlado"

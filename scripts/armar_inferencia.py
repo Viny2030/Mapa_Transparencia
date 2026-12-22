@@ -66,6 +66,17 @@ GRAFO_AJUSTE = {
                 ["recaudacion", "normas"], ["recaudacion", "ley"]],
     "tratamiento": ["ipc", "normas"], "resultado": "real"}
 
+# Flechas que las pruebas publicadas piden y que el grafo de origen todavía no trae. Se agregan
+# al dibujo; las predicciones que cuentan los textos siguen siendo las del grafo original.
+FLECHAS_AGREGADAS = {
+    # "Gana un conocido" solo existe si hubo adjudicación: se estudia sobre los adjudicados
+    "compras": [("adjudicado", "recurrencia")],
+    # las tres pruebas contradichas de puerta_giratoria_grafo.json
+    "puerta": [("organismo", "via"), ("periodo", "via"), ("sector", "via")],
+    # P2 y P3 de mandato_grafo.json
+    "mandato": [("calendario", "bloque"), ("ultimo_anio", "bloque")],
+}
+
 NO_ESTIMABLES = [
     {"sitio": b("Justicia", "Justice"),
      "motivo": b("Las causas son de juzgados provinciales y las vacantes, de la justicia federal y nacional: no se pueden cruzar.",
@@ -140,6 +151,7 @@ def papel(n, observado, aristas, causa, resultado, controles):
 
 def grafo(clave, dag, tratamiento, resultado, controles):
     nombres, aristas = NODOS[clave], [[a["origen"], a["destino"]] for a in dag["aristas"]]
+    aristas += [list(f) for f in FLECHAS_AGREGADAS.get(clave, []) if list(f) not in aristas]
     # el papel de lo observado se mira sin lo no observado, que se informa aparte
     ocultos = {n["id"] for n in dag["nodos"] if not n["observado"]} - _alcanza(aristas, tratamiento)
     visibles = [a for a in aristas if not ocultos & set(a)]
@@ -245,12 +257,12 @@ def pruebas_puerta(dag, g):
         b(f"El grafo predice {total} pares de variables independientes. Se pudieron probar {n} (la vía de compra frente al "
           f"organismo, el sector y el período, una vez dado el paso) y los datos contradijeron las {n}: cada organismo, sector "
           f"y período tiene su propia costumbre de compra. Los otros {resto} no se pueden desmentir: la tabla cruza todos "
-          "los organismos, sectores y períodos. Agregar las flechas que faltan no cambia qué hay que controlar, así que la "
-          "respuesta no cambia.",
+          "los organismos, sectores y períodos. Las flechas que faltaban ya están en el dibujo; no cambian qué hay que "
+          "controlar, así que la respuesta no cambia.",
           f"The graph predicts {total} pairs of independent variables. {n} could be tested (the purchase route against agency, "
           f"sector and period, given the move) and the data contradicted all {n}: each agency, sector and period has its own "
           f"purchasing habit. The other {resto} cannot be contradicted: the table crosses every agency, sector and period. "
-          "Adding the missing arrows does not change what must be controlled for, so the answer stands.")]
+          "The missing arrows are now in the drawing; they do not change what must be controlled for, so the answer stands.")]
 
 
 def pruebas_mandato(dag, g):
@@ -265,12 +277,12 @@ def pruebas_mandato(dag, g):
           f"quedó al borde (p = {_coma(p1['p'], 3)}). Los senadores a los que se les vence el mandato ya se ausentaban más, "
           "y su bloque también, antes del último año, y el último año cambia la ausencia de su bloque. El cálculo ya compara "
           "a cada senador consigo mismo, así que el resultado no cambia, pero supone que los dos grupos habrían evolucionado igual, "
-          "y con tres vencimientos eso no se puede probar.",
+          "y con tres vencimientos eso no se puede probar. Las dos flechas que faltaban ya están en el dibujo.",
           f"The graph predicts {total} pairs of independent variables; 3 could be tested. The data contradicted two and one was "
           f"borderline (p = {p1['p']:.3f}). Senators whose terms were ending already missed more votes, and so did their bloc, "
           "before the final year, and the final year changes their bloc's absence. The calculation already compares each senator "
           "with themselves, so the result stands, but it assumes both groups would have evolved alike, and with three renewals "
-          "that cannot be tested.")]
+          "that cannot be tested. The two missing arrows are now in the drawing.")]
 
 
 def dato_oferta_unica(o):
@@ -362,6 +374,20 @@ def pruebas_compras(amp):
     ]
 
 
+def cantidad_de_ganadores(h2):
+    """La segunda pregunta de compras sí da distinto de cero, con una salvedad."""
+    p, r = h2["principal"], h2["regresion"]
+    if not (p["ic95"][1] < 0 and r["ic95"][0] < 0 < r["ic95"][1]):
+        raise ValueError("cambió la cantidad de proveedores que ganan, hay que revisar los textos")
+    e, (lo, hi) = p["efecto"], p["ic95"]
+    menos = lambda x: _coma(x, 2).replace("-", "−")  # noqa: E731
+    punto = lambda x: f"{x:.2f}".replace("-", "−")  # noqa: E731
+    return b(f" En cambio, la cantidad de proveedores que ganan cada proceso sí baja ({menos(e)}; IC 95% de {menos(lo)} a "
+             f"{menos(hi)}), aunque una de las comprobaciones no lo confirma.",
+             f" The number of suppliers winning each process does go down ({punto(e)}; 95% CI {punto(lo)} to {punto(hi)}), "
+             "although one of the cross-checks does not confirm it.")
+
+
 def compras(d, amp, oferta, prediccion, ofertas, emb):
     h1, h2 = d["H1_recurrente_24m"], d["H2_adjudicatarios"]
     n, total = h1["principal"]["n"], d["muestra"]["adjudicados"]
@@ -371,10 +397,10 @@ def compras(d, amp, oferta, prediccion, ofertas, emb):
         "pregunta": b("¿Usar compulsa abreviada en vez de licitación privada favorece a los proveedores conocidos?",
                       "Does using an abbreviated tender instead of a private tender favour known suppliers?"),
         "veredicto": no_concluyente(h1, h2),
-        "respuesta": b("No se encontró ese efecto. Al comparar procesos parecidos, del mismo organismo, año, rubro y monto, "
-                       "la diferencia no se distingue de cero.",
-                       "No such effect was found. Comparing similar processes (same agency, year, category and amount), "
-                       "the difference cannot be told apart from zero."),
+        "respuesta": b("No se encontró ese efecto sobre los proveedores conocidos. Al comparar procesos parecidos, del mismo "
+                       "organismo, año, rubro y monto, la diferencia no se distingue de cero." + cantidad_de_ganadores(h2)["es"],
+                       "No such effect on known suppliers was found. Comparing similar processes (same agency, year, category "
+                       "and amount), the difference cannot be told apart from zero." + cantidad_de_ganadores(h2)["en"]),
         "graficos": [
             {"titulo": b("Cambio en la probabilidad de que gane un proveedor de los últimos 24 meses",
                          "Change in the probability that a supplier from the last 24 months wins"), "unidad": PUNTOS,
@@ -423,9 +449,11 @@ def compras(d, amp, oferta, prediccion, ofertas, emb):
         "limites": b(
             "Este análisis no usa cuántas ofertas recibió cada proceso: no está en los datos abiertos de "
             "COMPR.AR, solo en la página de cada uno. Tampoco se observan el tamaño del mercado, la urgencia ni "
-            "la captura.",
+            "la captura. Solo se miran los procesos que terminaron adjudicados: si la vía cambia cuáles se "
+            "adjudican, la comparación puede quedar sesgada.",
             "This analysis does not use how many bids each process received: it is not in COMPR.AR's open "
-            "dataset, only on each process page. Market size, urgency and capture are not observed either."),
+            "dataset, only on each process page. Market size, urgency and capture are not observed either. Only awarded "
+            "processes are looked at: if the route changes which ones get awarded, the comparison may be biased."),
         "grafo": grafo("compras", d["dag"], "procedimiento", "recurrencia", d["dag"]["ajuste"]),
         "enlaces": {**enlaces("Integridad", "CAUSAL_COMPRAS", "compras"),
                     "ampliacion": WEB.format(repo="Integridad", ruta="docs/CAUSAL_AMPLIACION.md")}}
@@ -601,7 +629,7 @@ def mandato(d, g):
             "or 6 years. Dal Bó and Rossi (2011) used it to measure legislators' effort."),
         "dato": b("La asistencia de cada votación de 2001 a 2007 y el motivo de cada ausencia.",
                   "Attendance at every vote from 2001 to 2007 and the reason for each absence."),
-        "grafo": grafo("mandato", d["dag"], "ultimo_anio", "ausencia", ("senador", "dia")),
+        "grafo": grafo("mandato", d["dag"], "ultimo_anio", "ausencia", ("senador", "dia", "calendario")),
         "enlaces": enlaces("monitor_legistativo_senadores", "CAUSAL_MANDATO", "mandato")}
 
 
