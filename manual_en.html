@@ -315,6 +315,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <p>Each check ends as OK, warning or failure. Any failure automatically opens a GitHub issue; every run's report is in the repository's <em>Actions</em> tab.</p>
   <h3>Update report</h3>
   <p>The <a href="/informe?lang=en">update report</a> page gathers the data sheet of the 11 sites that feed the Mapa: where each figure comes from, which period it covers, when it was loaded and whether it is up to date. It is read live and kept for 10 minutes. A daily alarm checks the same thing and opens a GitHub issue if it finds a delay. It also scans each site's data for badly encoded text (unreadable accents): a figure can be up to date and still broken.</p>
+  <p>The <a href="/ocde?lang=en">Argentina and the OECD</a> page compares each OECD public integrity indicator with the average of its member countries and shows which Mapa monitor provides evidence, and where none does. The Mapa computes the average; the match with monitors is its own judgement. A weekly task queries the OECD API and proposes an update if anything changed.</p>
   <ul>
     <li><strong>Update failed:</strong> a technical problem, fixed with code.</li>
     <li><strong>The source published nothing new:</strong> it depends on the agency or on a manual upload.</li>

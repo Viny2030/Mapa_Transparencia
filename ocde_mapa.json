@@ -1,0 +1,384 @@
+{
+ "_nota": "Correspondencia entre los indicadores OCDE y los monitores del Mapa. Es un criterio del Mapa, no de la OCDE: editar acá.",
+ "principios": {
+  "3": [
+   "Estrategia",
+   "Strategy"
+  ],
+  "4": [
+   "Estándares de conducta",
+   "Standards of conduct"
+  ],
+  "9": [
+   "Apertura",
+   "Openness"
+  ],
+  "10": [
+   "Control y gestión de riesgos",
+   "Control and risk management"
+  ],
+  "11": [
+   "Cumplimiento y sanción",
+   "Enforcement"
+  ],
+  "12": [
+   "Control externo",
+   "External oversight"
+  ],
+  "13": [
+   "Transparencia y participación",
+   "Transparency and participation"
+  ]
+ },
+ "indicadores": {
+  "PII_131": {
+   "es": "Cobertura del marco estratégico",
+   "en": "Coverage of strategic framework",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_132": {
+   "es": "Diagnóstico basado en evidencia",
+   "en": "Evidence-based problem analysis",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_133": {
+   "es": "Contenido mínimo de la estrategia de integridad",
+   "en": "Minimum content of integrity strategies",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_134": {
+   "es": "Consultas inclusivas y transparentes",
+   "en": "Inclusive and transparent consultations",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_135": {
+   "es": "Estructuras de implementación y reporte",
+   "en": "Implementation structures and reporting",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_136": {
+   "es": "Actividades implementadas (%)",
+   "en": "Implementation of activities (%)",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_137": {
+   "es": "Sostenibilidad financiera de la estrategia",
+   "en": "Financial sustainability of the strategy",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_138": {
+   "es": "Transparencia y uso de las evaluaciones",
+   "en": "Transparency and use of evaluations",
+   "principio": 3,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3101": {
+   "es": "Marco normativo de control interno",
+   "en": "Regulatory framework for internal control",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31010": {
+   "es": "Recomendaciones de auditoría interna adoptadas",
+   "en": "Adoption of internal audit recommendations",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3102": {
+   "es": "Marco normativo de auditoría interna",
+   "en": "Regulatory framework for internal audit",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3103": {
+   "es": "Marco de gestión de riesgos",
+   "en": "Risk management framework",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3104": {
+   "es": "Funciones centrales de control y auditoría interna",
+   "en": "Central functions for internal control and audit",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3105": {
+   "es": "Reporte central sobre control y auditoría",
+   "en": "Central reporting on control and audit",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3106": {
+   "es": "Auditoría interna basada en riesgos, en la práctica",
+   "en": "Risk-based internal audit in practice",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3107": {
+   "es": "Gestión de riesgos de integridad en la práctica",
+   "en": "Integrity risk management in practice",
+   "principio": 10,
+   "relacion": "parcial",
+   "monitores": [
+    "monitor",
+    "contratos",
+    "comprar"
+   ],
+   "aporte_es": "Señales de alerta externas sobre contrataciones. No es el control interno del Estado.",
+   "aporte_en": "External red flags on procurement. Not the government's internal control."
+  },
+  "PII_3108": {
+   "es": "Organismos cubiertos por auditoría interna",
+   "en": "Organisations covered by internal audit",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3109": {
+   "es": "Organismos auditados en los últimos cinco años",
+   "en": "Organisations audited in the past five years",
+   "principio": 10,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3111": {
+   "es": "Marco normativo de integridad judicial",
+   "en": "Regulatory framework for judicial integrity",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31110": {
+   "es": "Vacantes judiciales",
+   "en": "Judicial vacancies",
+   "principio": 12,
+   "relacion": "directa",
+   "monitores": [
+    "justicia"
+   ],
+   "aporte_es": "Vacantes por cámara y juzgado, desde la fuente oficial.",
+   "aporte_en": "Vacancies by chamber and court, from the official source."
+  },
+  "PII_31111": {
+   "es": "Jueces subrogantes o temporarios",
+   "en": "Provisional or temporary judges",
+   "principio": 12,
+   "relacion": "parcial",
+   "monitores": [
+    "justicia"
+   ],
+   "aporte_es": "Muestra vacantes y juzgados; no calcula la proporción de subrogantes.",
+   "aporte_en": "Shows vacancies and courts; does not compute the share of temporary judges."
+  },
+  "PII_3112": {
+   "es": "Marco normativo de integridad de fiscales",
+   "en": "Regulatory framework for prosecutorial integrity",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3113": {
+   "es": "Marco disciplinario del empleo público",
+   "en": "Disciplinary framework for civil servants",
+   "principio": 11,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3114": {
+   "es": "Salvaguardas anticorrupción de jueces, en la práctica",
+   "en": "Anti-corruption safeguards for judges in practice",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3115": {
+   "es": "Salvaguardas anticorrupción de fiscales, en la práctica",
+   "en": "Anti-corruption safeguards for prosecutors in practice",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3116": {
+   "es": "Garantías al aplicar el régimen disciplinario",
+   "en": "Safeguards in disciplinary proceedings",
+   "principio": 11,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3117": {
+   "es": "Disponibilidad pública de datos",
+   "en": "Public availability of data",
+   "principio": 11,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3118": {
+   "es": "Protección de denunciantes en la justicia",
+   "en": "Whistleblower protection in the justice system",
+   "principio": 9,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3119": {
+   "es": "Jueces que presentan declaración de intereses",
+   "en": "Interest declarations submitted by judges",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3131": {
+   "es": "Marco normativo de acceso a la información y datos abiertos",
+   "en": "Access to information and open data framework",
+   "principio": 13,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31310": {
+   "es": "Escrutinio del procedimiento legislativo",
+   "en": "Legislative procedural scrutiny",
+   "principio": 13,
+   "relacion": "parcial",
+   "monitores": [
+    "legislativo",
+    "senadores"
+   ],
+   "aporte_es": "Votaciones y actividad de Diputados y Senado.",
+   "aporte_en": "Votes and activity in both chambers."
+  },
+  "PII_31311": {
+   "es": "Financiamiento público de los partidos",
+   "en": "Public share of political party financing",
+   "principio": 13,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31312": {
+   "es": "Puerta giratoria en la práctica (ministros)",
+   "en": "Post-employment integrity in practice (ministers)",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31313": {
+   "es": "Puerta giratoria en la práctica (altos funcionarios)",
+   "en": "Post-employment integrity in practice (top officials)",
+   "principio": 4,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31314": {
+   "es": "Confianza en el gobierno",
+   "en": "Trust in government",
+   "principio": null,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_31315": {
+   "es": "Confianza en el Congreso",
+   "en": "Trust in parliament",
+   "principio": null,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3132": {
+   "es": "Normas de lobby, conflictos de interés y financiamiento político",
+   "en": "Lobbying, conflict-of-interest and political finance rules",
+   "principio": 13,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3133": {
+   "es": "Funciones para aplicar el acceso a la información",
+   "en": "Functions to implement access to information",
+   "principio": 13,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3134": {
+   "es": "Apertura del proceso de decisión",
+   "en": "Openness of decision-making",
+   "principio": 13,
+   "relacion": "parcial",
+   "monitores": [
+    "legislativo",
+    "senadores"
+   ],
+   "aporte_es": "Hace visible cómo vota cada bloque. No cubre consultas previas.",
+   "aporte_en": "Shows how each bloc votes. Does not cover prior consultations."
+  },
+  "PII_3135": {
+   "es": "Prevención de conflictos de interés de altos funcionarios",
+   "en": "Conflict-of-interest prevention for senior officials",
+   "principio": 13,
+   "relacion": "directa",
+   "monitores": [
+    "decla",
+    "jefatura"
+   ],
+   "aporte_es": "Análisis de declaraciones juradas y nómina de autoridades.",
+   "aporte_en": "Analysis of asset declarations and the roster of officials."
+  },
+  "PII_3136": {
+   "es": "Control del financiamiento de partidos y campañas",
+   "en": "Oversight of party and campaign financing",
+   "principio": 13,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3137": {
+   "es": "Transparencia del lobby e influencia indebida",
+   "en": "Transparency of lobbying and undue influence",
+   "principio": 13,
+   "relacion": null,
+   "monitores": []
+  },
+  "PII_3138": {
+   "es": "Publicación proactiva de datos",
+   "en": "Proactive disclosure of datasets",
+   "principio": 13,
+   "relacion": "parcial",
+   "monitores": [
+    "jefatura",
+    "contratos",
+    "comprar",
+    "ajuste"
+   ],
+   "aporte_es": "Usan los datos que el Estado publica y muestran cuáles faltan o se atrasan.",
+   "aporte_en": "They use the data the State publishes and show which are missing or late."
+  },
+  "PII_3139": {
+   "es": "Estabilidad legislativa",
+   "en": "Legislative stability",
+   "principio": 13,
+   "relacion": "parcial",
+   "monitores": [
+    "legislativo",
+    "senadores"
+   ],
+   "aporte_es": "Actividad y votaciones; no mide cuántas veces cambia una norma.",
+   "aporte_en": "Activity and votes; does not measure how often a law changes."
+  }
+ }
+}

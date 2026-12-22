@@ -1,0 +1,38 @@
+# Una vez por semana consulta la API de la OCDE. Si algún puntaje cambió, abre un PR
+# con el ocde.json nuevo para revisarlo antes de publicar.
+name: Indicadores OCDE
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Consultar la API
+        run: python scripts/ocde_actualizar.py
+
+      - name: Abrir PR si hubo cambios
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git diff --quiet ocde.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B datos/ocde
+          git commit -m "OCDE: indicadores actualizados" ocde.json
+          git push --force origin datos/ocde
+          test -n "$(gh pr list --head datos/ocde --state open --json number -q '.[].number')" ||
+            gh pr create --base main --head datos/ocde --title "OCDE: indicadores actualizados" --body "Cambió algún puntaje en la API de la OCDE. Revisar la página /ocde antes de mergear."

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Argentina ante la OCDE · Mapa de Transparencia</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--texto:#0f172a;--suave:#475569;--tenue:#64748b;--borde:#dde2ec;--cab:#f8fafc;--azul:#1d4ed8;
+  --ok:#15803d;--ok-bg:#dcfce7;--con:#92400e;--con-bg:#fef3c7;--tec:#b91c1c;--tec-bg:#fee2e2;--neu:#475569;--neu-bg:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--texto:#e2e8f0;--suave:#b4c0d3;--tenue:#8fa0b8;--borde:#27344a;--cab:#1a2539;--azul:#93c5fd;
+  --ok:#86efac;--ok-bg:#14361f;--con:#fcd34d;--con-bg:#3b2c0a;--tec:#fca5a5;--tec-bg:#3f1616;--neu:#cbd5e1;--neu-bg:#27344a}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--texto);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}
+header{background:linear-gradient(120deg,#0b3d91,#0d6efd);color:#fff;padding:1.4rem 16px;text-align:center}
+header h1{font-size:1.35rem;font-weight:700}
+header p{font-size:.9rem;opacity:.92;margin-top:.2rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.7rem}
+nav a,nav button{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:.22rem .75rem;font-size:.8rem;text-decoration:none;cursor:pointer;font-family:inherit}
+main{max-width:1100px;margin:0 auto;padding:1rem 16px 2rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.kpi{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:.65rem .85rem}
+.kpi b{display:block;font-size:1.5rem;font-weight:600}
+.kpi span{font-size:.78rem;color:var(--suave)}
+.filtros{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 0}
+.filtros button{background:var(--card);color:var(--texto);border:1px solid var(--borde);border-radius:16px;padding:.25rem .8rem;font:inherit;font-size:.8rem;cursor:pointer}
+.filtros button[aria-pressed=true]{border-color:var(--azul);color:var(--azul);font-weight:600}
+.bloque{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:.75rem 1rem;margin-top:.8rem}
+.bloque h2{font-size:1rem;font-weight:600}
+.pie{font-size:.82rem;color:var(--tenue);margin-top:.6rem}
+.tabla{overflow-x:auto;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:720px;table-layout:fixed}
+th{text-align:left;background:var(--cab);padding:.35rem .5rem;font-weight:600;color:var(--suave)}
+td{padding:.4rem .5rem;border-top:1px solid var(--borde);vertical-align:top;overflow-wrap:break-word}
+td small{display:block;color:var(--tenue);font-size:.74rem}
+td a{color:var(--azul);margin-right:.5rem;white-space:nowrap}
+.n{text-align:right;white-space:nowrap}
+.et{display:inline-block;padding:.08rem .5rem;border-radius:5px;font-weight:600;font-size:.74rem;white-space:nowrap}
+.ok{color:var(--ok);background:var(--ok-bg)}.con{color:var(--con);background:var(--con-bg)}
+.tec{color:var(--tec);background:var(--tec-bg)}.neu{color:var(--neu);background:var(--neu-bg)}
+.error{color:var(--tec);padding:1rem 0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-titulo"></h1>
+  <p id="t-sub"></p>
+  <nav>
+    <a id="t-portada" href="/"></a>
+    <button type="button" id="b-lang"></button>
+  </nav>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div class="filtros" id="filtros"></div>
+  <div id="tablas"></div>
+  <div class="bloque" id="sin"></div>
+  <p class="pie" id="t-nota"></p>
+</main>
+<script>
+const TEXTOS = {
+  es: {
+    titulo: 'Argentina ante la OCDE', sub: 'Indicadores de Integridad Pública de la OCDE y qué aporta cada monitor del Mapa',
+    portada: '← Portada', otro: 'English', indicador: 'Indicador', ar: 'Argentina', ocde: 'Media OCDE', dif: 'Diferencia', mapa: 'Qué aporta el Mapa',
+    principio: 'Principio', general: 'Sin principio asignado', sindato: 'Sin dato', ninguno: 'Sin cobertura', directa: 'Directa', parcial: 'Parcial',
+    paises: 'países', total: 'indicadores de Argentina', debajo: 'por debajo de la media OCDE', faltan: 'sin dato de Argentina', cubiertos: 'con evidencia de algún monitor',
+    todos: 'Todos', bajos: 'Por debajo de la OCDE', conmapa: 'Con monitor', vacios: 'Por debajo y sin monitor',
+    sin: 'Monitores que no corresponden a ningún indicador',
+    nota: 'Puntajes de 0 a 100 de la OCDE (Public Integrity Indicators), consultados el {f}. La media OCDE la calcula el Mapa con el último dato de cada país miembro y puede diferir de la que publica la OCDE. La correspondencia con los monitores es un criterio del Mapa: los monitores aportan evidencia de la práctica y no cambian el puntaje.',
+    error: 'No se pudo cargar la tabla.'
+  },
+  en: {
+    titulo: 'Argentina and the OECD', sub: 'OECD Public Integrity Indicators and what each Mapa monitor contributes',
+    portada: '← Home', otro: 'Español', indicador: 'Indicator', ar: 'Argentina', ocde: 'OECD average', dif: 'Difference', mapa: 'What the Mapa contributes',
+    principio: 'Principle', general: 'No principle assigned', sindato: 'No data', ninguno: 'Not covered', directa: 'Direct', parcial: 'Partial',
+    paises: 'countries', total: 'indicators for Argentina', debajo: 'below the OECD average', faltan: 'with no data for Argentina', cubiertos: 'with evidence from a monitor',
+    todos: 'All', bajos: 'Below OECD', conmapa: 'With a monitor', vacios: 'Below and not covered',
+    sin: 'Monitors that match no indicator',
+    nota: 'OECD Public Integrity Indicators, scores from 0 to 100, retrieved on {f}. The OECD average is computed by the Mapa from the latest value of each member country and may differ from the one the OECD publishes. The match with monitors is the Mapa\'s own judgement: monitors provide evidence on practice and do not change the score.',
+    error: 'The table could not be loaded.'
+  }
+};
+const L = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+const t = k => TEXTOS[L][k];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = v => v.toLocaleString(L === 'en' ? 'en-US' : 'es-AR', {maximumFractionDigits: 1});
+const bajo = f => f.ar !== null && f.ocde !== null && f.ar < f.ocde;
+const FILTROS = {todos: () => true, bajos: bajo, conmapa: f => f.monitores.length > 0, vacios: f => bajo(f) && !f.monitores.length};
+let datos, filtro = 'todos';
+
+function fila(f) {
+  const d = f.ar !== null && f.ocde !== null ? f.ar - f.ocde : null;
+  const dif = d === null ? '—' : `<span class="et ${d < 0 ? 'tec' : 'ok'}">${d < 0 ? '−' : '+'}${num(Math.abs(d))}</span>`;
+  const mapa = f.monitores.length
+    ? `<span class="et ${f.relacion === 'directa' ? 'ok' : 'con'}">${t(f.relacion)}</span> ${f.monitores.map(m => `<a href="${esc(m.url)}">${esc(m.nombre)}</a>`).join('')}<small>${esc(f['aporte_' + L])}</small>`
+    : `<span class="et neu">${t('ninguno')}</span>`;
+  return `<tr><td>${esc(f[L])}<small>${esc(f.codigo)} · ${esc(f.anio)}</small></td>
+    <td class="n">${f.ar === null ? t('sindato') : num(f.ar)}</td>
+    <td class="n">${f.ocde === null ? '—' : num(f.ocde)}<small>${f.n} ${t('paises')}</small></td>
+    <td class="n">${dif}</td><td>${mapa}</td></tr>`;
+}
+
+function dibujar() {
+  const filas = datos.filas.filter(FILTROS[filtro]);
+  const grupos = [...new Set(datos.filas.map(f => f.principio))].sort((a, b) => (a ?? 99) - (b ?? 99));
+  $('tablas').innerHTML = grupos.map(p => {
+    const g = filas.filter(f => f.principio === p);
+    if (!g.length) return '';
+    const titulo = p === null ? t('general') : `${t('principio')} ${p} · ${esc(datos.principios[p][L === 'en' ? 1 : 0])}`;
+    return `<section class="bloque"><h2>${titulo}</h2><div class="tabla"><table>
+      <colgroup><col style="width:30%"><col style="width:11%"><col style="width:12%"><col style="width:11%"><col></colgroup>
+      <tr><th>${t('indicador')}</th><th class="n">${t('ar')}</th><th class="n">${t('ocde')}</th><th class="n">${t('dif')}</th><th>${t('mapa')}</th></tr>
+      ${g.map(fila).join('')}</table></div></section>`;
+  }).join('');
+  $('filtros').innerHTML = Object.keys(FILTROS).map(k =>
+    `<button type="button" data-f="${k}" aria-pressed="${k === filtro}">${t(k)} (${datos.filas.filter(FILTROS[k]).length})</button>`).join('');
+}
+
+document.documentElement.lang = L;
+document.title = t('titulo') + ' · Mapa de Transparencia';
+for (const k of ['titulo', 'sub', 'portada']) $('t-' + k).textContent = t(k);
+$('t-portada').href = L === 'en' ? '/en' : '/';
+$('b-lang').textContent = t('otro');
+$('b-lang').onclick = () => { location.search = L === 'en' ? '' : '?lang=en'; };
+$('filtros').onclick = e => { if (e.target.dataset.f) { filtro = e.target.dataset.f; dibujar(); } };
+
+fetch('/ocde.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  datos = d;
+  $('kpis').innerHTML = [
+    [d.filas.length, 'total'], [d.filas.filter(bajo).length, 'debajo'],
+    [d.filas.filter(f => f.ar === null).length, 'faltan'], [d.filas.filter(f => f.monitores.length).length, 'cubiertos']
+  ].map(([v, k]) => `<div class="kpi"><b>${v}</b><span>${t(k)}</span></div>`).join('');
+  $('sin').innerHTML = `<h2>${t('sin')}</h2><p class="pie">${d.sin_indicador.map(m => `<a href="${esc(m.url)}" style="color:var(--azul)">${esc(m.nombre)}</a>`).join(' · ')}</p>`;
+  $('t-nota').textContent = t('nota').replace('{f}', d.consultado);
+  dibujar();
+}).catch(() => { $('tablas').innerHTML = `<p class="error">${t('error')}</p>`; });
+</script>
+</body>
+</html>
