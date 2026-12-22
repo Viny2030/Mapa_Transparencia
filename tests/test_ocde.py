@@ -103,3 +103,25 @@ def test_dato_pendiente_conserva_el_anterior():
             "JPN,PII_1,PT_SCR_POS_MAX,_T,2022,56\n"
             "JPN,PII_1,PT_SCR_POS_MAX,_T,2025,Data pending\n")
     assert _script().procesar(csv_)["PII_1"]["ocde"] == 56.0
+
+
+def test_el_grafico_ordena_por_brecha_y_omite_lo_que_no_se_compara():
+    import shutil
+    import subprocess
+    import pytest
+    if not shutil.which("node"):
+        pytest.skip("sin node")
+    html = (RAIZ / "ocde.html").read_text(encoding="utf-8")
+    funcion = re.search(r"function puntos\(filas\) \{.*?\n\}", html, re.S).group(0)
+    filas = [{"c": "a", "ar": 90, "ocde": 50}, {"c": "b", "ar": None, "ocde": 50},
+             {"c": "c", "ar": 0, "ocde": 35}, {"c": "d", "ar": 10, "ocde": None}]
+    js = funcion + f"\nprocess.stdout.write(JSON.stringify(puntos({json.dumps(filas)}).map(f => [f.c, f.brecha])))"
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True)
+    assert json.loads(r.stdout) == [["c", -35], ["a", 40]]
+
+
+def test_los_manuales_explican_la_pagina_ocde():
+    for nombre, enlace in (("manual.html", "/ocde"), ("manual_en.html", "/ocde?lang=en")):
+        s = (RAIZ / nombre).read_text(encoding="utf-8")
+        assert 'href="#ocde"' in s and 'id="ocde"' in s and f'href="{enlace}"' in s
+        assert [int(n) for n in re.findall(r"<h2>(\d+)\.", s)] == list(range(1, 13))
