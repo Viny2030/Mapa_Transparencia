@@ -1,0 +1,189 @@
+{
+ "_nota": "Cifras con decimales de los CSV exportados del portal OCDE el 22/12/2026. «api» es lo que daba la API ese día: si cambia, se deja de usar la cifra oficial.",
+ "indicadores": {
+  "PII_3131": {
+   "ar": 100.0,
+   "ocde": 70.76,
+   "api": {
+    "ar": 100.0,
+    "ocde": 70.95
+   }
+  },
+  "PII_3132": {
+   "ar": 83.33,
+   "ocde": 69.63,
+   "api": {
+    "ar": 83.0,
+    "ocde": 69.71
+   }
+  },
+  "PII_3133": {
+   "ar": 87.5,
+   "ocde": 61.51,
+   "api": {
+    "ar": 88.0,
+    "ocde": 61.55
+   }
+  },
+  "PII_3134": {
+   "ar": 33.33,
+   "ocde": 43.86,
+   "api": {
+    "ar": 33.0,
+    "ocde": 43.87
+   }
+  },
+  "PII_3135": {
+   "ar": 77.78,
+   "ocde": 44.44,
+   "api": {
+    "ar": 78.0,
+    "ocde": 44.37
+   }
+  },
+  "PII_3136": {
+   "ar": 71.43,
+   "ocde": 56.39,
+   "api": {
+    "ar": 71.0,
+    "ocde": 56.39
+   }
+  },
+  "PII_3137": {
+   "ar": 0.0,
+   "ocde": 35.67,
+   "api": {
+    "ar": 0.0,
+    "ocde": 35.68
+   }
+  },
+  "PII_3138": {
+   "ar": 66.67,
+   "ocde": 65.61,
+   "api": {
+    "ar": 67.0,
+    "ocde": 65.63
+   }
+  },
+  "PII_3139": {
+   "ar": 97.0,
+   "ocde": 88.9,
+   "api": {
+    "ar": 97.0,
+    "ocde": 88.63
+   }
+  },
+  "PII_31310": {
+   "ar": 98.0,
+   "ocde": 86.73,
+   "api": {
+    "ar": 98.0,
+    "ocde": 89.72
+   }
+  },
+  "PII_31311": {
+   "ar": 13.0,
+   "ocde": 50.0,
+   "api": {
+    "ar": 13.0,
+    "ocde": 52.08
+   }
+  },
+  "PII_31312": {
+   "ar": null,
+   "ocde": 77.86,
+   "api": {
+    "ar": null,
+    "ocde": 90.83
+   }
+  },
+  "PII_31313": {
+   "ar": null,
+   "ocde": 63.57,
+   "api": {
+    "ar": null,
+    "ocde": 89.0
+   }
+  },
+  "PII_31314": {
+   "ar": null,
+   "ocde": 37.87,
+   "api": {
+    "ar": null,
+    "ocde": 37.87
+   }
+  },
+  "PII_31315": {
+   "ar": null,
+   "ocde": 34.9,
+   "api": {
+    "ar": null,
+    "ocde": 34.9
+   }
+  },
+  "PII_131": {
+   "ar": 71.43,
+   "ocde": 46.62,
+   "api": {
+    "ar": 71.0,
+    "ocde": 46.61
+   }
+  },
+  "PII_132": {
+   "ar": 66.67,
+   "ocde": 25.44,
+   "api": {
+    "ar": 67.0,
+    "ocde": 25.39
+   }
+  },
+  "PII_133": {
+   "ar": 50.0,
+   "ocde": 35.53,
+   "api": {
+    "ar": 50.0,
+    "ocde": 35.53
+   }
+  },
+  "PII_134": {
+   "ar": 28.57,
+   "ocde": 31.96,
+   "api": {
+    "ar": 29.0,
+    "ocde": 31.97
+   }
+  },
+  "PII_135": {
+   "ar": 80.0,
+   "ocde": 33.16,
+   "api": {
+    "ar": 80.0,
+    "ocde": 33.18
+   }
+  },
+  "PII_136": {
+   "ar": 66.0,
+   "ocde": 60.13,
+   "api": {
+    "ar": 66.0,
+    "ocde": 55.0
+   }
+  },
+  "PII_137": {
+   "ar": 25.0,
+   "ocde": 10.53,
+   "api": {
+    "ar": 25.0,
+    "ocde": 10.53
+   }
+  },
+  "PII_138": {
+   "ar": 80.0,
+   "ocde": 35.79,
+   "api": {
+    "ar": 80.0,
+    "ocde": 35.79
+   }
+  }
+ }
+}

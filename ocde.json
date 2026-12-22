@@ -1,54 +1,54 @@
 {
  "consultado": "2026-12-22",
- "fuente": "https://sdmx.oecd.org/public/rest/data/OECD.GOV.PSI,DSD_PII@DF_PUBLIC_INTEGRITY,/all?lastNObservations=1&format=csvfile",
+ "fuente": "https://sdmx.oecd.org/public/rest/data/OECD.GOV.PSI,DSD_PII@DF_PUBLIC_INTEGRITY,/all?format=csvfile",
  "indicadores": {
   "PII_131": {
    "ar": 71.0,
    "anio": "2023",
-   "ocde": 45.71,
-   "n": 35
+   "ocde": 46.61,
+   "n": 38
   },
   "PII_132": {
    "ar": 67.0,
    "anio": "2023",
-   "ocde": 25.69,
-   "n": 35
+   "ocde": 25.39,
+   "n": 38
   },
   "PII_133": {
    "ar": 50.0,
    "anio": "2023",
-   "ocde": 35.71,
-   "n": 35
+   "ocde": 35.53,
+   "n": 38
   },
   "PII_134": {
    "ar": 29.0,
    "anio": "2023",
-   "ocde": 32.26,
-   "n": 35
+   "ocde": 31.97,
+   "n": 38
   },
   "PII_135": {
    "ar": 80.0,
    "anio": "2023",
-   "ocde": 32.97,
-   "n": 35
+   "ocde": 33.18,
+   "n": 38
   },
   "PII_136": {
    "ar": 66.0,
    "anio": "2023",
-   "ocde": 55.86,
-   "n": 7
+   "ocde": 55.0,
+   "n": 8
   },
   "PII_137": {
    "ar": 25.0,
    "anio": "2023",
-   "ocde": 8.57,
-   "n": 35
+   "ocde": 10.53,
+   "n": 38
   },
   "PII_138": {
    "ar": 80.0,
    "anio": "2023",
-   "ocde": 36.57,
-   "n": 35
+   "ocde": 35.79,
+   "n": 38
   },
   "PII_3101": {
    "ar": 90.0,
@@ -179,92 +179,92 @@
   "PII_3131": {
    "ar": 100.0,
    "anio": "2025",
-   "ocde": 72.11,
-   "n": 36
+   "ocde": 70.95,
+   "n": 38
   },
   "PII_31310": {
    "ar": 98.0,
    "anio": "2025",
-   "ocde": 90.07,
-   "n": 28
+   "ocde": 89.72,
+   "n": 29
   },
   "PII_31311": {
    "ar": 13.0,
    "anio": "2025",
-   "ocde": 54.91,
-   "n": 22
+   "ocde": 52.08,
+   "n": 24
   },
   "PII_31312": {
+   "ar": null,
+   "anio": "2025",
+   "ocde": 90.83,
+   "n": 6
+  },
+  "PII_31313": {
    "ar": null,
    "anio": "2025",
    "ocde": 89.0,
    "n": 5
   },
-  "PII_31313": {
-   "ar": null,
-   "anio": "2025",
-   "ocde": 89.5,
-   "n": 4
-  },
   "PII_31314": {
    "ar": null,
    "anio": "2025",
-   "ocde": 38.34,
-   "n": 29
+   "ocde": 37.87,
+   "n": 30
   },
   "PII_31315": {
    "ar": null,
    "anio": "2025",
-   "ocde": 35.45,
-   "n": 29
+   "ocde": 34.9,
+   "n": 30
   },
   "PII_3132": {
    "ar": 83.0,
    "anio": "2025",
-   "ocde": 70.81,
-   "n": 36
+   "ocde": 69.71,
+   "n": 38
   },
   "PII_3133": {
    "ar": 88.0,
    "anio": "2025",
-   "ocde": 61.17,
-   "n": 36
+   "ocde": 61.55,
+   "n": 38
   },
   "PII_3134": {
    "ar": 33.0,
    "anio": "2025",
-   "ocde": 44.44,
-   "n": 36
+   "ocde": 43.87,
+   "n": 38
   },
   "PII_3135": {
    "ar": 78.0,
    "anio": "2025",
-   "ocde": 45.28,
-   "n": 36
+   "ocde": 44.37,
+   "n": 38
   },
   "PII_3136": {
    "ar": 71.0,
    "anio": "2025",
-   "ocde": 57.53,
-   "n": 36
+   "ocde": 56.39,
+   "n": 38
   },
   "PII_3137": {
    "ar": 0.0,
    "anio": "2025",
-   "ocde": 37.67,
-   "n": 36
+   "ocde": 35.68,
+   "n": 38
   },
   "PII_3138": {
    "ar": 67.0,
    "anio": "2025",
-   "ocde": 66.14,
-   "n": 36
+   "ocde": 65.63,
+   "n": 38
   },
   "PII_3139": {
    "ar": 97.0,
    "anio": "2025",
-   "ocde": 89.1,
-   "n": 29
+   "ocde": 88.63,
+   "n": 30
   }
  }
 }

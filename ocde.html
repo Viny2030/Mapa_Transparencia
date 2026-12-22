@@ -62,20 +62,20 @@ const TEXTOS = {
     titulo: 'Argentina ante la OCDE', sub: 'Indicadores de Integridad Pública de la OCDE y qué aporta cada monitor del Mapa',
     portada: '← Portada', otro: 'English', indicador: 'Indicador', ar: 'Argentina', ocde: 'Media OCDE', dif: 'Diferencia', mapa: 'Qué aporta el Mapa',
     principio: 'Principio', general: 'Sin principio asignado', sindato: 'Sin dato', ninguno: 'Sin cobertura', directa: 'Directa', parcial: 'Parcial',
-    paises: 'países', total: 'indicadores de Argentina', debajo: 'por debajo de la media OCDE', faltan: 'sin dato de Argentina', cubiertos: 'con evidencia de algún monitor',
+    paises: 'países', oficial: 'cifra OCDE', propia: 'calculada', total: 'indicadores de Argentina', debajo: 'por debajo de la media OCDE', faltan: 'sin dato de Argentina', cubiertos: 'con evidencia de algún monitor',
     todos: 'Todos', bajos: 'Por debajo de la OCDE', conmapa: 'Con monitor', vacios: 'Por debajo y sin monitor',
     sin: 'Monitores que no corresponden a ningún indicador',
-    nota: 'Puntajes de 0 a 100 de la OCDE (Public Integrity Indicators), consultados el {f}. La media OCDE la calcula el Mapa con el último dato de cada país miembro y puede diferir de la que publica la OCDE. La correspondencia con los monitores es un criterio del Mapa: los monitores aportan evidencia de la práctica y no cambian el puntaje.',
+    nota: 'Puntajes de 0 a 100 de la OCDE (Public Integrity Indicators), consultados el {f}. Donde dice «cifra OCDE», los valores salen de los archivos que exporta el portal de la OCDE; donde dice «calculada», la media la calcula el Mapa con los puntajes redondeados de la API y puede diferir en decimales. La correspondencia con los monitores es un criterio del Mapa: los monitores aportan evidencia de la práctica y no cambian el puntaje.',
     error: 'No se pudo cargar la tabla.'
   },
   en: {
     titulo: 'Argentina and the OECD', sub: 'OECD Public Integrity Indicators and what each Mapa monitor contributes',
     portada: '← Home', otro: 'Español', indicador: 'Indicator', ar: 'Argentina', ocde: 'OECD average', dif: 'Difference', mapa: 'What the Mapa contributes',
     principio: 'Principle', general: 'No principle assigned', sindato: 'No data', ninguno: 'Not covered', directa: 'Direct', parcial: 'Partial',
-    paises: 'countries', total: 'indicators for Argentina', debajo: 'below the OECD average', faltan: 'with no data for Argentina', cubiertos: 'with evidence from a monitor',
+    paises: 'countries', oficial: 'OECD figure', propia: 'computed', total: 'indicators for Argentina', debajo: 'below the OECD average', faltan: 'with no data for Argentina', cubiertos: 'with evidence from a monitor',
     todos: 'All', bajos: 'Below OECD', conmapa: 'With a monitor', vacios: 'Below and not covered',
     sin: 'Monitors that match no indicator',
-    nota: 'OECD Public Integrity Indicators, scores from 0 to 100, retrieved on {f}. The OECD average is computed by the Mapa from the latest value of each member country and may differ from the one the OECD publishes. The match with monitors is the Mapa\'s own judgement: monitors provide evidence on practice and do not change the score.',
+    nota: 'OECD Public Integrity Indicators, scores from 0 to 100, retrieved on {f}. Rows marked “OECD figure” use the files exported from the OECD portal; in rows marked “computed” the Mapa averages the rounded API scores, so decimals may differ. The match with monitors is the Mapa\'s own judgement: monitors provide evidence on practice and do not change the score.',
     error: 'The table could not be loaded.'
   }
 };
@@ -96,7 +96,7 @@ function fila(f) {
     : `<span class="et neu">${t('ninguno')}</span>`;
   return `<tr><td>${esc(f[L])}<small>${esc(f.codigo)} · ${esc(f.anio)}</small></td>
     <td class="n">${f.ar === null ? t('sindato') : num(f.ar)}</td>
-    <td class="n">${f.ocde === null ? '—' : num(f.ocde)}<small>${f.n} ${t('paises')}</small></td>
+    <td class="n">${f.ocde === null ? '—' : num(f.ocde)}<small>${f.oficial ? t('oficial') : t('propia') + ' · ' + f.n + ' ' + t('paises')}</small></td>
     <td class="n">${dif}</td><td>${mapa}</td></tr>`;
 }
 

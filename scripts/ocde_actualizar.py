@@ -1,7 +1,8 @@
 """Baja los Public Integrity Indicators de la OCDE y escribe ocde.json.
 
 La API no publica el promedio OCDE: se calcula acá con los países miembros que
-tienen dato (el último de cada uno), y se informa cuántos entraron. Solo reescribe
+tienen dato, como lo hace la OCDE: cuenta el último registro de cada país (si
+dice «sin dato» el país no entra; si está pendiente, vale el anterior). Los puntajes de la API vienen redondeados. Solo reescribe
 el archivo si algún valor cambió. Uso: python scripts/ocde_actualizar.py
 """
 import csv
@@ -13,7 +14,7 @@ from datetime import date
 from pathlib import Path
 
 API = ("https://sdmx.oecd.org/public/rest/data/OECD.GOV.PSI,DSD_PII@DF_PUBLIC_INTEGRITY,"
-       "/all?lastNObservations=1&format=csvfile")
+       "/all?format=csvfile")
 SALIDA = Path(__file__).resolve().parent.parent / "ocde.json"
 MIEMBROS = set("""AUS AUT BEL CAN CHL COL CRI CZE DNK EST FIN FRA DEU GRC HUN ISL IRL ISR ITA JPN
 KOR LVA LTU LUX MEX NLD NZL NOR POL PRT SVK SVN ESP SWE CHE TUR GBR USA""".split())
@@ -32,7 +33,11 @@ def procesar(texto_csv: str) -> dict:
     for f in csv.DictReader(io.StringIO(texto_csv)):
         if f["UNIT_MEASURE"] != "PT_SCR_POS_MAX" or f["DD_DIM"] != "_T":
             continue  # las demás filas son el detalle criterio por criterio
-        valores[(f["REF_AREA"], f["MEASURE"])] = (_numero(f["OBS_VALUE"]), f["TIME_PERIOD"])
+        if f["OBS_VALUE"] == "Data pending":
+            continue
+        clave = (f["REF_AREA"], f["MEASURE"])
+        if clave not in valores or f["TIME_PERIOD"] > valores[clave][1]:
+            valores[clave] = (_numero(f["OBS_VALUE"]), f["TIME_PERIOD"])
     salida = {}
     for (area, medida), (valor, anio) in sorted(valores.items()):
         if area != "ARG":

@@ -69,3 +69,37 @@ def test_la_pagina_esta_en_dos_idiomas():
     html = (RAIZ / "ocde.html").read_text(encoding="utf-8")
     es, en = (set(re.findall(r"(\w+): '", b)) for b in re.findall(r"(?:es|en): \{(.*?)\n  \}", html, re.S))
     assert es == en and es
+
+
+def test_usa_el_ultimo_registro_de_cada_pais():
+    csv_ = ("REF_AREA,MEASURE,UNIT_MEASURE,DD_DIM,TIME_PERIOD,OBS_VALUE\n"
+            "ARG,PII_1,PT_SCR_POS_MAX,_T,2025,10\n"
+            "AUT,PII_1,PT_SCR_POS_MAX,_T,2025,Not available\n"   # sin dato hoy: no entra
+            "AUT,PII_1,PT_SCR_POS_MAX,_T,2022,90\n"
+            "CHL,PII_1,PT_SCR_POS_MAX,_T,2022,40\n")             # sin registro 2025: vale 2022
+    assert _script().procesar(csv_)["PII_1"] == {"ar": 10.0, "anio": "2025", "ocde": 40.0, "n": 1}
+
+
+def test_las_cifras_oficiales_mandan_mientras_la_api_no_cambie():
+    import main
+    base = {"ar": 71.0, "anio": "2023", "ocde": 46.61, "n": 38}
+    oficial = {"ar": 71.43, "ocde": 46.62, "api": {"ar": 71.0, "ocde": 46.61}}
+    assert main._fila_ocde(base, oficial) == {**base, "ar": 71.43, "ocde": 46.62, "oficial": True}
+    assert main._fila_ocde({**base, "ocde": 50.0}, oficial) == {**base, "ocde": 50.0, "oficial": False}
+    assert main._fila_ocde(base, None)["oficial"] is False
+
+
+def test_la_media_publicada_es_la_de_los_csv_de_la_ocde():
+    from fastapi.testclient import TestClient
+    import main
+    filas = {f["codigo"]: f for f in TestClient(main.app).get("/ocde.json").json()["filas"]}
+    assert filas["PII_3131"]["ocde"] == 70.76 and filas["PII_31310"]["ocde"] == 86.73
+    assert filas["PII_131"]["ar"] == 71.43 and sum(f["oficial"] for f in filas.values()) == 23
+
+
+def test_dato_pendiente_conserva_el_anterior():
+    csv_ = ("REF_AREA,MEASURE,UNIT_MEASURE,DD_DIM,TIME_PERIOD,OBS_VALUE\n"
+            "ARG,PII_1,PT_SCR_POS_MAX,_T,2025,10\n"
+            "JPN,PII_1,PT_SCR_POS_MAX,_T,2022,56\n"
+            "JPN,PII_1,PT_SCR_POS_MAX,_T,2025,Data pending\n")
+    assert _script().procesar(csv_)["PII_1"]["ocde"] == 56.0
