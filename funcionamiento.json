@@ -201,6 +201,9 @@
         {"id": "djus", "col": "fuente", "nom": {"es": "datos.jus.gob.ar", "en": "datos.jus.gob.ar"}, "sub": {"es": "Magistrados, vacantes, renuncias, designaciones y otros datasets", "en": "Judges, vacancies, resignations, appointments and other datasets"}},
         {"id": "pjn", "col": "fuente", "nom": {"es": "Estadísticas del PJN", "en": "Judiciary statistics (PJN)"}, "sub": {"es": "Sentencias, movimiento y trámite por jurisdicción", "en": "Rulings, caseload and proceedings by jurisdiction"}},
         {"id": "csjn", "col": "fuente", "nom": {"es": "Corte Suprema (CSJN)", "en": "Supreme Court (CSJN)"}, "sub": {"es": "Composición, anuarios y presupuesto", "en": "Composition, yearbooks and budget"}},
+        {"id": "guias", "col": "fuente", "nom": {"es": "Guías judiciales provinciales", "en": "Provincial judicial directories"}, "sub": {"es": "Sitios oficiales de los poderes judiciales de cada provincia", "en": "Official websites of each province's judiciary"}},
+        {"id": "tit", "col": "proceso", "nom": {"es": "Carga manual de titulares", "en": "Manual load of judges"}, "sub": {"es": "Una persona corre scraper_jueces_*.py cuando hay cambios", "en": "A person runs scraper_jueces_*.py when there are changes"}},
+        {"id": "titj", "col": "dato", "nom": {"es": "Titulares provinciales", "en": "Provincial judges"}, "sub": {"es": "jueces_provinciales.json", "en": "jueces_provinciales.json"}},
         {"id": "mag", "col": "proceso", "nom": {"es": "Actualización de magistrados", "en": "Judges update"}, "sub": {"es": "03:00: scraper_magistrados.py", "en": "03:00 ART: scraper_magistrados.py"}},
         {"id": "juz", "col": "proceso", "nom": {"es": "Juzgados diario", "en": "Daily courts update"}, "sub": {"es": "03:00: scraper_juzgados_nacional.py, sin el crawl completo", "en": "03:00 ART: scraper_juzgados_nacional.py, without the full crawl"}},
         {"id": "crawl", "col": "proceso", "nom": {"es": "Crawl completo del PJN", "en": "Full PJN crawl"}, "sub": {"es": "Miércoles 02:00: causas y oralidad", "en": "Wednesdays 02:00 ART: cases and oral proceedings"}},
@@ -222,6 +225,7 @@
       ],
       "aristas": [
         ["djus", "mag"], ["mag", "magj"], ["magj", "juz"], ["pjn", "juz"], ["pjn", "crawl"], ["juz", "juzj"],
+        ["guias", "tit"], ["tit", "titj"], ["titj", "juz"],
         ["crawl", "juzj"], ["djus", "refresh"], ["refresh", "djd"], ["djd", "juz"], ["csjn", "vigia"], ["vigia", "aviso"],
         ["csjn", "carga"], ["carga", "csj"], ["magj", "red"], ["red", "redp"], ["magj", "est"], ["csj", "est"],
         ["djd", "est"], ["juzj", "ope"], ["magj", "ope"], ["magj", "fresc"], ["djd", "fresc"], ["csj", "fresc"],
