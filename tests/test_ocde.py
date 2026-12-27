@@ -140,4 +140,4 @@ def test_los_datos_traen_todos_los_sitios_para_las_referencias():
     from fastapi.testclient import TestClient
     import main
     d = TestClient(main.app).get("/ocde.json").json()
-    assert len(d["sitios"]) == 11 and all(s["url"].startswith("https://") for s in d["sitios"])
+    assert len(d["sitios"]) == 12 and all(s["url"].startswith("https://") for s in d["sitios"])

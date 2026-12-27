@@ -16,6 +16,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 SERVICES = {
     "contratos":    os.getenv("CONTRATOS_API_URL",   "https://comprar.ecosistematransparencia.com.ar"),
     "contratos_v2": os.getenv("CONTRATOS_V2_API_URL","https://contratos.ecosistematransparencia.com.ar"),
+    "integridad":   os.getenv("INTEGRIDAD_API_URL",  "https://integridad.ecosistematransparencia.com.ar"),
     "ejecutivo":    os.getenv("EJECUTIVO_API_URL",   "https://jefatura.ecosistematransparencia.com.ar"),
     "justicia":     os.getenv("JUSTICIA_API_URL",    "https://justicia.ecosistematransparencia.com.ar"),
     "diputados":    os.getenv("LEGISTATIVO_API_URL", "https://legislativo.ecosistematransparencia.com.ar"),
@@ -135,6 +136,7 @@ HTML_CONTENT = """<!DOCTYPE html>
   <a href="#judicial">⚖️ Judicial</a>
   <a href="#ddjj">📜 DDJJ</a>
   <a href="#iri">🚦 IRI</a>
+  <a href="#integridad">🔎 Integridad</a>
   <a href="#meaci" class="nav-intl">🌍 Monitor Internacional</a>
   <a href="#autor">👤 Autor</a>
   <a href="#donacion">💛 Donar</a>
@@ -240,6 +242,16 @@ HTML_CONTENT = """<!DOCTYPE html>
 </div>
 
 <div class="poderes" style="margin-bottom:0;">
+  <div class="poder" id="integridad" style="grid-column:1/-1;border-top:3px solid #be185d;">
+    <div class="poder-header" style="background:linear-gradient(135deg,#9d174d,#db2777);color:white;"><span class="icon">🔎</span><div><h3>Integridad en Compras Públicas</h3><p>Metodología iMonitor · datos abiertos de COMPR.AR</p></div></div>
+    <div class="monitor-list">
+      <a class="monitor-item" href="https://integridad.ecosistematransparencia.com.ar" target="_blank" rel="noopener">
+        <span class="mi-icon">🔎</span><div class="mi-info"><div class="mi-title">Monitor de Integridad</div><div class="mi-desc">Indicadores de riesgo por proceso · Red organismo–proveedor · Manual ES/EN</div></div>
+        <span class="mi-status status-live" id="st-integridad">EN VIVO</span>
+      </a>
+    </div>
+  </div>
+
   <div class="poder" id="ajuste" style="grid-column:1/-1;border-top:3px solid #5b2d8e;">
     <div class="poder-header" style="background:linear-gradient(135deg,#3d1e6e,#5b2d8e);color:white;">
       <span class="icon">📊</span>
@@ -497,7 +509,7 @@ async def funcionamiento_json():
     return JSONResponse(json.loads((_BASE_DIR / "funcionamiento.json").read_text(encoding="utf-8")))
 
 
-_INFORME_TTL = 600  # segundos: el informe consulta los 11 sitios y GitHub
+_INFORME_TTL = 600  # segundos: el informe consulta los 12 sitios y GitHub
 _informe_cache = {"t": 0.0, "datos": None}
 _informe_lock = asyncio.Lock()
 _VALIDACION_URL = ("https://api.github.com/repos/Viny2030/Mapa_Transparencia/actions/workflows/"
@@ -519,7 +531,7 @@ def _ultima_validacion() -> dict | None:
 
 
 def _armar_informe() -> dict:
-    """Une la frescura de los 11 sitios y la validación cruzada (GET /api/informe)."""
+    """Une la frescura de los 12 sitios y la validación cruzada (GET /api/informe)."""
     import importlib.util
     from concurrent.futures import ThreadPoolExecutor
     from datetime import datetime, timezone
@@ -561,7 +573,7 @@ async def api_informe():
 
 @app.get("/informe", response_class=HTMLResponse)
 async def informe():
-    """Informe de actualización de los 11 sitios (?lang=en para inglés)."""
+    """Informe de actualización de los 12 sitios (?lang=en para inglés)."""
     return _pagina("informe.html")
 
 
@@ -638,7 +650,7 @@ def servicios():
 
 
 _STATUS_CACHE = {"data": None, "ts": 0.0}
-_STATUS_CACHE_TTL = 30  # segundos — evita golpear a los 11 servicios en cada carga de pagina
+_STATUS_CACHE_TTL = 30  # segundos — evita golpear a los 12 servicios en cada carga de pagina
 
 
 async def _check_one(client: httpx.AsyncClient, nombre: str, url: str) -> tuple[str, dict]:

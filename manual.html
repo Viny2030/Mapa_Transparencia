@@ -102,7 +102,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <tbody>
       <tr><td><span class="capa k0">Portal</span></td><td>Mapa</td><td>Integra todo: enlaza los sitios, muestra su estado en vivo y los indicadores principales. Corre la validación cruzada diaria.</td></tr>
       <tr><td><span class="capa k1">Capa 1</span></td><td>Comprar · Contratos · Jefatura</td><td><strong>Fuentes de contratos y del Ejecutivo.</strong> Toman los datos crudos (Boletín Oficial, COMPR.AR, Tesorería, Mapa del Estado) y los normalizan. Son la base que usan las demás capas.</td></tr>
-      <tr><td><span class="capa k2">Capa 2</span></td><td>Monitor IRI · MEACI · Ajuste</td><td><strong>Análisis transversal.</strong> Cruzan fuentes para producir índices o listas de referencia: el Índice de Riesgo Institucional, la lista de empresas sancionadas internacionalmente y la evolución real del presupuesto.</td></tr>
+      <tr><td><span class="capa k2">Capa 2</span></td><td>Monitor IRI · MEACI · Ajuste · Integridad</td><td><strong>Análisis transversal.</strong> Cruzan fuentes para producir índices o listas de referencia: el Índice de Riesgo Institucional, la lista de empresas sancionadas internacionalmente y la evolución real del presupuesto.</td></tr>
       <tr><td><span class="capa k3">Capa 3</span></td><td>Decla · Justicia</td><td><strong>Patrimonio y Poder Judicial.</strong> Declaraciones juradas de funcionarios, legisladores y jueces, y el funcionamiento del Poder Judicial.</td></tr>
       <tr><td><span class="capa k4">Capa 4</span></td><td>Diputados · Senadores</td><td><strong>Poder Legislativo.</strong> Composición, asistencia, votaciones, productividad y costo de ambas cámaras.</td></tr>
       <tr><td><span class="capa ks">Satélite</span></td><td>Vectores</td><td>Módulo de investigación sobre influencia estatal extranjera (corrupción estratégica). Funciona aparte y está previsto que alimente el IRI.</td></tr>
@@ -140,10 +140,11 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
       <tr><td>8</td><td>Monitor IRI → Senadores</td><td>Datos</td><td>Nómina y participación promedio para el IRI del Senado.</td></tr>
       <tr><td>9</td><td>Monitor IRI → Contratos</td><td>Datos</td><td>Toma las licitaciones 2026 del Boletín Oficial para marcar a los organismos que compran fuera de COMPR.AR (“sin dato de directas”, sin inventar un 0 %). El % de directas de cada organismo sale de las adjudicaciones COMPR.AR 2016-2026 de datos.gob.ar.</td></tr>
       <tr><td>10</td><td>Senadores → Diputados</td><td>Navegación</td><td>Botón “Diputados” en el menú del Senado.</td></tr>
-      <tr><td>11</td><td>Mapa → todos</td><td>Integración</td><td>Enlaza los 11 sitios, chequea su estado en vivo (<code>/status</code>), muestra el IRI global (<code>/iri/*</code>) y los KPIs de MEACI.</td></tr>
+      <tr><td>11</td><td>Mapa → todos</td><td>Integración</td><td>Enlaza los 12 sitios, chequea su estado en vivo (<code>/status</code>), muestra el IRI global (<code>/iri/*</code>) y los KPIs de MEACI.</td></tr>
       <tr><td>12</td><td>Vectores ⇢ Monitor IRI</td><td>Planificado</td><td>Alimentar la dimensión <em>R_Internacional</em> del IRI. Todavía no conectado.</td></tr>
       <tr><td>13</td><td>MEACI ⇢ Monitor IRI</td><td>Planificado</td><td>Aportar alertas internacionales al IRI. Todavía no conectado.</td></tr>
       <tr><td>14</td><td>Mapa → Comprar, Contratos, Monitor IRI, MEACI, Ajuste</td><td>Validación</td><td>La validación cruzada diaria (lun–vie 13:00) compara sus cifras entre sí: ver <a href="#verificacion">cómo se verifican las cifras</a>.</td></tr>
+      <tr><td>16</td><td>Integridad → Contratos, Comprar</td><td>Datos</td><td>Toma las adjudicaciones, licitaciones y pagos TGN que publican para sus perfiles y su indicador de ejecución.</td></tr>
       <tr><td>15</td><td>Alarma de frescura → Diputados, Senadores</td><td>Frescura</td><td>Cada sitio publica en <code>/api/frescura</code> de dónde sale cada dato, qué período cubre y cuándo se cargó. Una alarma diaria lo lee y separa los atrasos técnicos (falló la carga) de los de contenido (la fuente no publicó). Piloto en estos dos sitios; el resto se suma de a uno.</td></tr>
     </tbody>
   </table></div>
@@ -237,6 +238,18 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
       </dl>
     </div>
 
+    <div class="ficha" style="--c:var(--c2)">
+      <h3>🔎 Integridad</h3><span class="capa k2">Capa 2</span>
+      <div class="url"><a href="https://integridad.ecosistematransparencia.com.ar" target="_blank" rel="noopener">integridad.ecosistematransparencia.com.ar</a></div>
+      <dl>
+        <dt>Qué hace</dt><dd>Calcula los indicadores de riesgo de corrupción de la metodología iMonitor sobre cada proceso de compra publicado en COMPR.AR, con la red organismo–proveedor.</dd>
+        <dt>Responde</dt><dd>¿Qué procesos, organismos y proveedores conviene revisar primero?</dd>
+        <dt>Fuentes</dt><dd>Datos abiertos de COMPR.AR · BCRA · Boletín Oficial · APIs de Contratos y Comprar.</dd>
+        <dt>Actualización</dt><dd>Registro diario 09:00 ART; los indicadores se publican a mano cuando la ONC actualiza.</dd>
+        <dt>Conexiones</dt><dd>Toma datos de Contratos y Comprar.</dd>
+      </dl>
+    </div>
+
     <div class="ficha" style="--c:var(--c3)">
       <h3>📜 Decla · DDJJ</h3><span class="capa k3">Capa 3</span>
       <div class="url"><a href="https://decla.ecosistematransparencia.com.ar" target="_blank" rel="noopener">decla.ecosistematransparencia.com.ar</a></div>
@@ -315,7 +328,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   </ol>
   <p>Cada control termina en OK, advertencia o falla. Si hay alguna falla se abre un <em>issue</em> automáticamente en GitHub; el reporte de cada corrida queda en la pestaña <em>Actions</em> del repositorio.</p>
   <h3>Informe de actualización</h3>
-  <p>La página <a href="/informe">Informe de actualización</a> reúne la ficha de datos de los 11 sitios que alimentan el Mapa: de dónde sale cada dato, qué período cubre, cuándo se cargó y si está al día. Se lee en vivo y se guarda 10 minutos. Una alarma diaria revisa lo mismo y abre un <em>issue</em> en GitHub si encuentra un atraso. También revisa los datos de cada sitio en busca de texto mal codificado (acentos ilegibles): un dato puede estar al día y roto.</p>
+  <p>La página <a href="/informe">Informe de actualización</a> reúne la ficha de datos de los 12 sitios que alimentan el Mapa: de dónde sale cada dato, qué período cubre, cuándo se cargó y si está al día. Se lee en vivo y se guarda 10 minutos. Una alarma diaria revisa lo mismo y abre un <em>issue</em> en GitHub si encuentra un atraso. También revisa los datos de cada sitio en busca de texto mal codificado (acentos ilegibles): un dato puede estar al día y roto.</p>
   <ul>
     <li><strong>Falló la actualización:</strong> es un problema técnico y se arregla con código.</li>
     <li><strong>La fuente no publicó datos nuevos:</strong> depende del organismo o de una carga manual.</li>
