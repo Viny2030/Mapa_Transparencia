@@ -74,7 +74,7 @@ def test_grafos_sin_ciclos_y_con_causa_y_resultado():
 
 def test_enlazada_desde_las_dos_portadas():
     principal = (RAIZ / "main.py").read_text(encoding="utf-8")
-    assert 'href="/inferencia"' in principal and 'href="/inferencia?lang=en"' in principal
+    assert 'href="/inferencia"' in principal
     assert '@app.get("/inferencia"' in principal and '@app.get("/inferencia.json")' in principal
     assert 'href="/inferencia?lang=en"' in (RAIZ / "landing_en.html").read_text(encoding="utf-8")
 
