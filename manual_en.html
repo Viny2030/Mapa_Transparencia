@@ -102,7 +102,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <tbody>
       <tr><td><span class="capa k0">Portal</span></td><td>Mapa</td><td>Integrates everything: links the sites, shows their live status and headline indicators. Runs the daily cross-validation.</td></tr>
       <tr><td><span class="capa k1">Layer 1</span></td><td>Comprar · Contratos · Jefatura</td><td><strong>Procurement and Executive sources.</strong> Ingest raw data (Official Gazette, COMPR.AR, Treasury, Mapa del Estado) and normalise it. The base every other layer builds on.</td></tr>
-      <tr><td><span class="capa k2">Layer 2</span></td><td>IRI Monitor · MEACI · Ajuste</td><td><strong>Cross-cutting analysis.</strong> Combine sources into indices or reference lists: the Institutional Risk Index, the list of internationally sanctioned companies and the real-terms evolution of the budget.</td></tr>
+      <tr><td><span class="capa k2">Layer 2</span></td><td>IRI Monitor · MEACI · Ajuste · Integridad</td><td><strong>Cross-cutting analysis.</strong> Combine sources into indices or reference lists: the Institutional Risk Index, the list of internationally sanctioned companies and the real-terms evolution of the budget.</td></tr>
       <tr><td><span class="capa k3">Layer 3</span></td><td>Decla · Justicia</td><td><strong>Assets and Judiciary.</strong> Asset declarations of officials, legislators and judges, and the functioning of the Judiciary.</td></tr>
       <tr><td><span class="capa k4">Layer 4</span></td><td>Deputies · Senators</td><td><strong>Legislative branch.</strong> Composition, attendance, votes, productivity and cost of both chambers.</td></tr>
       <tr><td><span class="capa ks">Satellite</span></td><td>Vectores</td><td>Research module on foreign state influence (strategic corruption). Runs separately and is planned to feed the IRI.</td></tr>
@@ -140,10 +140,11 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
       <tr><td>8</td><td>IRI Monitor → Senators</td><td>Data</td><td>Roster and average participation for the Senate's IRI.</td></tr>
       <tr><td>9</td><td>IRI Monitor → Contratos</td><td>Data</td><td>Pulls 2026 Official Gazette tenders to flag agencies that buy outside COMPR.AR (“no direct-award data”, never a made-up 0%). Each agency's direct-award % comes from the 2016-2026 COMPR.AR awards on datos.gob.ar.</td></tr>
       <tr><td>10</td><td>Senators → Deputies</td><td>Navigation</td><td>“Deputies” button in the Senate menu.</td></tr>
-      <tr><td>11</td><td>Mapa → all</td><td>Integration</td><td>Links the 11 sites, checks their live status (<code>/status</code>), shows the global IRI (<code>/iri/*</code>) and MEACI KPIs.</td></tr>
+      <tr><td>11</td><td>Mapa → all</td><td>Integration</td><td>Links the 12 sites, checks their live status (<code>/status</code>), shows the global IRI (<code>/iri/*</code>) and MEACI KPIs.</td></tr>
       <tr><td>12</td><td>Vectores ⇢ IRI Monitor</td><td>Planned</td><td>Feed the IRI's <em>R_International</em> dimension. Not connected yet.</td></tr>
       <tr><td>13</td><td>MEACI ⇢ IRI Monitor</td><td>Planned</td><td>Contribute international alerts to the IRI. Not connected yet.</td></tr>
       <tr><td>14</td><td>Mapa → Comprar, Contratos, IRI Monitor, MEACI, Ajuste</td><td>Validation</td><td>The daily cross-validation (Mon–Fri 13:00) compares their figures with each other: see <a href="#verificacion">how figures are verified</a>.</td></tr>
+      <tr><td>16</td><td>Integridad → Contratos, Comprar</td><td>Data</td><td>Pulls the awards, tenders and Treasury payments they publish, for its profiles and execution indicator.</td></tr>
       <tr><td>15</td><td>Freshness alarm → Deputies, Senators</td><td>Freshness</td><td>Each site publishes at <code>/api/frescura</code> where each data point comes from, which period it covers and when it was loaded. A daily alarm reads it and separates technical delays (loading failed) from content delays (the source did not publish). Piloted on these two sites; the rest join one at a time.</td></tr>
     </tbody>
   </table></div>
@@ -237,6 +238,18 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
       </dl>
     </div>
 
+    <div class="ficha" style="--c:var(--c2)">
+      <h3>🔎 Integridad</h3><span class="capa k2">Layer 2</span>
+      <div class="url"><a href="https://integridad.ecosistematransparencia.com.ar" target="_blank" rel="noopener">integridad.ecosistematransparencia.com.ar</a></div>
+      <dl>
+        <dt>What it does</dt><dd>Computes iMonitor corruption-risk indicators for every procurement process published on COMPR.AR, with the agency–supplier network.</dd>
+        <dt>Answers</dt><dd>Which processes, agencies and suppliers should be reviewed first?</dd>
+        <dt>Sources</dt><dd>COMPR.AR open data · Central Bank · Official Gazette · Contratos and Comprar APIs.</dd>
+        <dt>Updates</dt><dd>Daily record 09:00 ART; indicators are published manually when the ONC updates.</dd>
+        <dt>Connections</dt><dd>Pulls data from Contratos and Comprar.</dd>
+      </dl>
+    </div>
+
     <div class="ficha" style="--c:var(--c3)">
       <h3>📜 Decla · Asset declarations</h3><span class="capa k3">Layer 3</span>
       <div class="url"><a href="https://decla.ecosistematransparencia.com.ar" target="_blank" rel="noopener">decla.ecosistematransparencia.com.ar</a></div>
@@ -315,7 +328,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   </ol>
   <p>Each check ends as OK, warning or failure. Any failure automatically opens a GitHub issue; every run's report is in the repository's <em>Actions</em> tab.</p>
   <h3>Update report</h3>
-  <p>The <a href="/informe?lang=en">update report</a> page gathers the data sheet of the 11 sites that feed the Mapa: where each figure comes from, which period it covers, when it was loaded and whether it is up to date. It is read live and kept for 10 minutes. A daily alarm checks the same thing and opens a GitHub issue if it finds a delay. It also scans each site's data for badly encoded text (unreadable accents): a figure can be up to date and still broken.</p>
+  <p>The <a href="/informe?lang=en">update report</a> page gathers the data sheet of the 12 sites that feed the Mapa: where each figure comes from, which period it covers, when it was loaded and whether it is up to date. It is read live and kept for 10 minutes. A daily alarm checks the same thing and opens a GitHub issue if it finds a delay. It also scans each site's data for badly encoded text (unreadable accents): a figure can be up to date and still broken.</p>
   <ul>
     <li><strong>Update failed:</strong> a technical problem, fixed with code.</li>
     <li><strong>The source published nothing new:</strong> it depends on the agency or on a manual upload.</li>

@@ -3,6 +3,7 @@
   "sitios": [
     {"id": "comprar",      "nombre": "COMPRAR",                "url": "https://comprar.ecosistematransparencia.com.ar/", "codificacion": ["api/reportes", "api/licitaciones/datos"]},
     {"id": "contratos",    "nombre": "CONTRATOS",              "url": "https://contratos.ecosistematransparencia.com.ar/", "codificacion": ["api/organismos/lista", "api/proveedores?top=100"]},
+    {"id": "integridad",   "nombre": "INTEGRIDAD",             "url": "https://integridad.ecosistematransparencia.com.ar/", "codificacion": ["api/onc/organismos?limit=100"]},
     {"id": "jefatura",     "nombre": "JEFATURA",               "url": "https://jefatura.ecosistematransparencia.com.ar/", "codificacion": ["api/contratos", "api/alertas"]},
     {"id": "monitor",      "nombre": "MONITOR IRI",            "url": "https://monitor.ecosistematransparencia.com.ar/", "codificacion": ["datos", "grafo?top=10"]},
     {"id": "meaci",        "nombre": "MEACI",                  "url": "https://meaci.ecosistematransparencia.com.ar/", "codificacion": ["api/casos", "api/empresas"]},

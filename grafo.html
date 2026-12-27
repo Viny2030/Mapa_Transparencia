@@ -95,7 +95,7 @@ const CAPAS = {
 const NODOS = [
   {id:'mapa',capa:0,x:500,y:52,nom:'Mapa',sub:{es:'Portal',en:'Portal'},url:`https://mapa.${D}`,
    desc:{es:'Portada que reúne los monitores, muestra su estado en vivo y los indicadores principales.',en:'Home page that gathers every monitor, shows its live status and headline indicators.'},
-   fuentes:{es:['Estado de los 11 sitios (/status)','Monitor IRI (proxy /iri/*)','KPIs de MEACI'],en:['Status of the 11 sites (/status)','IRI Monitor (proxy /iri/*)','MEACI KPIs']},
+   fuentes:{es:['Estado de los 12 sitios (/status)','Monitor IRI (proxy /iri/*)','KPIs de MEACI'],en:['Status of the 12 sites (/status)','IRI Monitor (proxy /iri/*)','MEACI KPIs']},
    act:{es:'En vivo (caché 30 s). Validación cruzada diaria lun–vie 13:00 ART.',en:'Live (30 s cache). Daily cross-validation Mon–Fri 13:00 ART.'}},
 
   {id:'comprar',capa:1,x:150,y:190,nom:'Comprar',sub:{es:'Contratos v1',en:'Contracts v1'},url:`https://comprar.${D}`,
@@ -123,6 +123,11 @@ const NODOS = [
    desc:{es:'Presupuesto 2023→2026 en nominal, real (IPC) y USD constantes; decretos y decisiones administrativas que lo modifican.',en:'2023→2026 budget in nominal, real (CPI) and constant USD terms; decrees and administrative decisions that modify it.'},
    fuentes:{es:['Presupuesto Abierto / MECON','Boletín Oficial (DA y DNU)','BCRA (IPC y tipo de cambio)'],en:['Open Budget / MECON','Official Gazette (DA & DNU)','Central Bank (CPI & FX)']},
    act:{es:'BORA 03:00, presupuesto 08:00, auditoría propia de cifras 10:30 ART.',en:'BORA 03:00, budget 08:00, own figure audit 10:30 ART.'}},
+
+  {id:'integridad',capa:2,x:390,y:540,nom:'Integridad',sub:{es:'Indicadores iMonitor',en:'iMonitor indicators'},url:`https://integridad.${D}`,
+   desc:{es:'Indicadores de riesgo de corrupción de la metodología iMonitor sobre cada proceso de compra de COMPR.AR, y red organismo–proveedor.',en:'iMonitor corruption-risk indicators for every COMPR.AR procurement process, plus the agency–supplier network.'},
+   fuentes:{es:['COMPR.AR — convocatorias y adjudicaciones (datos abiertos)','BCRA (tipo de cambio)','Boletín Oficial (CUIT)','APIs de Contratos y Comprar'],en:['COMPR.AR — calls and awards (open data)','Central Bank (FX)','Official Gazette (tax IDs)','Contratos and Comprar APIs']},
+   act:{es:'Registro diario 09:00 ART. Los indicadores se publican a mano cuando la ONC actualiza.',en:'Daily record 09:00 ART. Indicators are published manually when the ONC updates.'}},
 
   {id:'decla',capa:3,x:630,y:300,nom:'Decla',sub:{es:'DDJJ patrimoniales',en:'Asset declarations'},url:`https://decla.${D}`,
    desc:{es:'Declaraciones juradas de funcionarios, legisladores y jueces: evolución patrimonial en USD, IVPI, opacidad, fuga y 12 indicadores internacionales.',en:'Asset declarations of officials, legislators and judges: wealth evolution in USD, IVPI, opacity, offshore and 12 international indicators.'},
@@ -162,6 +167,8 @@ const ARISTAS = [
   ['jefatura','meaci','cruce',{es:'Consulta en vivo la lista de CUIT sancionadas de MEACI (caché 6 h) para marcar proveedores.',en:'Queries MEACI\'s sanctioned-CUIT list live (6 h cache) to flag suppliers.'}],
   ['comprar','meaci','cruce',{es:'Cruza CUIT de proveedores contra las sancionadas de MEACI y controla que MEACI esté disponible.',en:'Checks supplier CUITs against MEACI\'s sanctioned list and that MEACI is reachable.'}],
   ['contratos','meaci','cruce',{es:'Cruza CUIT de proveedores contra las sancionadas de MEACI (/api/cruce-cuits-bulk).',en:'Checks supplier CUITs against MEACI\'s sanctioned list (/api/cruce-cuits-bulk).'}],
+  ['integridad','contratos','datos',{es:'Toma las adjudicaciones que publica Contratos.',en:'Pulls the awards published by Contratos.'}],
+  ['integridad','comprar','datos',{es:'Toma las licitaciones y pagos TGN que publica Comprar.',en:'Pulls the tenders and Treasury payments published by Comprar.'}],
   ['decla','contratos','cruce',{es:'Cruce de conflicto de interés: CUIT de funcionarios y sus sociedades × adjudicaciones del BORA.',en:'Conflict-of-interest check: officials\' CUITs and their companies × BORA awards.'}, -75],
   ['monitor','justicia','datos',{es:'Toma magistrados y vacantes: la tasa de vacancia es el riesgo operativo de cada cámara.',en:'Pulls judges and vacancies: the vacancy rate is each court’s operational risk.'}],
   ['monitor','legislativo','datos',{es:'Toma bloques y KPIs reales de la HCDN.',en:'Pulls blocs and real HCDN KPIs.'}],
@@ -176,8 +183,8 @@ const ARISTAS = [
    : (n.id === 'comprar' || n.id === 'contratos') ? {es:'Enlace y estado en vivo. La validación cruzada diaria (lun–vie 13:00) compara Comprar y Contratos día por día y peso por peso.',en:'Link and live status. The daily cross-validation (Mon–Fri 13:00) compares Comprar and Contratos day by day, to the peso.'}
    : n.id === 'ajuste'  ? {es:'Enlace y estado en vivo. La validación cruzada diaria lee el resultado de la auditoría de cifras de Ajuste.',en:'Link and live status. The daily cross-validation reads the result of Ajuste\'s own figure audit.'}
    : {es:'Enlace y estado en vivo del sitio.',en:'Link and live status of the site.'}]),
-  ...[['f_bora',['comprar','contratos','jefatura','ajuste']],['f_comprar',['comprar','contratos','jefatura','decla','monitor']],['f_tgn',['comprar','contratos']],
-      ['f_mde',['jefatura']],['f_mecon',['ajuste','legislativo','senadores']],['f_bcra',['ajuste','decla']],['f_oa',['decla']],['f_jus',['justicia','decla']],
+  ...[['f_bora',['comprar','contratos','jefatura','ajuste','integridad']],['f_comprar',['comprar','contratos','jefatura','decla','monitor','integridad']],['f_tgn',['comprar','contratos']],
+      ['f_mde',['jefatura']],['f_mecon',['ajuste','legislativo','senadores']],['f_bcra',['ajuste','decla','integridad']],['f_oa',['decla']],['f_jus',['justicia','decla']],
       ['f_hcdn',['legislativo']],['f_senado',['senadores']],['f_ocde',['meaci']]]
      .flatMap(([f, ds]) => ds.map(d => [f, d, 'fuente', {es:'Fuente oficial',en:'Official source'}])),
 ];
@@ -276,7 +283,7 @@ function visible(tipoOId) {
   return true;
 }
 function aplicar() {
-  svg.setAttribute('viewBox', `0 0 1000 ${chkF.checked ? 700 : 530}`);
+  svg.setAttribute('viewBox', `0 0 1000 ${chkF.checked ? 700 : 580}`);
   for (const {n, g} of nodosEl) g.style.display = n.fuente && !chkF.checked ? 'none' : '';
   const vecinos = new Set(seleccion ? [seleccion] : []);
   for (const e of aristasEl) {
