@@ -16,8 +16,8 @@
 | GET | `/` | Landing page (ES) |
 | GET | `/en` | Landing page (EN) |
 | GET | `/health` | Health check |
-| GET | `/servicios` | List of the 11 monitored sites (id + URL) |
-| GET | `/status` | Live ping of all 11 sites (30s cache) |
+| GET | `/servicios` | List of the 12 monitored sites (id + URL) |
+| GET | `/status` | Live ping of all 12 sites (30s cache) |
 | GET | `/api/informe` | Aggregated freshness report + latest cross-validation run (600s cache) |
 | GET | `/informe` | HTML view of `/api/informe` |
 | GET | `/funcionamiento` / `/funcionamiento.json` | Per-site "fuente → proceso → dato → salida" documentation |

@@ -19,7 +19,7 @@
 
 ### ¿Qué es esto?
 
-**Mapa de Transparencia** es una plataforma de monitoreo algorítmico del Estado argentino en tiempo real. Centraliza **11 monitores independientes** que cubren los tres poderes del Estado — Ejecutivo, Legislativo y Judicial — más un índice compuesto de riesgo institucional (IRI) y el Monitor de Ajuste Presupuestario (MAP), desarrollados específicamente para detectar patrones de corrupción, licuación y recorte en datos públicos.
+**Mapa de Transparencia** es una plataforma de monitoreo algorítmico del Estado argentino en tiempo real. Centraliza **12 monitores independientes** que cubren los tres poderes del Estado — Ejecutivo, Legislativo y Judicial — más un índice compuesto de riesgo institucional (IRI) y el Monitor de Ajuste Presupuestario (MAP), desarrollados específicamente para detectar patrones de corrupción, licuación y recorte en datos públicos.
 
 El proyecto es de código abierto, académico y sin fines de lucro. Todos los datos provienen de fuentes oficiales del Estado argentino (JGM, COMPR.AR, BORA, Magistratura del Poder Judicial, Presupuesto Abierto — Ministerio de Economía).
 
@@ -38,7 +38,7 @@ Todos los componentes son **reglas explícitas**, no modelos entrenados. Si a un
 
 ### Los sitios, organizados en capas
 
-El ecosistema tiene **11 sitios** ordenados en capas según qué tan cerca están del dato original (más el proyecto Integridad, que audita fuentes y accesibilidad pero todavía no está enlazado a este hub). Detalle completo, conexiones entre sitios y ficha de cada uno en el **[Manual](https://mapa.ecosistematransparencia.com.ar/manual)** y el **[grafo de relaciones](https://mapa.ecosistematransparencia.com.ar/grafo)**.
+El ecosistema tiene **12 sitios** ordenados en capas según qué tan cerca están del dato original. Detalle completo, conexiones entre sitios y ficha de cada uno en el **[Manual](https://mapa.ecosistematransparencia.com.ar/manual)** y el **[grafo de relaciones](https://mapa.ecosistematransparencia.com.ar/grafo)**.
 
 | Capa | Sitio | Qué hace | Fuente principal |
 |---|---|---|---|
@@ -49,6 +49,7 @@ El ecosistema tiene **11 sitios** ordenados en capas según qué tan cerca está
 | 2 · Análisis transversal | [Monitor IRI](https://monitor.ecosistematransparencia.com.ar) | Índice de Riesgo Institucional por organismo | Justicia · Diputados · Senadores · COMPR.AR |
 | 2 · Análisis transversal | [MEACI](https://meaci.ecosistematransparencia.com.ar) | Empresas sancionadas en casos internacionales de corrupción | OCDE · DOJ · SFO · PNF |
 | 2 · Análisis transversal | [Ajuste](https://ajuste.ecosistematransparencia.com.ar) | Ajuste presupuestario (MAP) nominal, real y en USD | Presupuesto Abierto · MECON · BCRA · BORA |
+| 2 · Análisis transversal | [Integridad](https://integridad.ecosistematransparencia.com.ar) | Indicadores iMonitor de riesgo en cada proceso de compra | COMPR.AR · BCRA · BORA |
 | 3 · Patrimonio y Justicia | [Decla](https://decla.ecosistematransparencia.com.ar) | Declaraciones juradas patrimoniales, IVPI, conflicto de interés | Oficina Anticorrupción · BCRA |
 | 3 · Patrimonio y Justicia | [Justicia](https://justicia.ecosistematransparencia.com.ar) | Monitor Judicial: CSJN, Magistratura, juzgados | datos.jus.gob.ar · CSJN · PJN |
 | 4 · Poder Legislativo | [Diputados](https://legislativo.ecosistematransparencia.com.ar) | Monitor Legislativo de la Cámara de Diputados | HCDN |
@@ -91,7 +92,7 @@ Publicaciones en *Journal of Financial Crime* (Emerald Publishing).
 
 ### What is this?
 
-**Transparency Map** is a real-time algorithmic monitoring platform for the Argentine State. It centralizes **11 independent monitors** covering all three branches of government — Executive, Legislative, and Judicial — plus a composite Institutional Risk Index (IRI) and the Budget Adjustment Monitor (MAP), specifically designed to detect corruption patterns, inflation erosion, and real spending cuts in public data.
+**Transparency Map** is a real-time algorithmic monitoring platform for the Argentine State. It centralizes **12 independent monitors** covering all three branches of government — Executive, Legislative, and Judicial — plus a composite Institutional Risk Index (IRI) and the Budget Adjustment Monitor (MAP), specifically designed to detect corruption patterns, inflation erosion, and real spending cuts in public data.
 
 The project is open source, academic, and non-profit. All data comes from official Argentine government sources (JGM, COMPR.AR, BORA, Judiciary Council, Open Budget — Ministry of Economy).
 
@@ -110,7 +111,7 @@ All components are **explicit rules**, not trained models. When a unit lacks a c
 
 ### The sites, organised in layers
 
-The ecosystem has **11 sites** arranged in layers by how close they are to the original data (plus the separate Integridad project, which audits sources and accessibility but is not yet linked into this hub). Full details, the connections between sites and a profile of each in the **[Manual](https://mapa.ecosistematransparencia.com.ar/en/manual)** and the **[relationship graph](https://mapa.ecosistematransparencia.com.ar/grafo?lang=en)**.
+The ecosystem has **12 sites** arranged in layers by how close they are to the original data. Full details, the connections between sites and a profile of each in the **[Manual](https://mapa.ecosistematransparencia.com.ar/en/manual)** and the **[relationship graph](https://mapa.ecosistematransparencia.com.ar/grafo?lang=en)**.
 
 | Layer | Site | What it does | Primary source |
 |---|---|---|---|
@@ -121,6 +122,7 @@ The ecosystem has **11 sites** arranged in layers by how close they are to the o
 | 2 · Cross-cutting analysis | [IRI Monitor](https://monitor.ecosistematransparencia.com.ar) | Institutional Risk Index per agency | Judiciary · Deputies · Senators · COMPR.AR |
 | 2 · Cross-cutting analysis | [MEACI](https://meaci.ecosistematransparencia.com.ar) | Companies sanctioned in international corruption cases | OECD · DOJ · SFO · PNF |
 | 2 · Cross-cutting analysis | [Ajuste](https://ajuste.ecosistematransparencia.com.ar) | Budget adjustment (MAP) in nominal, real and USD terms | Open Budget · MECON · BCRA · BORA |
+| 2 · Cross-cutting analysis | [Integridad](https://integridad.ecosistematransparencia.com.ar) | iMonitor risk indicators for every procurement process | COMPR.AR · BCRA · BORA |
 | 3 · Assets & Judiciary | [Decla](https://decla.ecosistematransparencia.com.ar) | Asset declarations, IVPI, conflicts of interest | Anti-Corruption Office · BCRA |
 | 3 · Assets & Judiciary | [Justicia](https://justicia.ecosistematransparencia.com.ar) | Judicial monitor: Supreme Court, Judicial Council, courts | datos.jus.gob.ar · CSJN · PJN |
 | 4 · Legislative branch | [Deputies](https://legislativo.ecosistematransparencia.com.ar) | Chamber of Deputies legislative monitor | HCDN |
