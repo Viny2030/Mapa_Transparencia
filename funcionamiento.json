@@ -365,6 +365,26 @@
         ["sync", "estado"], ["sync", "fresc"], ["meaci", "lici"], ["ia", "lici"],
         ["marco", "lici"], ["marco", "pmarco"], ["excel", "red"], ["red", "redp"]
       ]
+    },
+    "integridad": {
+      "nombre": {"es":"Integridad","en":"Integrity"},
+      "url": "https://integridad.ecosistematransparencia.com.ar/",
+      "nodos": [
+        {"id":"onc","col":"fuente","nom":{"es":"Datos abiertos de COMPR.AR","en":"COMPR.AR open data"},"sub":{"es":"Convocatorias y adjudicaciones (ONC)","en":"Calls and awards (ONC)"}},
+        {"id":"bcra","col":"fuente","nom":{"es":"Tipo de cambio BCRA","en":"BCRA exchange rate"},"sub":{"es":"Montos en moneda extranjera","en":"Foreign-currency amounts"}},
+        {"id":"fer","col":"fuente","nom":{"es":"Feriados nacionales","en":"National holidays"},"sub":{"es":"Para contar días hábiles","en":"To count working days"}},
+        {"id":"bora","col":"fuente","nom":{"es":"Boletín Oficial","en":"Official Gazette"},"sub":{"es":"CUIT de proveedores en los avisos","en":"Supplier tax IDs in notices"}},
+        {"id":"eco","col":"fuente","nom":{"es":"contratos. y comprar.","en":"contratos. and comprar."},"sub":{"es":"APIs del ecosistema","en":"Ecosystem APIs"}},
+        {"id":"pub","col":"proceso","nom":{"es":"Publicación de indicadores","en":"Indicator publication"},"sub":{"es":"Manual: python -m tareas.publicar_onc","en":"Manual: python -m tareas.publicar_onc"}},
+        {"id":"diario","col":"proceso","nom":{"es":"Registro diario","en":"Daily record"},"sub":{"es":"09:00: forma de las fuentes y CUIT pendientes","en":"09:00 ART: source schemas and pending tax IDs"}},
+        {"id":"calc","col":"proceso","nom":{"es":"Cálculo de indicadores y redes","en":"Indicator and network computation"},"sub":{"es":"6 de los 11 de D2.2","en":"6 of the 11 in D2.2"}},
+        {"id":"base","col":"dato","nom":{"es":"Base PostgreSQL","en":"PostgreSQL database"},"sub":{"es":"Indicadores ya calculados","en":"Precomputed indicators"}},
+        {"id":"hist","col":"dato","nom":{"es":"Históricos del repositorio","en":"Repository history files"},"sub":{"es":"cuits_bora.csv y esquemas_fuentes.jsonl","en":"cuits_bora.csv and esquemas_fuentes.jsonl"}},
+        {"id":"tab","col":"salida","nom":{"es":"Tablero","en":"Dashboard"},"sub":{"es":"Resumen, procesos, organismos, proveedores y Benford","en":"Summary, processes, agencies, suppliers and Benford"}},
+        {"id":"graf","col":"salida","nom":{"es":"Grafos","en":"Graphs"},"sub":{"es":"Organismo–proveedor, correlaciones y flujo","en":"Agency–supplier, correlations and data flow"}},
+        {"id":"api","col":"salida","nom":{"es":"API pública","en":"Public API"},"sub":{"es":"/api/onc/*","en":"/api/onc/*"}}
+      ],
+      "aristas": [["onc","pub"],["bcra","pub"],["fer","pub"],["pub","calc"],["calc","base"],["bora","diario"],["onc","diario"],["eco","diario"],["diario","hist"],["hist","calc"],["base","tab"],["base","graf"],["base","api"],["eco","api"]]
     }
   }
 }
