@@ -309,6 +309,7 @@
         {"id": "bcra", "col": "fuente", "nom": {"es": "BCRA", "en": "BCRA"}, "sub": {"es": "Tipo de cambio mayorista y series monetarias", "en": "Wholesale exchange rate and monetary series"}},
         {"id": "argd", "col": "fuente", "nom": {"es": "ArgentinaDatos", "en": "ArgentinaDatos"}, "sub": {"es": "Inflación mensual y dólar oficial", "en": "Monthly inflation and official dollar"}},
         {"id": "deis", "col": "fuente", "nom": {"es": "DEIS y SNIC", "en": "DEIS and SNIC"}, "sub": {"es": "Salud y Seguridad: mortalidad y suicidios", "en": "Health and Security: mortality and suicides"}},
+        {"id": "series", "col": "fuente", "nom": {"es": "Series de Tiempo", "en": "Time Series API"}, "sub": {"es": "datos.gob.ar: IPC del INDEC, control y respaldo", "en": "datos.gob.ar: INDEC CPI, cross-check and backup"}},
         {"id": "pres", "col": "proceso", "nom": {"es": "Actualización del presupuesto", "en": "Budget update"}, "sub": {"es": "Diario 08:00: reemplaza 2026; carga 2023 si falta", "en": "Daily 08:00 ART: replaces 2026; loads 2023 if missing"}},
         {"id": "disc", "col": "proceso", "nom": {"es": "Descubrimiento de normas", "en": "Rule discovery"}, "sub": {"es": "Diario 03:00: busca DA de los últimos 30 días", "en": "Daily 03:00 ART: looks for decisions from the last 30 days"}},
         {"id": "acum", "col": "proceso", "nom": {"es": "Acumulación de normas", "en": "Rule accumulation"}, "sub": {"es": "Después de cada búsqueda: agrega y nunca borra", "en": "After each search: adds and never deletes"}},
@@ -331,7 +332,7 @@
         ["mecon", "pres"], ["pres", "dpres"], ["bora", "disc"], ["disc", "acum"],
         ["acum", "ddas"], ["bcra", "macro"], ["argd", "macro"], ["macro", "dmac"],
         ["deis", "soc"], ["soc", "dsoc"], ["api", "verif"], ["verif", "dver"],
-        ["dpres", "mapa"], ["dpres", "panel"], ["dmac", "panel"], ["bcra", "panel"], ["dpres", "api"],
+        ["dpres", "mapa"], ["dpres", "panel"], ["dmac", "panel"], ["bcra", "panel"], ["series", "panel"], ["dpres", "api"],
         ["dmac", "api"], ["dsoc", "impa"], ["ddas", "norm"], ["dpres", "fresc"],
         ["dmac", "fresc"], ["dsoc", "fresc"], ["dver", "fresc"]
       ]
