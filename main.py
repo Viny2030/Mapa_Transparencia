@@ -146,10 +146,6 @@ HTML_CONTENT = """<!DOCTYPE html>
   <a href="/informe">📅 Informe de actualización</a>
   <a href="/inferencia">🔬 Inferencia causal</a>
   <a href="/ocde">🌐 Argentina ante la OCDE</a>
-  <a href="/funcionamiento?lang=en" lang="en">⚙️ How each site works</a>
-  <a href="/informe?lang=en" lang="en">📅 Update report</a>
-  <a href="/inferencia?lang=en" lang="en">🔬 Causal inference</a>
-  <a href="/ocde?lang=en" lang="en">🌐 Argentina and the OECD</a>
   <a href="/docs">🔧 API</a>
   <a href="/en">🇺🇸 English</a>
 </nav>
@@ -294,7 +290,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         <span class="mi-icon">🔍</span>
         <div class="mi-info">
           <div class="mi-title">MEACI · Monitor de Casos MJR Internacionales</div>
-          <div class="mi-desc">Cruza casos de corrupción internacional (DOJ · SFO · PNF) con contrataciones públicas argentinas (COMPR.AR) y registro AFIP</div>
+          <div class="mi-desc">Cruza casos de corrupción internacional (DOJ · SFO · PNF) con contrataciones públicas argentinas (COMPR.AR) y los CUIT de sus filiales locales</div>
         </div>
         <span class="mi-status status-live" id="st-meaci">EN VIVO</span>
       </a>
