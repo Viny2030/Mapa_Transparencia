@@ -202,8 +202,10 @@
         {"id": "pjn", "col": "fuente", "nom": {"es": "Estadísticas del PJN", "en": "Judiciary statistics (PJN)"}, "sub": {"es": "Sentencias, movimiento y trámite por jurisdicción", "en": "Rulings, caseload and proceedings by jurisdiction"}},
         {"id": "csjn", "col": "fuente", "nom": {"es": "Corte Suprema (CSJN)", "en": "Supreme Court (CSJN)"}, "sub": {"es": "Composición, anuarios y presupuesto", "en": "Composition, yearbooks and budget"}},
         {"id": "guias", "col": "fuente", "nom": {"es": "Guías judiciales provinciales", "en": "Provincial judicial directories"}, "sub": {"es": "Sitios oficiales de los poderes judiciales de cada provincia", "en": "Official websites of each province's judiciary"}},
+        {"id": "geoapi", "col": "fuente", "nom": {"es": "Georef (datos.gob.ar)", "en": "Georef (datos.gob.ar)"}, "sub": {"es": "Departamento y coordenadas de cada ciudad", "en": "Department and coordinates of each city"}},
         {"id": "tit", "col": "proceso", "nom": {"es": "Carga manual de titulares", "en": "Manual load of judges"}, "sub": {"es": "Una persona corre scraper_jueces_*.py cuando hay cambios", "en": "A person runs scraper_jueces_*.py when there are changes"}},
         {"id": "titj", "col": "dato", "nom": {"es": "Titulares provinciales", "en": "Provincial judges"}, "sub": {"es": "jueces_provinciales.json", "en": "jueces_provinciales.json"}},
+        {"id": "geo", "col": "proceso", "nom": {"es": "Ubicación de juzgados", "en": "Court locations"}, "sub": {"es": "Una persona corre georef.py cuando aparece una ciudad nueva", "en": "A person runs georef.py when a new city appears"}},
         {"id": "mag", "col": "proceso", "nom": {"es": "Actualización de magistrados", "en": "Judges update"}, "sub": {"es": "03:00: scraper_magistrados.py", "en": "03:00 ART: scraper_magistrados.py"}},
         {"id": "juz", "col": "proceso", "nom": {"es": "Juzgados diario", "en": "Daily courts update"}, "sub": {"es": "03:00: scraper_juzgados_nacional.py, sin el crawl completo", "en": "03:00 ART: scraper_juzgados_nacional.py, without the full crawl"}},
         {"id": "crawl", "col": "proceso", "nom": {"es": "Crawl completo del PJN", "en": "Full PJN crawl"}, "sub": {"es": "Miércoles 02:00: causas y oralidad", "en": "Wednesdays 02:00 ART: cases and oral proceedings"}},
@@ -214,6 +216,7 @@
         {"id": "tests", "col": "proceso", "nom": {"es": "Tests diarios", "en": "Daily tests"}, "sub": {"es": "03:00: controlan el código", "en": "03:00 ART: check the code"}},
         {"id": "magj", "col": "dato", "nom": {"es": "Magistrados y vacantes", "en": "Judges and vacancies"}, "sub": {"es": "magistrados.json, vacantes.json, renuncias.json y designaciones.json", "en": "magistrados.json, vacantes.json, renuncias.json and designaciones.json"}},
         {"id": "juzj", "col": "dato", "nom": {"es": "Juzgados", "en": "Courts"}, "sub": {"es": "juzgados_nacional.json y .csv", "en": "juzgados_nacional.json and .csv"}},
+        {"id": "geoj", "col": "dato", "nom": {"es": "Localidades ubicadas", "en": "Located cities"}, "sub": {"es": "georef_localidades.json", "en": "georef_localidades.json"}},
         {"id": "djd", "col": "dato", "nom": {"es": "Datasets descargados", "en": "Downloaded datasets"}, "sub": {"es": "Carpeta datos_jus/", "en": "datos_jus/ folder"}},
         {"id": "csj", "col": "dato", "nom": {"es": "Datos de la Corte", "en": "Supreme Court data"}, "sub": {"es": "datos_csjn.json", "en": "datos_csjn.json"}},
         {"id": "est", "col": "salida", "nom": {"es": "Corte, Consejo, indicadores y candidatos", "en": "Court, Council, indicators and candidates"}, "sub": {"es": "Tableros estratégicos", "en": "Strategic dashboards"}},
@@ -229,7 +232,8 @@
         ["crawl", "juzj"], ["djus", "refresh"], ["refresh", "djd"], ["djd", "juz"], ["csjn", "vigia"], ["vigia", "aviso"],
         ["csjn", "carga"], ["carga", "csj"], ["magj", "red"], ["red", "redp"], ["magj", "est"], ["csj", "est"],
         ["djd", "est"], ["juzj", "ope"], ["magj", "ope"], ["magj", "fresc"], ["djd", "fresc"], ["csj", "fresc"],
-        ["magj", "api"], ["tests", "est"]
+        ["magj", "api"], ["tests", "est"],
+        ["geoapi", "geo"], ["juzj", "geo"], ["geo", "geoj"], ["geoj", "ope"]
       ]
     },
     "corrupcion": {
