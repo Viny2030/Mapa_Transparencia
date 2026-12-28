@@ -15,3 +15,8 @@ def test_la_nomina_de_jefatura_tiene_los_dos_enlaces():
 def test_textos_en_dos_idiomas():
     for clave in ("bajar", "subir", "subirayuda"):
         assert len(re.findall(rf"\b{clave}: '[^']+'", HTML.split("const t = k")[0])) == 2
+
+
+def test_los_datos_de_cada_sitio_se_traducen_en_ingles():
+    for campo in ("d.dato", "d.nota", "d.fuente", "d.periodo", "d.frecuencia"):
+        assert f"esc(tr({campo})" in HTML
