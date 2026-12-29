@@ -23,7 +23,7 @@
         {"id": "sd", "col": "proceso", "nom": {"es": "Scraper Detalle", "en": "Detail scraper"}, "sub": {"es": "Todos los días 01:00: monto, CUIT y razón social", "en": "Daily 01:00 ART: amount, CUIT and supplier name"}},
         {"id": "nom", "col": "proceso", "nom": {"es": "Nómina desde CSV", "en": "Roster from CSV"}, "sub": {"es": "Al subir un CSV a nomina/", "en": "When a CSV is uploaded to nomina/"}},
         {"id": "md", "col": "proceso", "nom": {"es": "Monitor Diario PEN", "en": "Daily PEN Monitor"}, "sub": {"es": "Lunes a viernes 09:00: genera los JSON del portal", "en": "Weekdays 09:00 ART: builds the portal's JSON files"}},
-        {"id": "cr", "col": "proceso", "nom": {"es": "Generador de Cruces PEN", "en": "PEN cross-check generator"}, "sub": {"es": "Todos los días 02:00: CUIL = CUIT, apellido, multi-organismo", "en": "Daily 02:00 ART: CUIL = CUIT, surname, multi-body"}},
+        {"id": "cr", "col": "proceso", "nom": {"es": "Generador de Cruces PEN", "en": "PEN cross-check generator"}, "sub": {"es": "Todos los días 02:00: CUIL = CUIT y multi-organismo; el apellido solo se cuenta", "en": "Daily 02:00 ART: CUIL = CUIT and multi-body; surname matches only counted"}},
         {"id": "ps", "col": "proceso", "nom": {"es": "Presupuesto y SIGEN", "en": "Budget and SIGEN"}, "sub": {"es": "Lunes 07:30", "en": "Mondays 07:30 ART"}},
         {"id": "ts", "col": "proceso", "nom": {"es": "Tests diarios y cobertura", "en": "Daily tests and coverage"}, "sub": {"es": "Controlan el sitio publicado y la cobertura de montos", "en": "Check the live site and amount coverage"}},
 
