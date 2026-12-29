@@ -283,14 +283,14 @@ HTML_CONTENT = """<!DOCTYPE html>
   <div class="poder poder-intl" id="meaci" style="grid-column:1/-1;border-top:3px solid #c0392b;">
     <div class="poder-header">
       <span class="icon">🌍</span>
-      <div><h3>Monitor Internacional de Anticorrupción (MEACI)</h3><p>OCDE · DOJ · SFO · PNF · Presencia Argentina · Actualización semanal</p></div>
+      <div><h3>Monitor Internacional de Anticorrupción (MEACI)</h3><p>OCDE · DOJ · SFO · PNF · Presencia Argentina · Casos de carga manual</p></div>
     </div>
     <div class="monitor-list">
       <a class="monitor-item" href="https://meaci.ecosistematransparencia.com.ar" target="_blank" rel="noopener">
         <span class="mi-icon">🔍</span>
         <div class="mi-info">
           <div class="mi-title">MEACI · Monitor de Casos MJR Internacionales</div>
-          <div class="mi-desc">Cruza casos de corrupción internacional (DOJ · SFO · PNF) con contrataciones públicas argentinas (COMPR.AR) y los CUIT de sus filiales locales</div>
+          <div class="mi-desc">Casos de corrupción internacional (DOJ · SFO · PNF) y presencia en Argentina de las empresas involucradas, con el CUIT de sus filiales. Una presencia no implica un contrato público detectado</div>
         </div>
         <span class="mi-status status-live" id="st-meaci">EN VIVO</span>
       </a>
