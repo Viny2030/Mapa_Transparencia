@@ -65,7 +65,7 @@ Components are expressed on a 0–100 scale and combined with fixed weights. The
 
 Scores are labelled low below 30, medium from 30 to 59.9 and high from 60; units with a single component are never labelled high. Scores should be compared only within the same branch and with the same components available.
 
-As of 20 December 2026, the platform covers 143 units: 34 with three components, 11 with two, 86 with one and 12 with none. No unit has all four. For the 77 Executive agencies with a score, the IRI equals their share of direct awards.
+As of 29 December 2026, the platform covers 140 units: 11 with two components, 116 with one and 13 with none. No unit has three or four. Figures before 21 December 2026 showed more components per unit because judicial components derived from the vacancy rate, which did not measure finances or data quality, were still counted. For the 77 Executive agencies with a score, the IRI equals their share of direct awards.
 
 ---
 

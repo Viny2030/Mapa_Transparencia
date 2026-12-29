@@ -29,43 +29,56 @@
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/iri/resumen` | Global IRI summary + breakdown by area |
-| GET | `/iri/datos` | IRI score for every organism (143 total) |
+| GET | `/iri/datos` | IRI score for every organism (140 on 29 December 2026) |
 | GET | `/iri/top-riesgo` | Top N highest-risk organisms (`?n=`) |
 
 **Example — GET /iri/resumen:**
 ```json
 {
   "global": {
-    "total_organismos": 146,
-    "iri_promedio_global": 40.38,
-    "iri_max": 97.86,
-    "iri_min": 0.19,
-    "alto_riesgo": 5,
-    "medio_riesgo": 80,
+    "total_organismos": 140,
+    "iri_promedio_global": 37.81,
+    "iri_max": 100.0,
+    "iri_min": 0.0,
+    "alto_riesgo": 0,
+    "medio_riesgo": 75,
     "dato_parcial": 29,
-    "bajo_riesgo": 49,
-    "datos_actualizados": "2026-12-13T01:59:37"
+    "bajo_riesgo": 52,
+    "sin_datos": 13,
+    "datos_actualizados": "2026-12-29T17:58:00"
   },
   "por_area": [
-    { "Area": "Poder Judicial — Nacional", "organismos": 6, "iri_promedio": 59.72, "iri_max": 97.86 }
-  ]
+    {
+      "Area": "Poder Judicial — Nacional",
+      "organismos": 6,
+      "iri_promedio": 49.58,
+      "iri_max": 100.0
+    }
+  ],
+  "fuentes_de_datos": {
+    "justicia/magistrados.json": 30,
+    "monitor_legistativo/api/bloques": 10,
+    "senadores/reporte_partido_senado CSV": 8
+  }
 }
 ```
 
 **Example — GET /iri/top-riesgo:**
 ```json
 {
-  "n": 10,
+  "n": 1,
   "organismos": [
     {
       "Organismo": "Cámara Nacional de Apelaciones en las Relaciones de Consumo",
       "Area": "Poder Judicial — Nacional",
-      "Riesgo Financiero": 100.0,
+      "Riesgo Financiero": "",
       "Riesgo Contratación": "",
       "Riesgo Operativo": 100.0,
-      "Riesgo Datos": 90.0,
-      "IRI (Score)": 97.86,
-      "Estado": "🔴 ALTO"
+      "Riesgo Datos": "",
+      "IRI (Score)": 100.0,
+      "Fuente": "justicia/magistrados.json",
+      "Estado": "🟡 MEDIO (dato parcial)",
+      "Componentes con dato": 1
     }
   ]
 }
