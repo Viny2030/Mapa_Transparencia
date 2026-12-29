@@ -33,3 +33,11 @@ def test_no_promete_exclusividad_ni_contratos_que_no_se_detectan():
     assert "only platform" not in EN.lower()
     assert "continue operating in the Argentine state" not in EN
     assert "still operating in the Argentine state" not in EN
+
+
+def test_meaci_no_dice_cruzar_con_contrataciones_ni_actualizarse_solo():
+    # Los casos se cargan a mano (ficha de frescura de MEACI)
+    assert "con contrataciones públicas argentinas" not in ES
+    assert "cross-references sanctioned companies with Argentine procurement data" not in EN
+    assert "Updated weekly via automated scrapers" not in EN
+    assert "Presencia Argentina · Actualización semanal" not in ES
