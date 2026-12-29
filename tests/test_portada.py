@@ -26,3 +26,10 @@ def test_el_monto_anunciado_no_figura_como_dolares_de_2024():
     # USD 24,7 mil millones es la suma nominal de lo anunciado; en USD de 2024 la OCDE da 33,7
     assert "USD sanctions (2024)" not in EN
     assert "Sanciones totales 2024" not in ES
+
+
+def test_no_promete_exclusividad_ni_contratos_que_no_se_detectan():
+    # MEACI muestra presencia en Argentina; eso no es un contrato detectado
+    assert "only platform" not in EN.lower()
+    assert "continue operating in the Argentine state" not in EN
+    assert "still operating in the Argentine state" not in EN
