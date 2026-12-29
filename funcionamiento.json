@@ -346,7 +346,7 @@
         {"id": "tgn", "col": "fuente", "nom": {"es": "TGN", "en": "National Treasury"}, "sub": {"es": "Presupuesto Abierto: pagado por organismo, sin CUIT", "en": "Open Budget: paid per agency, no tax ID"}},
         {"id": "meaci", "col": "fuente", "nom": {"es": "MEACI", "en": "MEACI"}, "sub": {"es": "Sanciones internacionales por CUIT", "en": "International sanctions by tax ID"}},
         {"id": "ia", "col": "fuente", "nom": {"es": "Claude (IA)", "en": "Claude (AI)"}, "sub": {"es": "Segunda opinión a pedido; no cambia el puntaje", "en": "Second opinion on request; does not change the score"}},
-        {"id": "rep", "col": "proceso", "nom": {"es": "Reporte diario", "en": "Daily report"}, "sub": {"es": "Lun a vie 08:30 y 12:30: corre en un equipo en Argentina", "en": "Mon-Fri 08:30 and 12:30 ART: runs on a computer in Argentina"}},
+        {"id": "rep", "col": "proceso", "nom": {"es": "Reporte diario", "en": "Daily report"}, "sub": {"es": "Lun a vie 00:30, 02:30, 08:30 y 12:30, en un equipo en Argentina", "en": "Mon-Fri 00:30, 02:30, 08:30, 12:30 ART, on a computer in Argentina"}},
         {"id": "ext", "col": "proceso", "nom": {"es": "Extracción de avisos", "en": "Notice extraction"}, "sub": {"es": "Proveedor, CUIT y monto de cada adjudicación", "en": "Supplier, tax ID and amount of each award"}},
         {"id": "cruce", "col": "proceso", "nom": {"es": "Cruce entre fuentes", "en": "Source cross-check"}, "sub": {"es": "BORA → Comprar → TGN, por nombre del organismo", "en": "BORA → Comprar → Treasury, by agency name"}},
         {"id": "riesgo", "col": "proceso", "nom": {"es": "Matriz de riesgo", "en": "Risk matrix"}, "sub": {"es": "Calcula el riesgo licitatorio de cada aviso", "en": "Computes the tender risk of each notice"}},
