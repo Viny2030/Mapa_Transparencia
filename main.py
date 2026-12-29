@@ -299,7 +299,7 @@ HTML_CONTENT = """<!DOCTYPE html>
       <div class="meaci-kpi"><div class="meaci-kpi-num">31</div><div class="meaci-kpi-label">Casos MJR (2008–2026)</div></div>
       <div class="meaci-kpi"><div class="meaci-kpi-num">73</div><div class="meaci-kpi-label">Resoluciones totales</div></div>
       <div class="meaci-kpi"><div class="meaci-kpi-num">15</div><div class="meaci-kpi-label">Con presencia en AR</div></div>
-      <div class="meaci-kpi"><div class="meaci-kpi-num">USD 24.7B</div><div class="meaci-kpi-label">Sanciones totales 2024</div></div>
+      <div class="meaci-kpi"><div class="meaci-kpi-num">USD 24.7B</div><div class="meaci-kpi-label">Sanciones anunciadas (nominal)</div></div>
     </div>
   </div>
 </div>
