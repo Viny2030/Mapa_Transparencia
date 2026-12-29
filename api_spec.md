@@ -30,7 +30,7 @@
 |---|---|---|
 | GET | `/iri/resumen` | Global IRI summary + breakdown by area |
 | GET | `/iri/datos` | IRI score for every organism (140 on 29 December 2026) |
-| GET | `/iri/top-riesgo` | Top N highest-risk organisms (`?n=`) |
+| GET | `/iri/top-riesgo` | Top N per component, no mixed ranking: judicial vacancies, direct awards, Legislature (`?n=`) |
 
 **Example — GET /iri/resumen:**
 ```json
@@ -67,20 +67,56 @@
 ```json
 {
   "n": 1,
-  "organismos": [
-    {
-      "Organismo": "Cámara Nacional de Apelaciones en las Relaciones de Consumo",
-      "Area": "Poder Judicial — Nacional",
-      "Riesgo Financiero": "",
-      "Riesgo Contratación": "",
-      "Riesgo Operativo": 100.0,
-      "Riesgo Datos": "",
-      "IRI (Score)": 100.0,
-      "Fuente": "justicia/magistrados.json",
-      "Estado": "🟡 MEDIO (dato parcial)",
-      "Componentes con dato": 1
+  "listas": {
+    "vacancia": {
+      "componente": "Riesgo Operativo",
+      "organismos": [
+        {
+          "Organismo": "Cámara Nacional de Apelaciones en las Relaciones de Consumo",
+          "Area": "Poder Judicial — Nacional",
+          "Riesgo Financiero": "",
+          "Riesgo Contratación": "",
+          "Riesgo Operativo": 100.0,
+          "Riesgo Datos": "",
+          "IRI (Score)": 100.0,
+          "Estado": "🟡 MEDIO (dato parcial)",
+          "Fuente": "justicia/magistrados.json"
+        }
+      ]
+    },
+    "contratacion": {
+      "componente": "Riesgo Contratación",
+      "organismos": [
+        {
+          "Organismo": "609 - Instituto Nacional de Vitivinicultura",
+          "Area": "Administración Central",
+          "Riesgo Financiero": "",
+          "Riesgo Contratación": 92.2,
+          "Riesgo Operativo": "",
+          "Riesgo Datos": "",
+          "IRI (Score)": 92.2,
+          "Estado": "🟡 MEDIO (dato parcial)",
+          "Fuente": "monitor_contratos · COMPR.AR 2025-2026: 103 procedimientos, 95 directas · principal proveedor: 41.7 % del monto · BORA 2026: sin adjudicaciones publicadas"
+        }
+      ]
+    },
+    "legislativo": {
+      "componente": "Riesgo Operativo",
+      "organismos": [
+        {
+          "Organismo": "Bloque PROVINCIAS UNIDAS",
+          "Area": "Poder Legislativo",
+          "Riesgo Financiero": 0.3,
+          "Riesgo Contratación": "",
+          "Riesgo Operativo": 39.1,
+          "Riesgo Datos": "",
+          "IRI (Score)": 14.41,
+          "Estado": "🟢 BAJO",
+          "Fuente": "monitor_legistativo/api/bloques"
+        }
+      ]
     }
-  ]
+  }
 }
 ```
 
