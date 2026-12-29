@@ -86,10 +86,22 @@ def revisar_codificacion(sitio: dict, get=_get) -> list[dict]:
     return alarmas
 
 
-def revisar_sitio(sitio: dict, get=_get) -> dict:
+def espera_conocida(sitio: dict, fila: dict, hoy: str) -> dict | None:
+    """Espera anotada en sitios.json: el mismo dato, con el mismo período, antes de «hasta».
+
+    Si la fuente publica un período nuevo o pasa la fecha, la alarma vuelve sola.
+    """
+    for e in sitio.get("esperas", []):
+        if e["dato"] == fila["dato"] and e["periodo"] == fila["periodo"] and hoy <= e["hasta"]:
+            return e
+    return None
+
+
+def revisar_sitio(sitio: dict, get=_get, hoy: str | None = None) -> dict:
     base = sitio["url"].rstrip("/")
     res = {"id": sitio["id"], "nombre": sitio["nombre"], "url": sitio["url"],
-           "responde": False, "con_ficha": False, "tecnicas": [], "contenido": [], "al_dia": 0}
+           "responde": False, "con_ficha": False, "tecnicas": [], "contenido": [], "conocidas": [], "al_dia": 0}
+    hoy = hoy or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     status, ctype, cuerpo = get(base + "/api/frescura")
     if status == 200 and "json" in ctype:
@@ -107,7 +119,11 @@ def revisar_sitio(sitio: dict, get=_get) -> dict:
                 if d.get("estado") == "atrasado_tecnico":
                     res["tecnicas"].append(fila)
                 elif d.get("estado") == "atrasado_contenido":
-                    res["contenido"].append(fila)
+                    espera = espera_conocida(sitio, fila, hoy)
+                    if espera:
+                        res["conocidas"].append({**fila, "nota": espera["motivo"], "hasta": espera["hasta"]})
+                    else:
+                        res["contenido"].append(fila)
                 else:
                     res["al_dia"] += 1
             res["tecnicas"] += revisar_codificacion(sitio, get)
@@ -151,6 +167,11 @@ def informe_md(resultados: list[dict], ahora: str) -> str:
             lin.append(f"| [{r['nombre']}]({r['url']}) | {f['dato']} | {per} | {f.get('fuente') or '—'} | {f.get('nota') or '—'} |")
     else:
         lin.append("Ninguna.")
+    conocidas = [(r, f) for r in resultados for f in r.get("conocidas", [])]
+    if conocidas:
+        lin += ["", "## Esperas conocidas (no cuentan como alarma)", ""]
+        lin += [f"- {r['nombre']}: {f['dato']}, {f['periodo']}. {f['nota']} Vuelve a avisar después del {f['hasta']}."
+                for r, f in conocidas]
     sin = [r["nombre"] for r in resultados if r["responde"] and not r["con_ficha"]]
     if sin:
         lin += ["", f"Sitios sin `/api/frescura` (solo se controla que respondan): {', '.join(sin)}."]

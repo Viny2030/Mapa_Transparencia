@@ -11,7 +11,9 @@
     {"id": "decla",        "nombre": "DECLA",                  "url": "https://decla.ecosistematransparencia.com.ar/", "codificacion": ["api/scoring", "api/indicadores/ranking"]},
     {"id": "justicia",     "nombre": "JUSTICIA",               "url": "https://justicia.ecosistematransparencia.com.ar/", "codificacion": ["estrategico/api/vacancia", "operativo/api/camaras"]},
     {"id": "legislativo",  "nombre": "LEGISLATIVO",            "url": "https://legislativo.ecosistematransparencia.com.ar/", "codificacion": ["api/diputados", "api/bloques"]},
-    {"id": "senadores",    "nombre": "SENADORES",              "url": "https://senadores.ecosistematransparencia.com.ar/", "codificacion": ["senado/senadores", "senado/red-votos"]},
+    {"id": "senadores",    "nombre": "SENADORES",              "url": "https://senadores.ecosistematransparencia.com.ar/", "codificacion": ["senado/senadores", "senado/red-votos"],
+     "esperas": [{"dato": "Dieta de los senadores (recibo oficial)", "periodo": "recibo de Enero 2026", "hasta": "2027-03-31",
+                  "motivo": "El Senado no publicó un recibo posterior."}]},
     {"id": "corrupcion",   "nombre": "CORRUPCIÓN ESTRATÉGICA", "url": "https://estrategica.ecosistematransparencia.com.ar/", "codificacion": ["api/vectores"]}
   ]
 }
