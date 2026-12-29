@@ -93,3 +93,19 @@ def test_una_direccion_de_datos_que_falla_tambien_avisa():
 def test_todos_los_sitios_tienen_datos_para_revisar():
     with open(fc.SITIOS, encoding="utf-8") as f:
         assert all(s.get("codificacion") for s in json.load(f)["sitios"])
+
+
+def test_espera_conocida_no_alarma_hasta_que_cambia_el_periodo_o_vence():
+    sitio = dict(SITIO_DATOS, esperas=[{"dato": "Dieta", "periodo": "recibo A", "hasta": "2027-03-31", "motivo": "m"}])
+
+    def revisar(periodo, hoy):
+        ficha = {"formato": "frescura/1", "datos": [{"dato": "Dieta", "periodo": periodo, "estado": "atrasado_contenido"}]}
+        return fc.revisar_sitio(sitio, hoy=hoy, get=fake_get({
+            "https://d.example/api/frescura": (200, "application/json", json.dumps(ficha).encode()),
+            "https://d.example/api/bloques": (200, "application/json", b"[]")}))
+
+    r = revisar("recibo A", "2027-03-31")
+    assert r["contenido"] == [] and len(r["conocidas"]) == 1
+    assert "Esperas conocidas" in fc.informe_md([r], "hoy")
+    assert len(revisar("recibo B", "2027-01-01")["contenido"]) == 1
+    assert len(revisar("recibo A", "2027-04-01")["contenido"]) == 1
