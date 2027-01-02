@@ -57,7 +57,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 <body>
 <header>
   <h1>📖 Manual del Ecosistema de Transparencia</h1>
-  <p>Las capas, los 12 sitios y cómo se conectan entre sí · Versión 1.2 · diciembre 2026</p>
+  <p>Las capas, los 12 sitios y cómo se conectan entre sí · Versión 1.3 · enero 2027</p>
   <nav>
     <a href="/">🗺️ Portada</a>
     <a href="/grafo">🕸️ Grafo interactivo</a>
@@ -101,7 +101,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <div class="tabla"><table>
     <thead><tr><th>Capa</th><th>Sitios</th><th>Rol</th></tr></thead>
     <tbody>
-      <tr><td><span class="capa k0">Portal</span></td><td>Mapa</td><td>Integra todo: enlaza los sitios, muestra su estado en vivo y los indicadores principales. Corre la validación cruzada diaria.</td></tr>
+      <tr><td><span class="capa k0">Portal</span></td><td>Mapa</td><td>Integra todo: enlaza los sitios, muestra su estado en vivo y los indicadores principales. Corre la validación cruzada diaria y publica las señales de obra pública y compras.</td></tr>
       <tr><td><span class="capa k1">Capa 1</span></td><td>Comprar · Contratos · Jefatura</td><td><strong>Fuentes de contratos y del Ejecutivo.</strong> Toman los datos crudos (Boletín Oficial, COMPR.AR, Tesorería, Mapa del Estado) y los normalizan. Son la base que usan las demás capas.</td></tr>
       <tr><td><span class="capa k2">Capa 2</span></td><td>Monitor IRI · MEACI · Ajuste · Integridad</td><td><strong>Análisis transversal.</strong> Cruzan fuentes para producir índices o listas de referencia: el Índice de Riesgo Institucional, la lista de empresas sancionadas internacionalmente y la evolución real del presupuesto.</td></tr>
       <tr><td><span class="capa k3">Capa 3</span></td><td>Decla · Justicia</td><td><strong>Patrimonio y Poder Judicial.</strong> Declaraciones juradas de funcionarios, legisladores y jueces, y el funcionamiento del Poder Judicial.</td></tr>
@@ -160,10 +160,10 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
       <h3>🗺️ Mapa de Transparencia</h3><span class="capa k0">Portal</span>
       <div class="url"><a href="https://mapa.ecosistematransparencia.com.ar" target="_blank" rel="noopener">mapa.ecosistematransparencia.com.ar</a></div>
       <dl>
-        <dt>Qué hace</dt><dd>Portada del ecosistema: reúne los monitores por poder del Estado, muestra si cada sitio está en línea y presenta el IRI global y los KPIs de MEACI.</dd>
+        <dt>Qué hace</dt><dd>Portada del ecosistema: reúne los monitores por poder del Estado, muestra si cada sitio está en línea y presenta el IRI global y los KPIs de MEACI. Publica además las señales de competencia en <a href="/contratar">obra pública</a> y el tablero de <a href="/compras">compras</a>.</dd>
         <dt>Responde</dt><dd>¿Qué monitores hay y cuáles están funcionando? ¿Cuál es el nivel de riesgo institucional global?</dd>
-        <dt>Datos</dt><dd>Los propios sitios del ecosistema (estado en vivo, caché de 30 s).</dd>
-        <dt>Actualización</dt><dd>En vivo. Validación cruzada de cifras lun–vie 13:00 ART.</dd>
+        <dt>Datos</dt><dd>Los propios sitios del ecosistema (estado en vivo, caché de 30 s) · CONTRAT.AR y COMPR.AR (datos.gob.ar), para obra pública y compras.</dd>
+        <dt>Actualización</dt><dd>En vivo. Validación cruzada de cifras lun–vie 13:00 ART. Obra pública: lunes. Compras: día 2 de cada mes.</dd>
       </dl>
     </div>
 
@@ -449,6 +449,8 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li>Son señales para revisar: <strong>no prueban colusión</strong> y no forman parte del IRI.</li>
   </ul>
   <p>La página <a href="/compras">Compras</a> muestra tres indicadores por organismo sobre las compras de bienes y servicios en COMPR.AR de los últimos tres ejercicios: el porcentaje de contratación directa, el porcentaje de licitaciones y concursos que gana un mismo proveedor y las adjudicaciones que superan en más de 20 % el monto estimado. No se combinan en un puntaje ni ordenan a los organismos. El archivo no informa ofertas perdedoras, así que ahí no se mide oferente único ni rotación.</p>
+  <p>Las dos páginas explican cómo <a href="https://www.argentina.gob.ar/defensadelacompetencia/presentar-una-denuncia-por-conductas-anticompetitivas" target="_blank" rel="noopener">denunciar un posible acuerdo entre oferentes</a> ante la Autoridad Nacional de la Competencia. La obra pública se recalcula los lunes y las compras el día 2 de cada mes; cada cambio se revisa antes de publicar.</p>
+  <p>El recorrido de los datos está en el <a href="/funcionamiento?sitio=mapa">grafo de funcionamiento del Mapa</a>.</p>
 </section>
 
 <section id="limitaciones">
@@ -461,6 +463,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><strong>Riesgo de contratación del IRI:</strong> el % de directas se calcula sólo para organismos con 20 procedimientos o más en COMPR.AR; los que compran fuera de COMPR.AR figuran “sin dato de directas”.</li>
     <li><strong>Horarios distintos:</strong> Comprar procesa el Boletín a las 08:30 y Contratos a las 09:30; entre esos horarios Contratos todavía no muestra las adjudicaciones del día. La validación cruzada corre a las 13:00, cuando ambos ya terminaron.</li>
     <li><strong>Integraciones planificadas:</strong> MEACI y Vectores todavía no alimentan el IRI.</li>
+    <li><strong>Obra pública y compras:</strong> la mayoría de los procesos de CONTRAT.AR son de 2017 a 2023; COMPR.AR no informa ofertas perdedoras, y la escala de su monto estimado (dividido por 100) se dedujo de los datos, sin documentación que la confirme.</li>
   </ul>
 </section>
 
@@ -469,6 +472,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Boletín Oficial de la República Argentina. La 3.ª sección publica avisos de contrataciones y adjudicaciones.</td></tr>
     <tr><th>COMPR.AR</th><td>Sistema electrónico de compras y contrataciones de la Administración Pública Nacional.</td></tr>
+    <tr><th>CONTRAT.AR</th><td>Sistema electrónico de contratación de obra pública de la Administración Pública Nacional.</td></tr>
     <tr><th>TGN</th><td>Tesorería General de la Nación: registra los pagos efectivos a proveedores.</td></tr>
     <tr><th>CUIT</th><td>Clave Única de Identificación Tributaria; identifica a empresas y personas en los cruces.</td></tr>
     <tr><th>IRI</th><td>Índice de Riesgo Institucional: score 0–100 por organismo que combina riesgo financiero, de contratación, operativo y de datos.</td></tr>

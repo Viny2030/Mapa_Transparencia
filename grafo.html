@@ -74,7 +74,7 @@ svg{width:100%;height:auto;display:block}
   <aside class="panel" id="panel"></aside>
 </div>
 <div class="tip" id="tip"></div>
-<p class="pie" id="t-pie">Relevado del código de los repositorios el 06/11/2026. Las líneas punteadas largas son integraciones planificadas que todavía no están conectadas.</p>
+<p class="pie" id="t-pie">Relevado del código de los repositorios el 06/11/2026; las fuentes de obra pública y compras del Mapa, el 02/01/2027. Las líneas punteadas largas son integraciones planificadas que todavía no están conectadas.</p>
 
 <script>
 const LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
@@ -94,9 +94,9 @@ const CAPAS = {
 
 const NODOS = [
   {id:'mapa',capa:0,x:500,y:52,nom:'Mapa',sub:{es:'Portal',en:'Portal'},url:`https://mapa.${D}`,
-   desc:{es:'Portada que reúne los monitores, muestra su estado en vivo y los indicadores principales.',en:'Home page that gathers every monitor, shows its live status and headline indicators.'},
-   fuentes:{es:['Estado de los 12 sitios (/status)','Monitor IRI (proxy /iri/*)','KPIs de MEACI'],en:['Status of the 12 sites (/status)','IRI Monitor (proxy /iri/*)','MEACI KPIs']},
-   act:{es:'En vivo (caché 30 s). Validación cruzada diaria lun–vie 13:00 ART.',en:'Live (30 s cache). Daily cross-validation Mon–Fri 13:00 ART.'}},
+   desc:{es:'Portada que reúne los monitores, muestra su estado en vivo y los indicadores principales. Publica además las señales de competencia en obra pública (/contratar) y el tablero de compras (/compras).',en:'Home page that gathers every monitor, shows its live status and headline indicators. It also publishes competition signals in public works (/contratar) and the procurement dashboard (/compras).'},
+   fuentes:{es:['Estado de los 12 sitios (/status)','Monitor IRI (proxy /iri/*)','KPIs de MEACI','CONTRAT.AR (datos.gob.ar)','COMPR.AR — convocatorias y adjudicaciones (datos.gob.ar)'],en:['Status of the 12 sites (/status)','IRI Monitor (proxy /iri/*)','MEACI KPIs','CONTRAT.AR (datos.gob.ar)','COMPR.AR — calls and awards (datos.gob.ar)']},
+   act:{es:'En vivo (caché 30 s). Validación cruzada diaria lun–vie 13:00 ART. Obra pública se recalcula los lunes y compras el día 2 de cada mes, con revisión antes de publicar.',en:'Live (30 s cache). Daily cross-validation Mon–Fri 13:00 ART. Public works is recalculated on Mondays and procurement on the 2nd of each month, reviewed before publishing.'}},
 
   {id:'comprar',capa:1,x:150,y:190,nom:'Comprar',sub:{es:'Contratos v1',en:'Contracts v1'},url:`https://comprar.${D}`,
    desc:{es:'Adjudicaciones del Boletín Oficial cruzadas con COMPR.AR y pagos de la TGN; detecta transferencias regresivas (Teoría de Fenómenos Corruptivos).',en:'Official Gazette awards cross-checked with COMPR.AR and Treasury (TGN) payments; flags regressive transfers (Corruptive Phenomena Theory).'},
@@ -156,7 +156,7 @@ const NODOS = [
 // Dos filas de fuentes, ordenadas aprox. por la columna de los sitios que alimentan.
 const FUENTES = [
   ['f_bora','BORA',75,615],['f_comprar','COMPR.AR',190,615],['f_tgn','TGN',290,615],['f_mecon',{es:'MECON / Presupuesto',en:'MECON / Budget'},430,615],
-  ['f_bcra','BCRA',560,615],['f_oa',{es:'OA · DDJJ',en:'OA · Declarations'},675,615],['f_hcdn','HCDN',800,615],
+  ['f_bcra','BCRA',560,615],['f_oa',{es:'OA · DDJJ',en:'OA · Declarations'},675,615],['f_hcdn','HCDN',800,615],['f_contratar','CONTRAT.AR',920,615],
   ['f_mde',{es:'Mapa del Estado',en:'Mapa del Estado'},110,665],['f_ocde',{es:'OCDE · DOJ · SFO · PNF',en:'OECD · DOJ · SFO · PNF'},330,665],
   ['f_jus',{es:'CSJN · PJN · datos.jus',en:'CSJN · PJN · datos.jus'},590,665],['f_senado',{es:'Senado · ArgentinaDatos',en:'Senate · ArgentinaDatos'},845,665],
 ].map(([id,nom,x,y]) => ({id,capa:'f',x,y,nom,fuente:true}));
@@ -183,9 +183,9 @@ const ARISTAS = [
    : (n.id === 'comprar' || n.id === 'contratos') ? {es:'Enlace y estado en vivo. La validación cruzada diaria (lun–vie 13:00) compara Comprar y Contratos día por día y peso por peso.',en:'Link and live status. The daily cross-validation (Mon–Fri 13:00) compares Comprar and Contratos day by day, to the peso.'}
    : n.id === 'ajuste'  ? {es:'Enlace y estado en vivo. La validación cruzada diaria lee el resultado de la auditoría de cifras de Ajuste.',en:'Link and live status. The daily cross-validation reads the result of Ajuste\'s own figure audit.'}
    : {es:'Enlace y estado en vivo del sitio.',en:'Link and live status of the site.'}]),
-  ...[['f_bora',['comprar','contratos','jefatura','ajuste','integridad']],['f_comprar',['comprar','contratos','jefatura','decla','monitor','integridad']],['f_tgn',['comprar','contratos']],
+  ...[['f_bora',['comprar','contratos','jefatura','ajuste','integridad']],['f_comprar',['comprar','contratos','jefatura','decla','monitor','integridad','mapa']],['f_tgn',['comprar','contratos']],
       ['f_mde',['jefatura']],['f_mecon',['ajuste','legislativo','senadores']],['f_bcra',['ajuste','decla','integridad']],['f_oa',['decla']],['f_jus',['justicia','decla']],
-      ['f_hcdn',['legislativo']],['f_senado',['senadores']],['f_ocde',['meaci']]]
+      ['f_contratar',['mapa']],['f_hcdn',['legislativo']],['f_senado',['senadores']],['f_ocde',['meaci']]]
      .flatMap(([f, ds]) => ds.map(d => [f, d, 'fuente', {es:'Fuente oficial',en:'Official source'}])),
 ];
 
@@ -195,7 +195,7 @@ const TXT = {
   sub:{es:'Cada nodo es un sitio; cada línea, un intercambio real de datos encontrado en el código. Hacé clic en un sitio para ver su ficha.',en:'Each node is a site; each line is a real data exchange found in the code. Click a site to see its profile.'},
   portada:{es:'🗺️ Portada',en:'🗺️ Home'}, manual:{es:'📖 Manual',en:'📖 Manual'}, idioma:{es:'🇺🇸 English',en:'🇦🇷 Español'},
   fuentes:{es:'Mostrar fuentes oficiales',en:'Show official sources'}, mapa:{es:'Mostrar integración del Mapa',en:'Show Mapa integration'},
-  pie:{es:'Relevado del código de los repositorios el 06/11/2026. Las líneas punteadas largas son integraciones planificadas que todavía no están conectadas.',en:'Surveyed from the repositories\' code on 2026-11-06. Long-dashed lines are planned integrations not yet connected.'},
+  pie:{es:'Relevado del código de los repositorios el 06/11/2026; las fuentes de obra pública y compras del Mapa, el 02/01/2027. Las líneas punteadas largas son integraciones planificadas que todavía no están conectadas.',en:'Surveyed from the repositories\' code on 2026-11-06; the Mapa\'s public works and procurement sources, on 2027-01-02. Long-dashed lines are planned integrations not yet connected.'},
   ayuda:{es:'Hacé clic en un sitio para ver qué hace, de dónde toma los datos y con quién se conecta.',en:'Click a site to see what it does, where its data comes from and what it connects to.'},
   leyenda:{es:'Leyenda',en:'Legend'}, l_datos:{es:'Intercambio de datos',en:'Data exchange'}, l_cruce:{es:'Cruce de CUIT',en:'CUIT cross-check'},
   l_nav:{es:'Navegación',en:'Navigation'}, l_plan:{es:'Planificado',en:'Planned'}, l_mapa:{es:'Integración del Mapa',en:'Mapa integration'}, l_fuente:{es:'Fuente oficial',en:'Official source'},

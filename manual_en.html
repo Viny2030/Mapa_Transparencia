@@ -57,7 +57,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 <body>
 <header>
   <h1>📖 Transparency Ecosystem Manual</h1>
-  <p>The layers, the 12 sites and how they connect · Version 1.2 · December 2026</p>
+  <p>The layers, the 12 sites and how they connect · Version 1.3 · January 2027</p>
   <nav>
     <a href="/en">🗺️ Home</a>
     <a href="/grafo?lang=en">🕸️ Interactive graph</a>
@@ -101,7 +101,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <div class="tabla"><table>
     <thead><tr><th>Layer</th><th>Sites</th><th>Role</th></tr></thead>
     <tbody>
-      <tr><td><span class="capa k0">Portal</span></td><td>Mapa</td><td>Integrates everything: links the sites, shows their live status and headline indicators. Runs the daily cross-validation.</td></tr>
+      <tr><td><span class="capa k0">Portal</span></td><td>Mapa</td><td>Integrates everything: links the sites, shows their live status and headline indicators. Runs the daily cross-validation and publishes the public works and procurement signals.</td></tr>
       <tr><td><span class="capa k1">Layer 1</span></td><td>Comprar · Contratos · Jefatura</td><td><strong>Procurement and Executive sources.</strong> Ingest raw data (Official Gazette, COMPR.AR, Treasury, Mapa del Estado) and normalise it. The base every other layer builds on.</td></tr>
       <tr><td><span class="capa k2">Layer 2</span></td><td>IRI Monitor · MEACI · Ajuste · Integridad</td><td><strong>Cross-cutting analysis.</strong> Combine sources into indices or reference lists: the Institutional Risk Index, the list of internationally sanctioned companies and the real-terms evolution of the budget.</td></tr>
       <tr><td><span class="capa k3">Layer 3</span></td><td>Decla · Justicia</td><td><strong>Assets and Judiciary.</strong> Asset declarations of officials, legislators and judges, and the functioning of the Judiciary.</td></tr>
@@ -160,10 +160,10 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
       <h3>🗺️ Transparency Map</h3><span class="capa k0">Portal</span>
       <div class="url"><a href="https://mapa.ecosistematransparencia.com.ar/en" target="_blank" rel="noopener">mapa.ecosistematransparencia.com.ar</a></div>
       <dl>
-        <dt>What it does</dt><dd>Ecosystem home page: groups the monitors by branch of government, shows whether each site is online and presents the global IRI and MEACI KPIs.</dd>
+        <dt>What it does</dt><dd>Ecosystem home page: groups the monitors by branch of government, shows whether each site is online and presents the global IRI and MEACI KPIs. It also publishes competition signals in <a href="/contratar?lang=en">public works</a> and the <a href="/compras?lang=en">procurement</a> dashboard.</dd>
         <dt>Answers</dt><dd>Which monitors exist and which are running? What is the overall institutional risk level?</dd>
-        <dt>Data</dt><dd>The ecosystem sites themselves (live status, 30 s cache).</dd>
-        <dt>Updates</dt><dd>Live. Figure cross-validation Mon–Fri 13:00 ART.</dd>
+        <dt>Data</dt><dd>The ecosystem sites themselves (live status, 30 s cache) · CONTRAT.AR and COMPR.AR (datos.gob.ar), for public works and procurement.</dd>
+        <dt>Updates</dt><dd>Live. Figure cross-validation Mon–Fri 13:00 ART. Public works: Mondays. Procurement: 2nd of each month.</dd>
       </dl>
     </div>
 
@@ -449,6 +449,8 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li>These are signals to review: they <strong>do not prove collusion</strong> and are not part of the IRI.</li>
   </ul>
   <p>The <a href="/compras?lang=en">Procurement</a> page shows three indicators per agency on purchases of goods and services in COMPR.AR over the last three fiscal years: the share of direct awards, the share of competitive tenders won by the same supplier, and the awards exceeding the estimated amount by more than 20%. They are not combined into a score and do not rank agencies. The file does not report losing bids, so single bidding and rotation are not measured there.</p>
+  <p>Both pages explain how to <a href="https://www.argentina.gob.ar/defensadelacompetencia/presentar-una-denuncia-por-conductas-anticompetitivas" target="_blank" rel="noopener">report a possible agreement between bidders</a> to the National Competition Authority. Public works is recalculated on Mondays and procurement on the 2nd of each month; every change is reviewed before publishing.</p>
+  <p>The path of the data is shown in the <a href="/funcionamiento?sitio=mapa&amp;lang=en">Mapa workflow graph</a>.</p>
 </section>
 
 <section id="limitaciones">
@@ -461,6 +463,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><strong>Contratos ↔ COMPR.AR match:</strong> datos.gob.ar publishes COMPR.AR awards months late (currently up to 2026-07-09). Later notices show “⏳ pending” until the next release.</li>
     <li><strong>Different schedules:</strong> Comprar processes the Gazette at 08:30 and Contratos at 09:30; in between, Contratos does not yet show the day's awards. The cross-validation runs at 13:00, once both have finished.</li>
     <li><strong>Planned integrations:</strong> MEACI and Vectores do not feed the IRI yet.</li>
+    <li><strong>Public works and procurement:</strong> most CONTRAT.AR procedures date from 2017 to 2023; COMPR.AR does not report losing bids, and the scale of its estimated amount (divided by 100) was inferred from the data, with no documentation confirming it.</li>
   </ul>
 </section>
 
@@ -469,6 +472,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Official Gazette of the Argentine Republic. Its 3rd section publishes procurement notices and awards.</td></tr>
     <tr><th>COMPR.AR</th><td>The national public administration's electronic procurement system.</td></tr>
+    <tr><th>CONTRAT.AR</th><td>The national public administration's electronic system for public works contracting.</td></tr>
     <tr><th>TGN</th><td>National Treasury: records actual payments to suppliers.</td></tr>
     <tr><th>CUIT</th><td>Argentine tax identification number; identifies companies and people in cross-checks.</td></tr>
     <tr><th>IRI</th><td>Institutional Risk Index: 0–100 score per agency combining financial, procurement, operational and data risk.</td></tr>

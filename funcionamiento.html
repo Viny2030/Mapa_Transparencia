@@ -125,6 +125,7 @@ let SITIO, POR_ID = {}, ENTRA = {}, SALE = {}, seleccion = null, nodosEl = [], a
 
 function dibujar(clave) {
   SITIO = DATOS.sitios[clave];
+  document.getElementById('t-pie').textContent = `${T(TX.pie)} ${(SITIO && SITIO.relevado) || DATOS.relevado}.`;
   const svg = document.getElementById('grafo');
   svg.innerHTML = '';
   document.getElementById('t-sitio').textContent = SITIO ? T(SITIO.nombre) : T(TX.sinSitio);
@@ -210,7 +211,6 @@ function aplicar() {
 
 fetch('/funcionamiento.json').then(r => r.json()).then(d => {
   DATOS = d;
-  document.getElementById('t-pie').textContent = `${T(TX.pie)} ${d.relevado}.`;
   const sel = document.getElementById('sel-sitio');
   const claves = Object.keys(d.sitios);
   sel.innerHTML = claves.map(k => `<option value="${esc(k)}">${esc(T(d.sitios[k].nombre))}</option>`).join('');
