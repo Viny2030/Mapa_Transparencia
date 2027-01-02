@@ -81,6 +81,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
     <li><a href="#recorridos">Investigation walkthroughs</a></li>
     <li><a href="#inferencia">Causal inference</a></li>
     <li><a href="#ocde">Argentina and the OECD</a></li>
+    <li><a href="#contratar">Public works signals</a></li>
     <li><a href="#limitaciones">Known limitations</a></li>
     <li><a href="#glosario">Glossary</a></li>
     <li><a href="#legal">Legal framework and disclaimer</a></li>
@@ -437,8 +438,20 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
   <p>A weekly task queries the OECD API and, if any score changed, proposes the update for review before publishing.</p>
 </section>
 
+<section id="contratar">
+  <h2>10. Public works signals</h2>
+  <p>The <a href="/contratar?lang=en">Public works</a> page counts, from CONTRAT.AR data, signals that the OECD recommends reviewing to detect bid rigging (2025 guidelines).</p>
+  <ul>
+    <li><strong>Single bidder:</strong> awarded procedures with only one bidder. The percentage is shown from 10 awarded procedures per agency.</li>
+    <li><strong>Bidders who do not win:</strong> took part in 5 or more procedures with a winner in an agency and won none there. Only the count is published, without names.</li>
+    <li><strong>Rotation:</strong> needs 5 comparable procedures per pair of bidders. The data are not enough today.</li>
+    <li>Deleted bids and saved drafts are not counted.</li>
+    <li>These are signals to review: they <strong>do not prove collusion</strong> and are not part of the IRI.</li>
+  </ul>
+</section>
+
 <section id="limitaciones">
-  <h2>10. Known limitations</h2>
+  <h2>11. Known limitations</h2>
   <p>Found by the cross-validation and the site checks of 4–5 November 2026:</p>
   <ul>
     <li><strong>MEACI alerts:</strong> alerts tagged <code>contratos_v2</code> mean the sanctioned company has a <em>presence in Argentina</em>; none of the 13 sanctioned CUITs currently appears as a supplier in Contratos.</li>
@@ -451,7 +464,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="glosario">
-  <h2>11. Glossary</h2>
+  <h2>12. Glossary</h2>
   <div class="tabla"><table><tbody>
     <tr><th>BORA</th><td>Official Gazette of the Argentine Republic. Its 3rd section publishes procurement notices and awards.</td></tr>
     <tr><th>COMPR.AR</th><td>The national public administration's electronic procurement system.</td></tr>
@@ -473,7 +486,7 @@ footer{text-align:center;font-size:.8rem;color:var(--sub);padding:1rem 16px 2rem
 </section>
 
 <section id="legal">
-  <h2>12. Legal framework and disclaimer</h2>
+  <h2>13. Legal framework and disclaimer</h2>
   <p>All data comes from official public sources. Its reuse is covered by <strong>Law 27,275</strong> on Access to Public Information and <strong>Decree 1172/2003</strong>. Information on public officials in the exercise of their duties is processed in accordance with Law 25,326 and AAIP doctrine.</p>
   <div class="nota">⚠️ Indicators, indices and alerts are <strong>algorithmic risk results</strong> for academic and transparency purposes. They imply no value judgement, accusation or determination of responsibility regarding any person, company or agency.</div>
 </section>

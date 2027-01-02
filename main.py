@@ -146,6 +146,7 @@ HTML_CONTENT = """<!DOCTYPE html>
   <a href="/informe">📅 Informe de actualización</a>
   <a href="/inferencia">🔬 Inferencia causal</a>
   <a href="/ocde">🌐 Argentina ante la OCDE</a>
+  <a href="/contratar">🏗️ Obra pública</a>
   <a href="/docs">🔧 API</a>
   <a href="/en">🇺🇸 English</a>
 </nav>
@@ -617,6 +618,18 @@ async def ocde():
 @app.get("/ocde.json")
 async def ocde_json():
     return JSONResponse(_armar_ocde())
+
+
+@app.get("/contratar", response_class=HTMLResponse)
+async def contratar():
+    """Señales de competencia en obra pública, CONTRAT.AR (?lang=en)."""
+    return _pagina("contratar.html")
+
+
+@app.get("/contratar.json")
+async def contratar_json():
+    """Conteos por organismo (los arma scripts/contratar_actualizar.py)."""
+    return JSONResponse(json.loads((_BASE_DIR / "contratar.json").read_text(encoding="utf-8")))
 
 
 @app.get("/manual", response_class=HTMLResponse)

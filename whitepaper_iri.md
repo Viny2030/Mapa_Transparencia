@@ -81,6 +81,12 @@ As of 29 December 2026, the platform covers 140 units: 11 with two components, 1
 
 ---
 
+### Procurement signals outside the index
+
+Public works data from CONTRAT.AR are used for two signals shown on `/contratar`: single-bidder awards and frequent bidders that never win in an agency. They are **not** part of the IRI: they cover public works only and few agencies reach the minimum number of cases. Deleted and draft bids are excluded. Winner rotation cannot be assessed with the current data. None of these signals establishes collusion.
+
+---
+
 ## 6. Validation approach
 
 The IRI has not been validated yet. Three methods are planned:
