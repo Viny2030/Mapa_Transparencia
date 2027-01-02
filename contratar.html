@@ -25,6 +25,7 @@ table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:640px}
 th{text-align:left;background:var(--cab);color:var(--suave)}
 th,td{padding:.38rem .5rem;border-top:1px solid var(--borde)}
 .n{text-align:right;white-space:nowrap}
+ul{margin:.4rem 0 0 1.1rem}
 a.f{color:inherit}
 </style>
 </head>
@@ -37,6 +38,8 @@ a.f{color:inherit}
   <div class="bloque" id="aviso" style="margin:0"></div>
   <div class="kpis" id="kpis"></div>
   <div class="bloque"><h2 id="t-tabla"></h2><div class="tabla"><table><thead id="cab"></thead><tbody id="filas"></tbody></table></div><p class="pie" id="nota"></p></div>
+  <div class="bloque"><h2 id="t-senales"></h2><ul id="senales"></ul><p class="pie"><a class="f" id="ocde" href="https://doi.org/10.1787/cbe05a56-en"></a></p></div>
+  <div class="bloque"><h2 id="t-denuncia"></h2><p id="denuncia"></p><p><a class="f" id="denunciar" href="https://www.argentina.gob.ar/defensadelacompetencia/presentar-una-denuncia-por-conductas-anticompetitivas"></a></p></div>
   <div class="bloque"><h2 id="t-cob"></h2><p id="cobertura"></p></div>
   <p class="pie" id="fuente"></p>
 </main>
@@ -48,6 +51,14 @@ const TEXTOS = {
     tabla: 'Por organismo', cols: ['Organismo', 'Adjudicados', 'Un oferente', '% un oferente', 'Oferentes frecuentes', 'Sin ganar'],
     nota: (u) => `El porcentaje se muestra desde ${u.adjudicados} procesos adjudicados. Un oferente frecuente es el que participó en ${u.participaciones} o más procesos con ganador en ese organismo.`,
     cob: 'Cobertura y límites',
+    tSenales: 'Qué mira cada señal',
+    senales: ['Un solo oferente: sin competencia no hay con qué comparar el precio. Puede deberse a un pliego restrictivo, a pocos proveedores o a un acuerdo para no presentarse, pero también a una obra muy especializada o alejada.',
+      'Oferentes frecuentes que no ganan: pueden ser ofertas de cobertura, presentadas para simular competencia. También puede tratarse de empresas que compiten de verdad y no logran el precio más conveniente.',
+      'Rotación de ganadores: empresas que se turnan para ganar. Hoy no hay datos suficientes para evaluarla.'],
+    ocde: 'Referencia: guía de la OCDE para combatir la colusión en la contratación pública (2025, en inglés)',
+    tDenuncia: 'Si tenés indicios de un acuerdo entre oferentes',
+    denuncia: 'Se puede denunciar ante la Autoridad Nacional de la Competencia (Ley 27.442), sin costo, por Trámites a Distancia o en su mesa de entradas. La denuncia tiene que explicar los hechos y ofrecer pruebas: las cifras de esta página no alcanzan por sí solas.',
+    denunciar: 'Cómo presentar la denuncia (argentina.gob.ar)',
     detalle: (d) => `${d.cobertura.procesos} procesos, ${d.cobertura.con_ofertas} con ofertas y ${d.cobertura.adjudicados} adjudicados. En ${d.cobertura.adjudicados_sin_ganador} adjudicados no se identifica al ganador entre los oferentes. La cantidad de oferentes coincide con las actas de apertura en ${d.cobertura.coinciden_con_actas} de ${d.cobertura.comparados_con_actas}. Para mirar rotación hacen falta ${d.umbrales.par} procesos comparables por par de oferentes y el máximo es ${d.rotacion.max_procesos_por_par}. Procesos por año: ${Object.entries(d.cobertura.procesos_por_anio).map(([a, n]) => a + ': ' + n).join(' · ')}.`,
     fuente: 'Fuente: datos.gob.ar, CONTRAT.AR. Consultado el ', error: 'No se pudieron cargar los datos.'},
   en: {titulo: 'Public works: competition signals', portada: '← Home', otro: 'Español',
@@ -56,6 +67,14 @@ const TEXTOS = {
     tabla: 'By agency', cols: ['Agency', 'Awarded', 'Single bidder', '% single bidder', 'Frequent bidders', 'Never won'],
     nota: (u) => `The percentage is shown from ${u.adjudicados} awarded procedures. A frequent bidder took part in ${u.participaciones} or more procedures with a winner in that agency.`,
     cob: 'Coverage and limits',
+    tSenales: 'What each signal looks at',
+    senales: ['Single bidder: without competition there is nothing to compare the price with. It may come from restrictive tender terms, few suppliers or an agreement not to bid, but also from highly specialised or remote works.',
+      'Frequent bidders who do not win: these may be cover bids, submitted to simulate competition. They may also be firms that compete genuinely and do not offer the best price.',
+      'Winner rotation: firms taking turns to win. There are not enough data to assess it today.'],
+    ocde: 'Reference: OECD Guidelines for Fighting Bid Rigging in Public Procurement (2025)',
+    tDenuncia: 'If you have evidence of an agreement between bidders',
+    denuncia: 'It can be reported to Argentina\'s National Competition Authority (Law 27,442), free of charge, online through Trámites a Distancia or at its front desk. The complaint must explain the facts and offer evidence: the figures on this page are not enough on their own.',
+    denunciar: 'How to file a complaint (argentina.gob.ar, in Spanish)',
     detalle: (d) => `${d.cobertura.procesos} procedures, ${d.cobertura.con_ofertas} with bids and ${d.cobertura.adjudicados} awarded. In ${d.cobertura.adjudicados_sin_ganador} awarded procedures the winner cannot be found among the bidders. The number of bidders matches the opening minutes in ${d.cobertura.coinciden_con_actas} of ${d.cobertura.comparados_con_actas}. Rotation needs ${d.umbrales.par} comparable procedures per pair of bidders and the maximum is ${d.rotacion.max_procesos_por_par}. Procedures per year: ${Object.entries(d.cobertura.procesos_por_anio).map(([a, n]) => a + ': ' + n).join(' · ')}.`,
     fuente: 'Source: datos.gob.ar, CONTRAT.AR. Retrieved on ', error: 'The data could not be loaded.'}
 };
@@ -77,6 +96,12 @@ function pintar() {
   $('portada').href = lang === 'en' ? '/en' : '/';
   $('b-lang').textContent = t.otro;
   $('aviso').textContent = t.aviso;
+  $('t-senales').textContent = t.tSenales;
+  $('senales').replaceChildren(...t.senales.map((s) => nodo('li', s)));
+  $('ocde').textContent = t.ocde;
+  $('t-denuncia').textContent = t.tDenuncia;
+  $('denuncia').textContent = t.denuncia;
+  $('denunciar').textContent = t.denunciar;
   if (!datos) return;
   const num = (v) => v.toLocaleString(lang === 'en' ? 'en-US' : 'es-AR');
   const sinGanar = datos.organismos.reduce((s, o) => s + o.frecuentes_sin_ganar, 0);

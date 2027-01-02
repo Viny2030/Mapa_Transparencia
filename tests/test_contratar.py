@@ -48,3 +48,10 @@ def test_pagina_y_rutas():
     assert 'href="/contratar"' in principal
     assert 'href="/contratar?lang=en"' in (RAIZ / "landing_en.html").read_text(encoding="utf-8")
     assert json.loads((RAIZ / "contratar.json").read_text(encoding="utf-8"))["organismos"]
+
+
+def test_la_pagina_explica_las_senales_y_como_denunciar():
+    html = (RAIZ / "contratar.html").read_text(encoding="utf-8")
+    assert "https://doi.org/10.1787/cbe05a56-en" in html
+    assert "presentar-una-denuncia-por-conductas-anticompetitivas" in html
+    assert html.count("tSenales:") == 2 and html.count("denunciar:") == 2
