@@ -1,0 +1,38 @@
+# Una vez por semana baja CONTRAT.AR. Si cambió algo, abre un PR con el
+# contratar.json nuevo para revisarlo antes de publicar.
+name: Señales de obra pública
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Bajar y calcular
+        run: python scripts/contratar_actualizar.py
+
+      - name: Abrir PR si hubo cambios
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git diff --quiet contratar.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B datos/contratar
+          git commit -m "Obra pública: señales actualizadas" contratar.json
+          git push --force origin datos/contratar
+          test -n "$(gh pr list --head datos/contratar --state open --json number -q '.[].number')" ||
+            gh pr create --base main --head datos/contratar --title "Obra pública: señales actualizadas" --body "Cambiaron los datos de CONTRAT.AR. Revisar la página /contratar antes de mergear."

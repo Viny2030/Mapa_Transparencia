@@ -124,7 +124,7 @@ def test_los_manuales_explican_la_pagina_ocde():
     for nombre, enlace in (("manual.html", "/ocde"), ("manual_en.html", "/ocde?lang=en")):
         s = (RAIZ / nombre).read_text(encoding="utf-8")
         assert 'href="#ocde"' in s and 'id="ocde"' in s and f'href="{enlace}"' in s
-        assert [int(n) for n in re.findall(r"<h2>(\d+)\.", s)] == list(range(1, 13))
+        assert [int(n) for n in re.findall(r"<h2>(\d+)\.", s)] == list(range(1, 14))
 
 
 def test_el_grafico_enlaza_los_monitores_y_la_pagina_cita_sus_fuentes():

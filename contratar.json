@@ -1,0 +1,208 @@
+{
+ "consultado": "2027-01-02",
+ "fuente": "https://datos.gob.ar/dataset/contratar-contrataciones-y-concesiones-de-obras-publicas-servicios-publicos-y-licencias",
+ "umbrales": {
+  "adjudicados": 10,
+  "participaciones": 5,
+  "par": 5
+ },
+ "cobertura": {
+  "procesos": 658,
+  "con_ofertas": 512,
+  "adjudicados": 301,
+  "adjudicados_sin_ganador": 19,
+  "comparados_con_actas": 510,
+  "coinciden_con_actas": 510,
+  "procesos_por_anio": {
+   "2017": 28,
+   "2018": 27,
+   "2019": 36,
+   "2020": 39,
+   "2021": 139,
+   "2022": 214,
+   "2023": 144,
+   "2024": 5,
+   "2025": 18,
+   "2026": 8
+  }
+ },
+ "un_oferente": {
+  "casos": 72,
+  "total": 301,
+  "pct": 23.9
+ },
+ "rotacion": {
+  "pares_evaluables": 0,
+  "max_procesos_por_par": 4
+ },
+ "organismos": [
+  {
+   "organismo": "105 - Comisión Nacional de Energía Atómica",
+   "adjudicados": 21,
+   "un_oferente": 8,
+   "pct_un_oferente": 38.1,
+   "oferentes_frecuentes": 2,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "107 - Administración de Parques Nacionales",
+   "adjudicados": 24,
+   "un_oferente": 9,
+   "pct_un_oferente": 37.5,
+   "oferentes_frecuentes": 3,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "364-Ministerio de Obras Públicas",
+   "adjudicados": 43,
+   "un_oferente": 12,
+   "pct_un_oferente": 27.9,
+   "oferentes_frecuentes": 2,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "604 - Dirección Nacional de Vialidad",
+   "adjudicados": 151,
+   "un_oferente": 37,
+   "pct_un_oferente": 24.5,
+   "oferentes_frecuentes": 40,
+   "frecuentes_sin_ganar": 4
+  },
+  {
+   "organismo": "377 - INFRAESTRUCTURA ECONOMICA Y SOCIAL",
+   "adjudicados": 8,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "327 - Ministerio de Transporte",
+   "adjudicados": 7,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 5,
+   "frecuentes_sin_ganar": 1
+  },
+  {
+   "organismo": "330 - SECRETARIA DE EDUCACIÓN – MINISTERIO DE CAPITAL HUMANO",
+   "adjudicados": 7,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "325 - Ministerio del Interior",
+   "adjudicados": 6,
+   "un_oferente": 2,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "850 - Administración Nacional de la Seguridad Social",
+   "adjudicados": 6,
+   "un_oferente": 1,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 1,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "328 - Secretaría de Energía",
+   "adjudicados": 5,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "357 - Ministerio de Economía",
+   "adjudicados": 4,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "381 - Estado Mayor General de La Fuerza Aérea",
+   "adjudicados": 4,
+   "un_oferente": 2,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "382 - Policia de Seguridad Aeroportuaria",
+   "adjudicados": 4,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "380 - Prefectura Naval Argentina",
+   "adjudicados": 3,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "613 - Ente Nacional de Obras Hídricas de Saneamiento",
+   "adjudicados": 3,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "301 - Secretaria General de la Presidencia de la Nación",
+   "adjudicados": 2,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "106 - Comisión Nacional de Actividades Espaciales",
+   "adjudicados": 1,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "673 - AGENCIA NACIONAL DE PUERTOS Y NAVEGACIÓN",
+   "adjudicados": 1,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "909 - Colonia Nacional \"Dr. Manuel Montes de Oca\"",
+   "adjudicados": 1,
+   "un_oferente": 1,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "363 - Ministerio de Agricultura, Ganadería y Pesca",
+   "adjudicados": 0,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  },
+  {
+   "organismo": "908 - Hospital Nacional Profesor Alejandro Posadas",
+   "adjudicados": 0,
+   "un_oferente": 0,
+   "pct_un_oferente": null,
+   "oferentes_frecuentes": 0,
+   "frecuentes_sin_ganar": 0
+  }
+ ]
+}
