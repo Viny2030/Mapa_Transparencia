@@ -390,6 +390,22 @@
         {"id":"api","col":"salida","nom":{"es":"API pública","en":"Public API"},"sub":{"es":"/api/onc/*","en":"/api/onc/*"}}
       ],
       "aristas": [["onc","pub"],["bcra","pub"],["fer","pub"],["pub","calc"],["calc","base"],["bora","diario"],["onc","diario"],["eco","diario"],["diario","hist"],["hist","calc"],["base","tab"],["base","graf"],["base","api"],["eco","api"]]
+    },
+    "mapa": {
+      "nombre": {"es": "Mapa · Obra pública y compras", "en": "Mapa · Public works and procurement"},
+      "url": "https://mapa.ecosistematransparencia.com.ar/",
+      "relevado": "2027-01-02",
+      "nodos": [
+        {"id": "contratar", "col": "fuente", "nom": {"es": "CONTRAT.AR", "en": "CONTRAT.AR"}, "sub": {"es": "Procedimientos, ofertas, contratos y actas de apertura de obra pública", "en": "Public works procedures, bids, contracts and bid opening records"}},
+        {"id": "comprar", "col": "fuente", "nom": {"es": "COMPR.AR", "en": "COMPR.AR"}, "sub": {"es": "Convocatorias y adjudicaciones de bienes y servicios", "en": "Calls and awards for goods and services"}},
+        {"id": "pobra", "col": "proceso", "nom": {"es": "Señales de obra pública", "en": "Public works signals"}, "sub": {"es": "Lunes 10:00: abre un PR si cambian los datos", "en": "Mondays 10:00 ART: opens a PR if the data change"}},
+        {"id": "pcompras", "col": "proceso", "nom": {"es": "Señales de compras", "en": "Procurement signals"}, "sub": {"es": "Día 2 de cada mes 11:00: abre un PR si cambian los datos", "en": "2nd of each month 11:00 ART: opens a PR if the data change"}},
+        {"id": "jobra", "col": "dato", "nom": {"es": "contratar.json", "en": "contratar.json"}, "sub": {"es": "Conteos por organismo, sin nombres ni CUIT", "en": "Counts per agency, no names or tax IDs"}},
+        {"id": "jcompras", "col": "dato", "nom": {"es": "comprar.json", "en": "comprar.json"}, "sub": {"es": "Tres indicadores y medianas, sin nombres ni CUIT", "en": "Three indicators and medians, no names or tax IDs"}},
+        {"id": "sobra", "col": "salida", "nom": {"es": "Obra pública", "en": "Public works"}, "sub": {"es": "Un solo oferente y oferentes que no ganan (/contratar)", "en": "Single bidder and bidders who do not win (/contratar)"}},
+        {"id": "scompras", "col": "salida", "nom": {"es": "Compras", "en": "Procurement"}, "sub": {"es": "Directas, proveedor principal y sobre el estimado, sin ranking (/compras)", "en": "Direct awards, top supplier and above estimate, no ranking (/compras)"}}
+      ],
+      "aristas": [["contratar","pobra"],["comprar","pcompras"],["pobra","jobra"],["pcompras","jcompras"],["jobra","sobra"],["jcompras","scompras"]]
     }
   }
 }
