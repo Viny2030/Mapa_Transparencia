@@ -13,365 +13,688 @@
  },
  "cobertura": {
   "filas": 211514,
-  "procesos": 10897,
-  "organismos": 108,
-  "organismos_mostrados": 50
+  "procesos": 17143,
+  "competitivos": 10897,
+  "organismos": 112,
+  "organismos_mostrados": 74,
+  "con_las_tres": 38
  },
  "sobre_estimado": {
   "casos": 759,
   "total": 9254,
   "pct": 8.2
  },
+ "medianas": {
+  "pct_directas": 50.0,
+  "pct_proveedor_principal": 8.9,
+  "pct_sobre_estimado": 6.6
+ },
  "organismos": [
   {
-   "organismo": "910 - Instituto Nacional de Rehabilitación Psicofísica del Sur Dr. Juan Otimio Tesone",
-   "procesos": 30,
-   "pct_proveedor_principal": 30.0,
-   "comparables": 27,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "904 - Administración Nacional de Medicamentos; Alimentos y Tecnología Médica - ANMAT",
-   "procesos": 87,
-   "pct_proveedor_principal": 28.7,
-   "comparables": 84,
-   "pct_sobre_estimado": 15.5
-  },
-  {
-   "organismo": "376 - Subsecretaría de Planeamiento Operativo y Servicio Logístico de la Defensa",
-   "procesos": 117,
-   "pct_proveedor_principal": 23.1,
-   "comparables": 50,
-   "pct_sobre_estimado": 2.0
-  },
-  {
-   "organismo": "905 - Instituto Nacional Central Único Coordinador de Ablación e Implante",
-   "procesos": 55,
-   "pct_proveedor_principal": 20.0,
-   "comparables": 26,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "403 - Superintendencia de Bienestar de la Policia Federal Argentina",
-   "procesos": 263,
-   "pct_proveedor_principal": 19.8,
-   "comparables": 238,
-   "pct_sobre_estimado": 0.4
-  },
-  {
-   "organismo": "607 - Instituto Nacional de Investigación y Desarrollo Pesquero",
-   "procesos": 102,
-   "pct_proveedor_principal": 19.6,
-   "comparables": 62,
-   "pct_sobre_estimado": 4.8
-  },
-  {
-   "organismo": "906 - Administración Nacional de Laboratorios e Institutos de Salud “Dr. Carlos Malbrán",
-   "procesos": 163,
-   "pct_proveedor_principal": 18.4,
-   "comparables": 129,
-   "pct_sobre_estimado": 8.5
-  },
-  {
-   "organismo": "624 - Servicio Geológico Minero Argentino",
-   "procesos": 36,
-   "pct_proveedor_principal": 16.7,
-   "comparables": 19,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "602 - Comisión Nacional de Valores",
-   "procesos": 37,
-   "pct_proveedor_principal": 13.5,
-   "comparables": 16,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "201 - Dirección Nacional de Migraciones",
-   "procesos": 166,
-   "pct_proveedor_principal": 12.7,
-   "comparables": 156,
-   "pct_sobre_estimado": 17.3
-  },
-  {
-   "organismo": "623 - Servicio Nacional de Sanidad y Calidad Agroalimentaria",
-   "procesos": 138,
-   "pct_proveedor_principal": 12.3,
-   "comparables": 93,
-   "pct_sobre_estimado": 19.4
-  },
-  {
-   "organismo": "902 - Hospital Nacional en Red Especializado en Salud Mental y Adicciones Licenciada Laura Bonaparte",
-   "procesos": 34,
-   "pct_proveedor_principal": 11.8,
-   "comparables": 29,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "374 - Estado Mayor General del Ejercito",
-   "procesos": 3603,
-   "pct_proveedor_principal": 11.5,
-   "comparables": 3425,
-   "pct_sobre_estimado": 8.2
-  },
-  {
-   "organismo": "909 - Colonia Nacional Dr. Manuel Montes de Oca",
-   "procesos": 54,
-   "pct_proveedor_principal": 11.1,
-   "comparables": 49,
-   "pct_sobre_estimado": 8.2
-  },
-  {
-   "organismo": "661 - Comisión Nacional de Regulación de Transporte",
-   "procesos": 37,
-   "pct_proveedor_principal": 10.8,
-   "comparables": 30,
-   "pct_sobre_estimado": 3.3
-  },
-  {
-   "organismo": "200 - Registro Nacional de las Personas",
-   "procesos": 47,
-   "pct_proveedor_principal": 10.6,
-   "comparables": 21,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "850 - Administración Nacional de la Seguridad Social",
-   "procesos": 96,
-   "pct_proveedor_principal": 10.4,
-   "comparables": 69,
-   "pct_sobre_estimado": 5.8
-  },
-  {
-   "organismo": "371 - Estado Mayor Conjunto (EMCO)",
-   "procesos": 128,
-   "pct_proveedor_principal": 10.2,
-   "comparables": 113,
-   "pct_sobre_estimado": 11.5
-  },
-  {
-   "organismo": "375 - Gendarmeria Nacional",
-   "procesos": 50,
-   "pct_proveedor_principal": 10.0,
-   "comparables": 40,
-   "pct_sobre_estimado": 10.0
-  },
-  {
-   "organismo": "470 - Instituto de Ayuda Financiera para pago de Retiros y Pensiones Militares",
-   "procesos": 30,
-   "pct_proveedor_principal": 10.0,
-   "comparables": 23,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "310 - Ministerio de Salud",
-   "procesos": 71,
-   "pct_proveedor_principal": 9.9,
-   "comparables": 57,
-   "pct_sobre_estimado": 10.5
-  },
-  {
-   "organismo": "322 - Ministerio de Turismo y Deportes",
-   "procesos": 42,
-   "pct_proveedor_principal": 9.5,
-   "comparables": 35,
-   "pct_sobre_estimado": 2.9
-  },
-  {
-   "organismo": "852 - Superintendencia de Riesgos del Trabajo",
-   "procesos": 75,
-   "pct_proveedor_principal": 9.3,
-   "comparables": 38,
-   "pct_sobre_estimado": 5.3
-  },
-  {
-   "organismo": "908 - Hospital Nacional Profesor Alejandro Posadas",
-   "procesos": 237,
-   "pct_proveedor_principal": 9.3,
-   "comparables": 232,
-   "pct_sobre_estimado": 3.9
-  },
-  {
-   "organismo": "903 - Hospital Nacional Dr Baldomero Sommer",
-   "procesos": 99,
-   "pct_proveedor_principal": 9.1,
-   "comparables": 93,
-   "pct_sobre_estimado": 2.2
-  },
-  {
-   "organismo": "357 - Ministerio de Economía",
-   "procesos": 91,
-   "pct_proveedor_principal": 8.8,
-   "comparables": 84,
-   "pct_sobre_estimado": 11.9
-  },
-  {
-   "organismo": "452 - Servicio Metereológico Nacional",
-   "procesos": 37,
-   "pct_proveedor_principal": 8.1,
-   "comparables": 15,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "107 - Administración de Parques Nacionales",
-   "procesos": 1297,
-   "pct_proveedor_principal": 8.0,
-   "comparables": 1257,
-   "pct_sobre_estimado": 7.1
-  },
-  {
-   "organismo": "326 - Super Intendencia de la Administracion de la Policia Federal",
-   "procesos": 114,
-   "pct_proveedor_principal": 7.9,
-   "comparables": 84,
-   "pct_sobre_estimado": 16.7
-  },
-  {
-   "organismo": "338 - Secretaria Legal y Técnica",
-   "procesos": 38,
-   "pct_proveedor_principal": 7.9,
-   "comparables": 31,
-   "pct_sobre_estimado": 19.4
-  },
-  {
-   "organismo": "116 - Biblioteca Nacional",
-   "procesos": 51,
-   "pct_proveedor_principal": 7.8,
-   "comparables": 44,
-   "pct_sobre_estimado": 2.3
-  },
-  {
-   "organismo": "307 - Ministerio de Relaciones Exteriores; Comercio Internacional y Culto",
-   "procesos": 40,
-   "pct_proveedor_principal": 7.5,
-   "comparables": 24,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "380 - Prefectura Naval Argentina",
-   "procesos": 93,
-   "pct_proveedor_principal": 7.5,
-   "comparables": 59,
-   "pct_sobre_estimado": 11.9
-  },
-  {
-   "organismo": "604 - Dirección Nacional de Vialidad",
-   "procesos": 227,
-   "pct_proveedor_principal": 7.5,
-   "comparables": 185,
-   "pct_sobre_estimado": 3.8
-  },
-  {
-   "organismo": "350 - Secretaría de Trabajo; Empleo y Seguridad Social",
-   "procesos": 68,
-   "pct_proveedor_principal": 7.4,
-   "comparables": 59,
-   "pct_sobre_estimado": 6.8
-  },
-  {
-   "organismo": "112 - Autoridad Regulatoria Nuclear",
-   "procesos": 96,
-   "pct_proveedor_principal": 7.3,
-   "comparables": 81,
-   "pct_sobre_estimado": 16.0
-  },
-  {
-   "organismo": "370 - Ministerio de Defensa",
-   "procesos": 83,
-   "pct_proveedor_principal": 7.2,
-   "comparables": 68,
-   "pct_sobre_estimado": 2.9
-  },
-  {
-   "organismo": "301 - Secretaria General de la Presidencia de la Nación",
-   "procesos": 56,
-   "pct_proveedor_principal": 7.1,
-   "comparables": 37,
-   "pct_sobre_estimado": 2.7
-  },
-  {
-   "organismo": "321 - Instituto Nacional de Estadísticas y Censos",
-   "procesos": 56,
-   "pct_proveedor_principal": 7.1,
-   "comparables": 39,
-   "pct_sobre_estimado": 5.1
-  },
-  {
-   "organismo": "330 - SECRETARIA DE EDUCACIÓN – MINISTERIO DE CAPITAL HUMANO",
-   "procesos": 45,
-   "pct_proveedor_principal": 6.7,
-   "comparables": 33,
-   "pct_sobre_estimado": 0.0
-  },
-  {
-   "organismo": "207 - Ente Nacional de Comunicaciones",
-   "procesos": 61,
-   "pct_proveedor_principal": 6.6,
-   "comparables": 32,
-   "pct_sobre_estimado": 0.0
-  },
-  {
-   "organismo": "305 - Jefatura de Gabinete de Ministros",
-   "procesos": 31,
-   "pct_proveedor_principal": 6.5,
-   "comparables": 17,
-   "pct_sobre_estimado": null
-  },
-  {
-   "organismo": "379 - Estado Mayor General de la Armada",
-   "procesos": 1134,
-   "pct_proveedor_principal": 6.4,
-   "comparables": 997,
-   "pct_sobre_estimado": 10.3
-  },
-  {
-   "organismo": "362 - Ministerio de Desarrollo Productivo",
-   "procesos": 33,
-   "pct_proveedor_principal": 6.1,
-   "comparables": 25,
+   "organismo": "101 - Fundación Miguel Lillo",
+   "procesos": 77,
+   "pct_directas": 79.2,
+   "competitivos": 16,
+   "pct_proveedor_principal": null,
+   "comparables": 12,
    "pct_sobre_estimado": null
   },
   {
    "organismo": "105 - Comisión Nacional de Energía Atómica",
-   "procesos": 188,
+   "procesos": 655,
+   "pct_directas": 71.3,
+   "competitivos": 188,
    "pct_proveedor_principal": 5.3,
    "comparables": 164,
    "pct_sobre_estimado": 14.6
   },
   {
-   "organismo": "381 - Estado Mayor General de La Fuerza Aérea",
-   "procesos": 231,
-   "pct_proveedor_principal": 5.2,
-   "comparables": 188,
-   "pct_sobre_estimado": 6.4
-  },
-  {
-   "organismo": "114 - Instituto Nacional de Asociativismo y Economía Social",
-   "procesos": 60,
-   "pct_proveedor_principal": 5.0,
-   "comparables": 50,
-   "pct_sobre_estimado": 6.0
-  },
-  {
    "organismo": "106 - Comisión Nacional de Actividades Espaciales",
-   "procesos": 42,
+   "procesos": 99,
+   "pct_directas": 57.6,
+   "competitivos": 42,
    "pct_proveedor_principal": 4.8,
    "comparables": 23,
    "pct_sobre_estimado": null
   },
   {
+   "organismo": "107 - Administración de Parques Nacionales",
+   "procesos": 1332,
+   "pct_directas": 2.6,
+   "competitivos": 1297,
+   "pct_proveedor_principal": 8.0,
+   "comparables": 1257,
+   "pct_sobre_estimado": 7.1
+  },
+  {
+   "organismo": "109 - Sindicatura General de la Nación",
+   "procesos": 89,
+   "pct_directas": 73.0,
+   "competitivos": 24,
+   "pct_proveedor_principal": null,
+   "comparables": 0,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "112 - Autoridad Regulatoria Nuclear",
+   "procesos": 144,
+   "pct_directas": 33.3,
+   "competitivos": 96,
+   "pct_proveedor_principal": 7.3,
+   "comparables": 81,
+   "pct_sobre_estimado": 16.0
+  },
+  {
+   "organismo": "113 - Teatro Nacional Cervantes",
+   "procesos": 83,
+   "pct_directas": 81.9,
+   "competitivos": 15,
+   "pct_proveedor_principal": null,
+   "comparables": 8,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "114 - Instituto Nacional de Asociativismo y Economía Social",
+   "procesos": 81,
+   "pct_directas": 25.9,
+   "competitivos": 60,
+   "pct_proveedor_principal": 5.0,
+   "comparables": 50,
+   "pct_sobre_estimado": 6.0
+  },
+  {
+   "organismo": "116 - Biblioteca Nacional",
+   "procesos": 149,
+   "pct_directas": 65.8,
+   "competitivos": 51,
+   "pct_proveedor_principal": 7.8,
+   "comparables": 44,
+   "pct_sobre_estimado": 2.3
+  },
+  {
+   "organismo": "121 - Banco Nacional de Datos Genéticos",
+   "procesos": 42,
+   "pct_directas": 50.0,
+   "competitivos": 21,
+   "pct_proveedor_principal": null,
+   "comparables": 18,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "200 - Registro Nacional de las Personas",
+   "procesos": 63,
+   "pct_directas": 25.4,
+   "competitivos": 47,
+   "pct_proveedor_principal": 10.6,
+   "comparables": 21,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "201 - Dirección Nacional de Migraciones",
+   "procesos": 201,
+   "pct_directas": 17.4,
+   "competitivos": 166,
+   "pct_proveedor_principal": 12.7,
+   "comparables": 156,
+   "pct_sobre_estimado": 17.3
+  },
+  {
+   "organismo": "205 - Agencia de Administración de Bienes del Estado",
+   "procesos": 37,
+   "pct_directas": 35.1,
+   "competitivos": 24,
+   "pct_proveedor_principal": null,
+   "comparables": 17,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "207 - Ente Nacional de Comunicaciones",
+   "procesos": 90,
+   "pct_directas": 32.2,
+   "competitivos": 61,
+   "pct_proveedor_principal": 6.6,
+   "comparables": 32,
+   "pct_sobre_estimado": 0.0
+  },
+  {
+   "organismo": "250 - Caja de Retiros Jubilaciones y Pensiones de la Policía Federal",
+   "procesos": 60,
+   "pct_directas": 60.0,
+   "competitivos": 24,
+   "pct_proveedor_principal": null,
+   "comparables": 15,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "301 - Secretaria General de la Presidencia de la Nación",
+   "procesos": 103,
+   "pct_directas": 45.6,
+   "competitivos": 56,
+   "pct_proveedor_principal": 7.1,
+   "comparables": 37,
+   "pct_sobre_estimado": 2.7
+  },
+  {
+   "organismo": "303 - Secretaría de Políticas Integrales Sobre Drogas de la Nación Argentina  (SEDRONAR)",
+   "procesos": 67,
+   "pct_directas": 74.6,
+   "competitivos": 17,
+   "pct_proveedor_principal": null,
+   "comparables": 11,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "305 - Jefatura de Gabinete de Ministros",
+   "procesos": 39,
+   "pct_directas": 20.5,
+   "competitivos": 31,
+   "pct_proveedor_principal": 6.5,
+   "comparables": 17,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "307 - Ministerio de Relaciones Exteriores; Comercio Internacional y Culto",
+   "procesos": 98,
+   "pct_directas": 59.2,
+   "competitivos": 40,
+   "pct_proveedor_principal": 7.5,
+   "comparables": 24,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "310 - Ministerio de Salud",
+   "procesos": 151,
+   "pct_directas": 53.0,
+   "competitivos": 71,
+   "pct_proveedor_principal": 9.9,
+   "comparables": 57,
+   "pct_sobre_estimado": 10.5
+  },
+  {
+   "organismo": "317 - Ministerio de Ambiente y Desarrollo Sostenible",
+   "procesos": 30,
+   "pct_directas": 33.3,
+   "competitivos": 20,
+   "pct_proveedor_principal": null,
+   "comparables": 14,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "321 - Instituto Nacional de Estadísticas y Censos",
+   "procesos": 69,
+   "pct_directas": 18.8,
+   "competitivos": 56,
+   "pct_proveedor_principal": 7.1,
+   "comparables": 39,
+   "pct_sobre_estimado": 5.1
+  },
+  {
+   "organismo": "322 - Ministerio de Turismo y Deportes",
+   "procesos": 68,
+   "pct_directas": 38.2,
+   "competitivos": 42,
+   "pct_proveedor_principal": 9.5,
+   "comparables": 35,
+   "pct_sobre_estimado": 2.9
+  },
+  {
    "organismo": "325 - Ministerio del Interior",
-   "procesos": 64,
+   "procesos": 98,
+   "pct_directas": 34.7,
+   "competitivos": 64,
    "pct_proveedor_principal": 4.7,
    "comparables": 53,
    "pct_sobre_estimado": 13.2
   },
   {
+   "organismo": "326 - Super Intendencia de la Administracion de la Policia Federal",
+   "procesos": 147,
+   "pct_directas": 22.4,
+   "competitivos": 114,
+   "pct_proveedor_principal": 7.9,
+   "comparables": 84,
+   "pct_sobre_estimado": 16.7
+  },
+  {
+   "organismo": "330 - SECRETARIA DE EDUCACIÓN – MINISTERIO DE CAPITAL HUMANO",
+   "procesos": 94,
+   "pct_directas": 51.1,
+   "competitivos": 45,
+   "pct_proveedor_principal": 6.7,
+   "comparables": 33,
+   "pct_sobre_estimado": 0.0
+  },
+  {
+   "organismo": "332 - Ministerio de Justicia y Derechos Humanos",
+   "procesos": 36,
+   "pct_directas": 38.9,
+   "competitivos": 22,
+   "pct_proveedor_principal": null,
+   "comparables": 15,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "338 - Secretaria Legal y Técnica",
+   "procesos": 50,
+   "pct_directas": 24.0,
+   "competitivos": 38,
+   "pct_proveedor_principal": 7.9,
+   "comparables": 31,
+   "pct_sobre_estimado": 19.4
+  },
+  {
    "organismo": "343 - Ministerio de Seguridad",
-   "procesos": 98,
+   "procesos": 163,
+   "pct_directas": 38.7,
+   "competitivos": 98,
    "pct_proveedor_principal": 3.1,
    "comparables": 48,
    "pct_sobre_estimado": 4.2
+  },
+  {
+   "organismo": "349 - Procuración del Tesoro de la Nación",
+   "procesos": 59,
+   "pct_directas": 69.5,
+   "competitivos": 18,
+   "pct_proveedor_principal": null,
+   "comparables": 14,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "350 - Secretaría de Trabajo; Empleo y Seguridad Social",
+   "procesos": 81,
+   "pct_directas": 16.0,
+   "competitivos": 68,
+   "pct_proveedor_principal": 7.4,
+   "comparables": 59,
+   "pct_sobre_estimado": 6.8
+  },
+  {
+   "organismo": "357 - Ministerio de Economía",
+   "procesos": 114,
+   "pct_directas": 20.2,
+   "competitivos": 91,
+   "pct_proveedor_principal": 8.8,
+   "comparables": 84,
+   "pct_sobre_estimado": 11.9
+  },
+  {
+   "organismo": "362 - Ministerio de Desarrollo Productivo",
+   "procesos": 54,
+   "pct_directas": 38.9,
+   "competitivos": 33,
+   "pct_proveedor_principal": 6.1,
+   "comparables": 25,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "370 - Ministerio de Defensa",
+   "procesos": 94,
+   "pct_directas": 11.7,
+   "competitivos": 83,
+   "pct_proveedor_principal": 7.2,
+   "comparables": 68,
+   "pct_sobre_estimado": 2.9
+  },
+  {
+   "organismo": "371 - Estado Mayor Conjunto (EMCO)",
+   "procesos": 172,
+   "pct_directas": 25.6,
+   "competitivos": 128,
+   "pct_proveedor_principal": 10.2,
+   "comparables": 113,
+   "pct_sobre_estimado": 11.5
+  },
+  {
+   "organismo": "372 - Instituto de Investigaciones Científicas y Técnicas para la Defensa",
+   "procesos": 44,
+   "pct_directas": 68.2,
+   "competitivos": 14,
+   "pct_proveedor_principal": null,
+   "comparables": 9,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "374 - Estado Mayor General del Ejercito",
+   "procesos": 3673,
+   "pct_directas": 1.9,
+   "competitivos": 3603,
+   "pct_proveedor_principal": 11.5,
+   "comparables": 3425,
+   "pct_sobre_estimado": 8.2
+  },
+  {
+   "organismo": "375 - Gendarmeria Nacional",
+   "procesos": 169,
+   "pct_directas": 70.4,
+   "competitivos": 50,
+   "pct_proveedor_principal": 10.0,
+   "comparables": 40,
+   "pct_sobre_estimado": 10.0
+  },
+  {
+   "organismo": "376 - Subsecretaría de Planeamiento Operativo y Servicio Logístico de la Defensa",
+   "procesos": 162,
+   "pct_directas": 27.8,
+   "competitivos": 117,
+   "pct_proveedor_principal": 23.1,
+   "comparables": 50,
+   "pct_sobre_estimado": 2.0
+  },
+  {
+   "organismo": "379 - Estado Mayor General de la Armada",
+   "procesos": 1376,
+   "pct_directas": 17.6,
+   "competitivos": 1134,
+   "pct_proveedor_principal": 6.4,
+   "comparables": 997,
+   "pct_sobre_estimado": 10.3
+  },
+  {
+   "organismo": "380 - Prefectura Naval Argentina",
+   "procesos": 105,
+   "pct_directas": 11.4,
+   "competitivos": 93,
+   "pct_proveedor_principal": 7.5,
+   "comparables": 59,
+   "pct_sobre_estimado": 11.9
+  },
+  {
+   "organismo": "381 - Estado Mayor General de La Fuerza Aérea",
+   "procesos": 848,
+   "pct_directas": 72.8,
+   "competitivos": 231,
+   "pct_proveedor_principal": 5.2,
+   "comparables": 188,
+   "pct_sobre_estimado": 6.4
+  },
+  {
+   "organismo": "382 - Policia de Seguridad Aeroportuaria",
+   "procesos": 54,
+   "pct_directas": 46.3,
+   "competitivos": 29,
+   "pct_proveedor_principal": null,
+   "comparables": 23,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "403 - Superintendencia de Bienestar de la Policia Federal Argentina",
+   "procesos": 289,
+   "pct_directas": 9.0,
+   "competitivos": 263,
+   "pct_proveedor_principal": 19.8,
+   "comparables": 238,
+   "pct_sobre_estimado": 0.4
+  },
+  {
+   "organismo": "450 - Instituto Geográfico Nacional",
+   "procesos": 65,
+   "pct_directas": 75.4,
+   "competitivos": 16,
+   "pct_proveedor_principal": null,
+   "comparables": 10,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "452 - Servicio Metereológico Nacional",
+   "procesos": 54,
+   "pct_directas": 31.5,
+   "competitivos": 37,
+   "pct_proveedor_principal": 8.1,
+   "comparables": 15,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "470 - Instituto de Ayuda Financiera para pago de Retiros y Pensiones Militares",
+   "procesos": 99,
+   "pct_directas": 69.7,
+   "competitivos": 30,
+   "pct_proveedor_principal": 10.0,
+   "comparables": 23,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "602 - Comisión Nacional de Valores",
+   "procesos": 66,
+   "pct_directas": 43.9,
+   "competitivos": 37,
+   "pct_proveedor_principal": 13.5,
+   "comparables": 16,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "603 - Superintendencia de Seguros de la Nación",
+   "procesos": 42,
+   "pct_directas": 45.2,
+   "competitivos": 23,
+   "pct_proveedor_principal": null,
+   "comparables": 8,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "604 - Dirección Nacional de Vialidad",
+   "procesos": 1011,
+   "pct_directas": 77.5,
+   "competitivos": 227,
+   "pct_proveedor_principal": 7.5,
+   "comparables": 185,
+   "pct_sobre_estimado": 3.8
+  },
+  {
+   "organismo": "607 - Instituto Nacional de Investigación y Desarrollo Pesquero",
+   "procesos": 398,
+   "pct_directas": 74.4,
+   "competitivos": 102,
+   "pct_proveedor_principal": 19.6,
+   "comparables": 62,
+   "pct_sobre_estimado": 4.8
+  },
+  {
+   "organismo": "609 - Instituto Nacional de Vitivinicultura",
+   "procesos": 177,
+   "pct_directas": 92.7,
+   "competitivos": 13,
+   "pct_proveedor_principal": null,
+   "comparables": 7,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "622 - Instituto Nacional de la Propiedad Industrial",
+   "procesos": 79,
+   "pct_directas": 67.1,
+   "competitivos": 26,
+   "pct_proveedor_principal": null,
+   "comparables": 11,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "623 - Servicio Nacional de Sanidad y Calidad Agroalimentaria",
+   "procesos": 194,
+   "pct_directas": 28.9,
+   "competitivos": 138,
+   "pct_proveedor_principal": 12.3,
+   "comparables": 93,
+   "pct_sobre_estimado": 19.4
+  },
+  {
+   "organismo": "624 - Servicio Geológico Minero Argentino",
+   "procesos": 91,
+   "pct_directas": 60.4,
+   "competitivos": 36,
+   "pct_proveedor_principal": 16.7,
+   "comparables": 19,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "651 - Ente Nacional Regulador del Gas",
+   "procesos": 108,
+   "pct_directas": 74.1,
+   "competitivos": 28,
+   "pct_proveedor_principal": null,
+   "comparables": 18,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "652 - Ente Nacional Regulador de la Electricidad",
+   "procesos": 59,
+   "pct_directas": 52.5,
+   "competitivos": 28,
+   "pct_proveedor_principal": null,
+   "comparables": 13,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "661 - Comisión Nacional de Regulación de Transporte",
+   "procesos": 99,
+   "pct_directas": 62.6,
+   "competitivos": 37,
+   "pct_proveedor_principal": 10.8,
+   "comparables": 30,
+   "pct_sobre_estimado": 3.3
+  },
+  {
+   "organismo": "669 - Administración Nacional de Aviación Civil",
+   "procesos": 43,
+   "pct_directas": 60.5,
+   "competitivos": 17,
+   "pct_proveedor_principal": null,
+   "comparables": 6,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "670 - Unidad de Información Financiera",
+   "procesos": 31,
+   "pct_directas": 51.6,
+   "competitivos": 15,
+   "pct_proveedor_principal": null,
+   "comparables": 9,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "671 - JUNTA DE SEGURIDAD EN EL TRANSPORTE",
+   "procesos": 35,
+   "pct_directas": 37.1,
+   "competitivos": 22,
+   "pct_proveedor_principal": null,
+   "comparables": 12,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "801 - Instituto Nacional de Cine y Artes Audiovisuales - INCAA",
+   "procesos": 125,
+   "pct_directas": 81.6,
+   "competitivos": 23,
+   "pct_proveedor_principal": null,
+   "comparables": 13,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "850 - Administración Nacional de la Seguridad Social",
+   "procesos": 302,
+   "pct_directas": 68.2,
+   "competitivos": 96,
+   "pct_proveedor_principal": 10.4,
+   "comparables": 69,
+   "pct_sobre_estimado": 5.8
+  },
+  {
+   "organismo": "852 - Superintendencia de Riesgos del Trabajo",
+   "procesos": 150,
+   "pct_directas": 50.0,
+   "competitivos": 75,
+   "pct_proveedor_principal": 9.3,
+   "comparables": 38,
+   "pct_sobre_estimado": 5.3
+  },
+  {
+   "organismo": "902 - Hospital Nacional en Red Especializado en Salud Mental y Adicciones Licenciada Laura Bonaparte",
+   "procesos": 96,
+   "pct_directas": 64.6,
+   "competitivos": 34,
+   "pct_proveedor_principal": 11.8,
+   "comparables": 29,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "903 - Hospital Nacional Dr Baldomero Sommer",
+   "procesos": 167,
+   "pct_directas": 40.7,
+   "competitivos": 99,
+   "pct_proveedor_principal": 9.1,
+   "comparables": 93,
+   "pct_sobre_estimado": 2.2
+  },
+  {
+   "organismo": "904 - Administración Nacional de Medicamentos; Alimentos y Tecnología Médica - ANMAT",
+   "procesos": 154,
+   "pct_directas": 43.5,
+   "competitivos": 87,
+   "pct_proveedor_principal": 28.7,
+   "comparables": 84,
+   "pct_sobre_estimado": 15.5
+  },
+  {
+   "organismo": "905 - Instituto Nacional Central Único Coordinador de Ablación e Implante",
+   "procesos": 116,
+   "pct_directas": 52.6,
+   "competitivos": 55,
+   "pct_proveedor_principal": 20.0,
+   "comparables": 26,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "906 - Administración Nacional de Laboratorios e Institutos de Salud “Dr. Carlos Malbrán",
+   "procesos": 541,
+   "pct_directas": 69.9,
+   "competitivos": 163,
+   "pct_proveedor_principal": 18.4,
+   "comparables": 129,
+   "pct_sobre_estimado": 8.5
+  },
+  {
+   "organismo": "908 - Hospital Nacional Profesor Alejandro Posadas",
+   "procesos": 309,
+   "pct_directas": 23.3,
+   "competitivos": 237,
+   "pct_proveedor_principal": 9.3,
+   "comparables": 232,
+   "pct_sobre_estimado": 3.9
+  },
+  {
+   "organismo": "909 - Colonia Nacional Dr. Manuel Montes de Oca",
+   "procesos": 111,
+   "pct_directas": 51.4,
+   "competitivos": 54,
+   "pct_proveedor_principal": 11.1,
+   "comparables": 49,
+   "pct_sobre_estimado": 8.2
+  },
+  {
+   "organismo": "910 - Instituto Nacional de Rehabilitación Psicofísica del Sur Dr. Juan Otimio Tesone",
+   "procesos": 80,
+   "pct_directas": 62.5,
+   "competitivos": 30,
+   "pct_proveedor_principal": 30.0,
+   "comparables": 27,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "914 - Superintendencia de Servicios de Salud",
+   "procesos": 74,
+   "pct_directas": 62.2,
+   "competitivos": 28,
+   "pct_proveedor_principal": null,
+   "comparables": 12,
+   "pct_sobre_estimado": null
+  },
+  {
+   "organismo": "919 - ADMINISTRACION NACIONAL DE ESTABLECIMIENTOS DE SALUD",
+   "procesos": 38,
+   "pct_directas": 52.6,
+   "competitivos": 18,
+   "pct_proveedor_principal": null,
+   "comparables": 15,
+   "pct_sobre_estimado": null
   }
  ]
 }

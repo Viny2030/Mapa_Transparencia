@@ -34,8 +34,11 @@ def _textos():
 def test_senales_por_organismo():
     d = _script().procesar(_textos())
     assert d["ejercicios"] == ["2023", "2024", "2025"]
-    assert d["organismos"] == [{"organismo": "Org", "procesos": 40, "pct_proveedor_principal": 50.0,
+    assert d["organismos"] == [{"organismo": "Org", "procesos": 41, "pct_directas": 2.4,
+                                "competitivos": 40, "pct_proveedor_principal": 50.0,
                                 "comparables": 40, "pct_sobre_estimado": 25.0}]
+    assert d["medianas"] == {"pct_directas": 2.4, "pct_proveedor_principal": 50.0, "pct_sobre_estimado": 25.0}
+    assert d["cobertura"]["con_las_tres"] == 1
 
 
 def test_lo_publicado_no_identifica_empresas():

@@ -21,10 +21,12 @@ main{max-width:1000px;margin:0 auto;padding:1rem 16px 2rem}
 .kpi b{display:block;font-size:1.5rem}
 .kpi span,.pie{font-size:.8rem;color:var(--suave)}
 .tabla{overflow-x:auto;margin-top:.5rem}
-table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:640px}
+table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:760px}
 th{text-align:left;background:var(--cab);color:var(--suave)}
 th,td{padding:.38rem .5rem;border-top:1px solid var(--borde)}
 .n{text-align:right;white-space:nowrap}
+th.n{white-space:normal;vertical-align:bottom}
+tr.mediana{font-weight:600;background:var(--cab)}
 ul{margin:.4rem 0 0 1.1rem}
 a.f{color:inherit}
 </style>
@@ -46,34 +48,36 @@ a.f{color:inherit}
 <script>
 const TEXTOS = {
   es: {titulo: 'Compras públicas: señales de competencia', portada: '← Portada', otro: 'English',
-    aviso: 'Son señales para revisar. No prueban colusión ni ninguna irregularidad. Cubren licitaciones y concursos de bienes y servicios en COMPR.AR, sin contrataciones directas ni subastas, y no forman parte del puntaje IRI.',
+    aviso: 'Son señales para revisar. No prueban colusión ni ninguna irregularidad. Son tres indicadores separados sobre compras de bienes y servicios en COMPR.AR: no se combinan en un puntaje, no ordenan a los organismos y no forman parte del puntaje IRI.',
     encima: 'procesos adjudicados por más del 120 % del monto estimado', mostrados: 'organismos con procesos suficientes', periodo: 'ejercicios analizados',
-    tabla: 'Por organismo', cols: ['Organismo', 'Procesos adjudicados', 'Proveedor que más gana', 'Comparables con el estimado', 'Por encima del estimado'],
-    nota: (u) => `Se muestran los organismos con ${u.procesos} procesos adjudicados o más. El porcentaje sobre el estimado requiere ${u.procesos} procesos comparables.`,
+    tabla: 'Por organismo', mediana: 'Mediana de los organismos', cols: ['Organismo', 'Procesos adjudicados', 'Contratación directa', 'Competitivos', 'Proveedor que más gana', 'Comparables con el estimado', 'Por encima del estimado'],
+    nota: (u) => `▲ por encima de la mediana. Orden por código de organismo. Se muestran los organismos con ${u.procesos} procesos adjudicados o más; cada porcentaje requiere ${u.procesos} casos y, si no los hay, figura «—».`,
     tSenales: 'Qué mira cada señal',
-    senales: ['Proveedor que más gana: porcentaje de los procesos del organismo en los que ganó algo el mismo proveedor. Un valor alto puede venir de un acuerdo entre oferentes, pero también de un mercado con pocos proveedores o de compras muy específicas.',
+    senales: ['Contratación directa: porcentaje de todos los procesos adjudicados por esa vía. Tiene causales legales, algunas con competencia, como la compulsa abreviada; muestra cuánto se aparta el organismo de la licitación abierta, no una irregularidad. No coincide con el dato del IRI, que usa dos ejercicios y un mínimo de 20 procedimientos.',
+      'Proveedor que más gana: porcentaje de las licitaciones y concursos del organismo en los que ganó algo el mismo proveedor. Un valor alto puede venir de un acuerdo entre oferentes, pero también de un mercado con pocos proveedores o de compras muy específicas.',
       'Por encima del estimado: adjudicaciones que superan en más de 20 % el monto estimado. Puede indicar precios coordinados, pero también inflación entre la convocatoria y la adjudicación o una estimación mal hecha.'],
     ocde: 'Referencia: guía de la OCDE para combatir la colusión en la contratación pública (2025, en inglés)',
     tDenuncia: 'Si tenés indicios de un acuerdo entre oferentes',
     denuncia: 'Se puede denunciar ante la Autoridad Nacional de la Competencia (Ley 27.442), sin costo, por Trámites a Distancia o en su mesa de entradas. La denuncia tiene que explicar los hechos y ofrecer pruebas: las cifras de esta página no alcanzan por sí solas.',
     denunciar: 'Cómo presentar la denuncia (argentina.gob.ar)',
     cob: 'Cobertura y límites',
-    detalle: (d) => `Ejercicios ${d.ejercicios.join(', ')}: ${d.cobertura.procesos} procesos competitivos adjudicados de ${d.cobertura.organismos} organismos. La comparación usa solo adjudicaciones originales en pesos y descarta razones de más de ${d.umbrales.razon_maxima} veces el estimado, que se toman como errores de carga. El archivo no informa quiénes ofertaron y perdieron, así que no se puede evaluar oferente único ni rotación.`,
+    detalle: (d) => `Ejercicios ${d.ejercicios.join(', ')}: ${d.cobertura.procesos} procesos adjudicados de ${d.cobertura.organismos} organismos, ${d.cobertura.competitivos} por licitación o concurso. De los ${d.cobertura.organismos_mostrados} mostrados, ${d.cobertura.con_las_tres} tienen las tres señales. La comparación usa solo adjudicaciones originales en pesos y descarta razones de más de ${d.umbrales.razon_maxima} veces el estimado, que se toman como errores de carga. El archivo no informa quiénes ofertaron y perdieron, así que no se puede evaluar oferente único ni rotación.`,
     fuente: 'Fuente: datos.gob.ar, COMPR.AR. Consultado el ', error: 'No se pudieron cargar los datos.'},
   en: {titulo: 'Public procurement: competition signals', portada: '← Home', otro: 'Español',
-    aviso: 'These are signals to review. They do not prove collusion or any irregularity. They cover competitive tenders for goods and services in COMPR.AR, without direct awards or auctions, and are not part of the IRI score.',
+    aviso: 'These are signals to review. They do not prove collusion or any irregularity. These are three separate indicators on purchases of goods and services in COMPR.AR: they are not combined into a score, they do not rank agencies and they are not part of the IRI score.',
     encima: 'procedures awarded at more than 120% of the estimated amount', mostrados: 'agencies with enough procedures', periodo: 'fiscal years analysed',
-    tabla: 'By agency', cols: ['Agency', 'Awarded procedures', 'Top supplier', 'Comparable with estimate', 'Above estimate'],
-    nota: (u) => `Agencies with ${u.procesos} or more awarded procedures are shown. The share above estimate needs ${u.procesos} comparable procedures.`,
+    tabla: 'By agency', mediana: 'Median of agencies', cols: ['Agency', 'Awarded procedures', 'Direct awards', 'Competitive', 'Top supplier', 'Comparable with estimate', 'Above estimate'],
+    nota: (u) => `▲ above the median. Sorted by agency code. Agencies with ${u.procesos} or more awarded procedures are shown; each share needs ${u.procesos} cases and otherwise shows “—”.`,
     tSenales: 'What each signal looks at',
-    senales: ['Top supplier: share of the agency\'s procedures in which the same supplier won something. A high value may come from an agreement between bidders, but also from a market with few suppliers or very specific purchases.',
+    senales: ['Direct awards: share of all awarded procedures using that route. It has legal grounds, some with a degree of competition, such as the abbreviated tender; it shows how often the agency departs from open tendering, not irregularity. It differs from the IRI figure, which uses two fiscal years and a minimum of 20 procedures.',
+      'Top supplier: share of the agency\'s competitive tenders in which the same supplier won something. A high value may come from an agreement between bidders, but also from a market with few suppliers or very specific purchases.',
       'Above estimate: awards more than 20% over the estimated amount. It may point to coordinated prices, but also to inflation between the call and the award or to a poor estimate.'],
     ocde: 'Reference: OECD Guidelines for Fighting Bid Rigging in Public Procurement (2025)',
     tDenuncia: 'If you have evidence of an agreement between bidders',
     denuncia: 'It can be reported to Argentina\'s National Competition Authority (Law 27,442), free of charge, online through Trámites a Distancia or at its front desk. The complaint must explain the facts and offer evidence: the figures on this page are not enough on their own.',
     denunciar: 'How to file a complaint (argentina.gob.ar, in Spanish)',
     cob: 'Coverage and limits',
-    detalle: (d) => `Fiscal years ${d.ejercicios.join(', ')}: ${d.cobertura.procesos} awarded competitive procedures from ${d.cobertura.organismos} agencies. The comparison uses only original awards in pesos and drops ratios above ${d.umbrales.razon_maxima} times the estimate, treated as data entry errors. The file does not say who bid and lost, so single bidding and rotation cannot be assessed.`,
+    detalle: (d) => `Fiscal years ${d.ejercicios.join(', ')}: ${d.cobertura.procesos} awarded procedures from ${d.cobertura.organismos} agencies, ${d.cobertura.competitivos} by competitive tender. Of the ${d.cobertura.organismos_mostrados} shown, ${d.cobertura.con_las_tres} have all three signals. The comparison uses only original awards in pesos and drops ratios above ${d.umbrales.razon_maxima} times the estimate, treated as data entry errors. The file does not say who bid and lost, so single bidding and rotation cannot be assessed.`,
     fuente: 'Source: datos.gob.ar, COMPR.AR. Retrieved on ', error: 'The data could not be loaded.'}
 };
 let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
@@ -115,11 +119,17 @@ function pintar() {
   const cab = document.createElement('tr');
   cab.append(...t.cols.map((c, i) => nodo('th', c, i ? 'n' : '')));
   $('cab').replaceChildren(cab);
-  $('filas').replaceChildren(...datos.organismos.map((o) => {
+  const m = datos.medianas;
+  const marca = (o, c) => (o[c] !== null && o[c] > m[c] ? '▲ ' : '') + pct(o[c]);
+  const fila = (nombre, valores, clase) => {
     const tr = document.createElement('tr');
-    tr.append(nodo('td', o.organismo), ...[num(o.procesos), pct(o.pct_proveedor_principal), num(o.comparables), pct(o.pct_sobre_estimado)].map((v) => nodo('td', v, 'n')));
+    if (clase) tr.className = clase;
+    tr.append(nodo('td', nombre), ...valores.map((v) => nodo('td', v, 'n')));
     return tr;
-  }));
+  };
+  $('filas').replaceChildren(
+    fila(t.mediana, ['', pct(m.pct_directas), '', pct(m.pct_proveedor_principal), '', pct(m.pct_sobre_estimado)], 'mediana'),
+    ...datos.organismos.map((o) => fila(o.organismo, [num(o.procesos), marca(o, 'pct_directas'), num(o.competitivos), marca(o, 'pct_proveedor_principal'), num(o.comparables), marca(o, 'pct_sobre_estimado')])));
   $('nota').textContent = t.nota(datos.umbrales);
   $('t-cob').textContent = t.cob;
   $('cobertura').textContent = t.detalle(datos);
