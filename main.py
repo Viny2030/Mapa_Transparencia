@@ -147,6 +147,7 @@ HTML_CONTENT = """<!DOCTYPE html>
   <a href="/inferencia">🔬 Inferencia causal</a>
   <a href="/ocde">🌐 Argentina ante la OCDE</a>
   <a href="/contratar">🏗️ Obra pública</a>
+  <a href="/compras">🛒 Compras</a>
   <a href="/docs">🔧 API</a>
   <a href="/en">🇺🇸 English</a>
 </nav>
@@ -630,6 +631,18 @@ async def contratar():
 async def contratar_json():
     """Conteos por organismo (los arma scripts/contratar_actualizar.py)."""
     return JSONResponse(json.loads((_BASE_DIR / "contratar.json").read_text(encoding="utf-8")))
+
+
+@app.get("/compras", response_class=HTMLResponse)
+async def compras():
+    """Señales de competencia en compras, COMPR.AR (?lang=en)."""
+    return _pagina("compras.html")
+
+
+@app.get("/comprar.json")
+async def comprar_json():
+    """Conteos por organismo (los arma scripts/comprar_actualizar.py)."""
+    return JSONResponse(json.loads((_BASE_DIR / "comprar.json").read_text(encoding="utf-8")))
 
 
 @app.get("/manual", response_class=HTMLResponse)

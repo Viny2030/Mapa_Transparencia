@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Compras: señales de competencia · Mapa de Transparencia</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--texto:#0f172a;--suave:#475569;--borde:#dde2ec;--cab:#f8fafc}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--texto:#e2e8f0;--suave:#b4c0d3;--borde:#27344a;--cab:#1a2539}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--texto);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5}
+header{background:linear-gradient(120deg,#0b3d91,#0d6efd);color:#fff;padding:1.4rem 16px;text-align:center}
+header h1{font-size:1.35rem}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.7rem}
+nav a,nav button{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:.22rem .75rem;font:inherit;font-size:.8rem;text-decoration:none;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:1rem 16px 2rem}
+.bloque{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:.75rem 1rem;margin-top:.8rem}
+.bloque h2{font-size:1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;margin-top:.8rem}
+.kpi{background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:.65rem .85rem}
+.kpi b{display:block;font-size:1.5rem}
+.kpi span,.pie{font-size:.8rem;color:var(--suave)}
+.tabla{overflow-x:auto;margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:640px}
+th{text-align:left;background:var(--cab);color:var(--suave)}
+th,td{padding:.38rem .5rem;border-top:1px solid var(--borde)}
+.n{text-align:right;white-space:nowrap}
+ul{margin:.4rem 0 0 1.1rem}
+a.f{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo"></h1>
+  <nav><a id="portada" href="/"></a><button type="button" id="b-lang"></button></nav>
+</header>
+<main>
+  <div class="bloque" id="aviso" style="margin:0"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="bloque"><h2 id="t-tabla"></h2><div class="tabla"><table><thead id="cab"></thead><tbody id="filas"></tbody></table></div><p class="pie" id="nota"></p></div>
+  <div class="bloque"><h2 id="t-senales"></h2><ul id="senales"></ul><p class="pie"><a class="f" id="ocde" href="https://doi.org/10.1787/cbe05a56-en"></a></p></div>
+  <div class="bloque"><h2 id="t-denuncia"></h2><p id="denuncia"></p><p><a class="f" id="denunciar" href="https://www.argentina.gob.ar/defensadelacompetencia/presentar-una-denuncia-por-conductas-anticompetitivas"></a></p></div>
+  <div class="bloque"><h2 id="t-cob"></h2><p id="cobertura"></p></div>
+  <p class="pie" id="fuente"></p>
+</main>
+<script>
+const TEXTOS = {
+  es: {titulo: 'Compras públicas: señales de competencia', portada: '← Portada', otro: 'English',
+    aviso: 'Son señales para revisar. No prueban colusión ni ninguna irregularidad. Cubren licitaciones y concursos de bienes y servicios en COMPR.AR, sin contrataciones directas ni subastas, y no forman parte del puntaje IRI.',
+    encima: 'procesos adjudicados por más del 120 % del monto estimado', mostrados: 'organismos con procesos suficientes', periodo: 'ejercicios analizados',
+    tabla: 'Por organismo', cols: ['Organismo', 'Procesos adjudicados', 'Proveedor que más gana', 'Comparables con el estimado', 'Por encima del estimado'],
+    nota: (u) => `Se muestran los organismos con ${u.procesos} procesos adjudicados o más. El porcentaje sobre el estimado requiere ${u.procesos} procesos comparables.`,
+    tSenales: 'Qué mira cada señal',
+    senales: ['Proveedor que más gana: porcentaje de los procesos del organismo en los que ganó algo el mismo proveedor. Un valor alto puede venir de un acuerdo entre oferentes, pero también de un mercado con pocos proveedores o de compras muy específicas.',
+      'Por encima del estimado: adjudicaciones que superan en más de 20 % el monto estimado. Puede indicar precios coordinados, pero también inflación entre la convocatoria y la adjudicación o una estimación mal hecha.'],
+    ocde: 'Referencia: guía de la OCDE para combatir la colusión en la contratación pública (2025, en inglés)',
+    tDenuncia: 'Si tenés indicios de un acuerdo entre oferentes',
+    denuncia: 'Se puede denunciar ante la Autoridad Nacional de la Competencia (Ley 27.442), sin costo, por Trámites a Distancia o en su mesa de entradas. La denuncia tiene que explicar los hechos y ofrecer pruebas: las cifras de esta página no alcanzan por sí solas.',
+    denunciar: 'Cómo presentar la denuncia (argentina.gob.ar)',
+    cob: 'Cobertura y límites',
+    detalle: (d) => `Ejercicios ${d.ejercicios.join(', ')}: ${d.cobertura.procesos} procesos competitivos adjudicados de ${d.cobertura.organismos} organismos. La comparación usa solo adjudicaciones originales en pesos y descarta razones de más de ${d.umbrales.razon_maxima} veces el estimado, que se toman como errores de carga. El archivo no informa quiénes ofertaron y perdieron, así que no se puede evaluar oferente único ni rotación.`,
+    fuente: 'Fuente: datos.gob.ar, COMPR.AR. Consultado el ', error: 'No se pudieron cargar los datos.'},
+  en: {titulo: 'Public procurement: competition signals', portada: '← Home', otro: 'Español',
+    aviso: 'These are signals to review. They do not prove collusion or any irregularity. They cover competitive tenders for goods and services in COMPR.AR, without direct awards or auctions, and are not part of the IRI score.',
+    encima: 'procedures awarded at more than 120% of the estimated amount', mostrados: 'agencies with enough procedures', periodo: 'fiscal years analysed',
+    tabla: 'By agency', cols: ['Agency', 'Awarded procedures', 'Top supplier', 'Comparable with estimate', 'Above estimate'],
+    nota: (u) => `Agencies with ${u.procesos} or more awarded procedures are shown. The share above estimate needs ${u.procesos} comparable procedures.`,
+    tSenales: 'What each signal looks at',
+    senales: ['Top supplier: share of the agency\'s procedures in which the same supplier won something. A high value may come from an agreement between bidders, but also from a market with few suppliers or very specific purchases.',
+      'Above estimate: awards more than 20% over the estimated amount. It may point to coordinated prices, but also to inflation between the call and the award or to a poor estimate.'],
+    ocde: 'Reference: OECD Guidelines for Fighting Bid Rigging in Public Procurement (2025)',
+    tDenuncia: 'If you have evidence of an agreement between bidders',
+    denuncia: 'It can be reported to Argentina\'s National Competition Authority (Law 27,442), free of charge, online through Trámites a Distancia or at its front desk. The complaint must explain the facts and offer evidence: the figures on this page are not enough on their own.',
+    denunciar: 'How to file a complaint (argentina.gob.ar, in Spanish)',
+    cob: 'Coverage and limits',
+    detalle: (d) => `Fiscal years ${d.ejercicios.join(', ')}: ${d.cobertura.procesos} awarded competitive procedures from ${d.cobertura.organismos} agencies. The comparison uses only original awards in pesos and drops ratios above ${d.umbrales.razon_maxima} times the estimate, treated as data entry errors. The file does not say who bid and lost, so single bidding and rotation cannot be assessed.`,
+    fuente: 'Source: datos.gob.ar, COMPR.AR. Retrieved on ', error: 'The data could not be loaded.'}
+};
+let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
+let datos = null;
+const $ = (id) => document.getElementById(id);
+function nodo(etiqueta, texto, clase) {
+  const e = document.createElement(etiqueta);
+  e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+function pintar() {
+  const t = TEXTOS[lang];
+  document.documentElement.lang = lang;
+  document.title = t.titulo + ' · Mapa de Transparencia';
+  $('titulo').textContent = t.titulo;
+  $('portada').textContent = t.portada;
+  $('portada').href = lang === 'en' ? '/en' : '/';
+  $('b-lang').textContent = t.otro;
+  $('aviso').textContent = t.aviso;
+  $('t-senales').textContent = t.tSenales;
+  $('senales').replaceChildren(...t.senales.map((s) => nodo('li', s)));
+  $('ocde').textContent = t.ocde;
+  $('t-denuncia').textContent = t.tDenuncia;
+  $('denuncia').textContent = t.denuncia;
+  $('denunciar').textContent = t.denunciar;
+  if (!datos) return;
+  const num = (v) => v.toLocaleString(lang === 'en' ? 'en-US' : 'es-AR');
+  const pct = (v) => v === null ? '—' : num(v) + '%';
+  const kpis = [[pct(datos.sobre_estimado.pct), `${num(datos.sobre_estimado.casos)} / ${num(datos.sobre_estimado.total)} ${t.encima}`],
+    [num(datos.cobertura.organismos_mostrados), t.mostrados],
+    [`${datos.ejercicios[0]}–${datos.ejercicios.at(-1)}`, t.periodo]];
+  $('kpis').replaceChildren(...kpis.map(([valor, texto]) => {
+    const d = nodo('div', '', 'kpi');
+    d.append(nodo('b', valor), nodo('span', texto));
+    return d;
+  }));
+  $('t-tabla').textContent = t.tabla;
+  const cab = document.createElement('tr');
+  cab.append(...t.cols.map((c, i) => nodo('th', c, i ? 'n' : '')));
+  $('cab').replaceChildren(cab);
+  $('filas').replaceChildren(...datos.organismos.map((o) => {
+    const tr = document.createElement('tr');
+    tr.append(nodo('td', o.organismo), ...[num(o.procesos), pct(o.pct_proveedor_principal), num(o.comparables), pct(o.pct_sobre_estimado)].map((v) => nodo('td', v, 'n')));
+    return tr;
+  }));
+  $('nota').textContent = t.nota(datos.umbrales);
+  $('t-cob').textContent = t.cob;
+  $('cobertura').textContent = t.detalle(datos);
+  const a = nodo('a', t.fuente + datos.consultado, 'f');
+  a.href = datos.fuente;
+  $('fuente').replaceChildren(a);
+}
+$('b-lang').onclick = () => { lang = lang === 'es' ? 'en' : 'es'; history.replaceState(null, '', lang === 'en' ? '?lang=en' : location.pathname); pintar(); };
+pintar();
+fetch('/comprar.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { datos = d; pintar(); })
+  .catch(() => { $('kpis').textContent = TEXTOS[lang].error; });
+</script>
+</body>
+</html>

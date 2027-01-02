@@ -1,0 +1,38 @@
+# Una vez por mes baja COMPR.AR (unos 140 MB). Si cambió algo, abre un PR con el
+# comprar.json nuevo para revisarlo antes de publicar.
+name: Señales de compras
+
+on:
+  schedule:
+    - cron: "0 14 2 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Bajar y calcular
+        run: python scripts/comprar_actualizar.py
+
+      - name: Abrir PR si hubo cambios
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git diff --quiet comprar.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B datos/comprar
+          git commit -m "Compras: señales actualizadas" comprar.json
+          git push --force origin datos/comprar
+          test -n "$(gh pr list --head datos/comprar --state open --json number -q '.[].number')" ||
+            gh pr create --base main --head datos/comprar --title "Compras: señales actualizadas" --body "Cambiaron los datos de COMPR.AR. Revisar la página /compras antes de mergear."
